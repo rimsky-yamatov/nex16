@@ -356,3 +356,4 @@ module nex16_cpu (
             S_RETI3: begin {fi, fv, fc, fn, fz} <= pv[4:0]; state <= S_FETCH; end
             S_CALLF1: begin tgt <= imm; after_imm <= S_CALLF2; state <= S_IMM; end
             S_CALLF2: begin pv <= sg[3]; pret <= S_CALLF3; state <= S_PUSH; end
+            S_CALLF3: begin pv <= pc; pret <= S_CALLF4; state <= S_PUSH; end

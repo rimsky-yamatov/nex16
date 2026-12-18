@@ -374,3 +374,4 @@ module nex16_cpu (
                 if (r[1] == 16'd0) state <= S_FETCH;
                 else begin ret <= blk_fill ? S_BLK3 : S_BLK2; state <= S_WAIT; end
             end
+            S_BLK2: begin ret <= S_BLK3; state <= S_WAIT; end

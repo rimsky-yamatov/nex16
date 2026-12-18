@@ -24,3 +24,4 @@ module nex16_tmds_enc (
     wire signed [5:0] dn = $signed({2'b00, n1q}) - $signed({2'b00, n0q});   // n1 - n0
     reg  signed [5:0] cnt;                                                   // running disparity
 
+    always @(posedge clk) begin

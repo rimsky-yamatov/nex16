@@ -262,3 +262,9 @@ module nex16_cpu (
                         4'h7: begin after_imm <= S_CALLF1; state <= S_IMM; end
                         4'h8: begin pret <= S_RETF1; state <= S_POP; end
                         4'h9: begin vec <= iw[7:0]; rpc <= pc; state <= S_INT0; end
+                        4'hA: case (iw[7:0])
+                            8'd1: state <= S_HALT;
+                            8'd2: begin fi <= 1'b1; state <= S_FETCH; end
+                            8'd3: begin fi <= 1'b0; state <= S_FETCH; end
+                            default: state <= S_FETCH;
+                        endcase

@@ -158,3 +158,9 @@ module nex16_cpu (
     // bit ops
     wire [15:0] bmask = 16'd1 << iw[3:0];
 
+    // ------------------------------------------------- bus request (comb)
+    always @* begin
+        m_start = 1'b0; m_we = 1'b0; m_byte = 1'b0; m_io = 1'b0;
+        m_addr = 20'd0; m_wdata = 16'd0;
+        ps = 16'd0; po = 16'd0; raw = 1'b0; raddr = 20'd0;
+        case (state)

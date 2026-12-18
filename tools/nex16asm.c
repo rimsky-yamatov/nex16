@@ -397,3 +397,8 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
 }
 
 /* --------------------------------------------------------------- directives */
+static void directive(const char *d, char *rest)
+{
+    if (ieq(d, ".org")) { pc = (int)expr(trim(rest)); return; }
+    if (ieq(d, ".align")) { long a = expr(trim(rest)); if (a > 0) while (pc % a) put_byte(0); return; }
+    if (ieq(d, ".space")) { long n = expr(trim(rest)); while (n-- > 0) put_byte(0); return; }

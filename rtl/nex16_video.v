@@ -90,3 +90,8 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
     wire hs_n = ~((hc >= 10'd656) && (hc < 10'd752));
     wire vs_n = ~((vc >= 10'd490) && (vc < 10'd492));
     reg [7:0] act_d, hs_d, vs_d;
+    always @(posedge pclk) begin
+        act_d <= {act_d[6:0], act};
+        hs_d  <= {hs_d[6:0],  hs_n};
+        vs_d  <= {vs_d[6:0],  vs_n};
+    end

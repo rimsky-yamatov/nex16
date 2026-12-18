@@ -268,3 +268,7 @@ module nex16_cpu (
                             8'd3: begin fi <= 1'b0; state <= S_FETCH; end
                             default: state <= S_FETCH;
                         endcase
+                        4'hB: begin
+                            if (iw[0]) begin pret <= S_POPF1; state <= S_POP; end
+                            else begin pv <= flagw; pret <= S_FETCH; state <= S_PUSH; end
+                        end

@@ -3,3 +3,15 @@
 //   char  : 2048 x 16 bit (low byte = ANK code, high byte reserved for kanji)
 //   attr  : 2048 x  8 bit  PC-98 style  [7]=G [6]=R [5]=B [4]=VL [3]=UL [2]=RV [1]=BL [0]=visible
 // ============================================================================
+module nex16_vram (
+    input             clk,
+    input      [10:0] a,
+    input      [15:0] wd,
+    input             we_cl, we_ch, we_at,
+    output reg [15:0] rd_c,
+    output reg [7:0]  rd_a,
+    input             pclk,
+    input      [10:0] va,
+    output reg [15:0] vq_c,
+    output reg [7:0]  vq_a
+);

@@ -10,3 +10,9 @@ module nex16_uart #(parameter DIV = 234) (
     output reg       rx_new,       // 1-cycle pulse
     output reg [7:0] rx_data
 );
+    // ---------------- TX
+    reg [9:0]  tx_sh;
+    reg [3:0]  tx_n;
+    reg [15:0] tx_c;
+    assign txd     = tx_sh[0];
+    assign tx_busy = (tx_n != 4'd0);

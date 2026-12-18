@@ -10,3 +10,10 @@
  *   memory [seg:base+disp] [seg:abs] [base]   (seg defaults to ds)
  *   directives .org .word .byte .ascii .asciz .equ .align .space
  */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#include <stdint.h>
+#include <stdarg.h>
+

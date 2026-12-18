@@ -194,3 +194,14 @@
 <path class="w" d="M1200,755 H1660" marker-end="url(#a)" marker-start="url(#a)"/>
 <text class="ts" x="1400" y="749">uart_tx / uart_rx</text>
 
+<!-- legend -->
+<rect class="box" x="30" y="900" width="26" height="16"/><text class="ts" x="64" y="913">logic</text>
+<rect class="mem" x="120" y="900" width="26" height="16"/><text class="ts" x="154" y="913">memory (BSRAM)</text>
+<rect class="io" x="270" y="900" width="26" height="16"/><text class="ts" x="304" y="913">peripherals</text>
+<rect class="vid" x="400" y="900" width="26" height="16"/><text class="ts" x="434" y="913">video (pclk domain)</text>
+<rect class="ext" x="580" y="900" width="26" height="16"/><text class="ts" x="614" y="913">board / external</text>
+<path class="tap" d="M740,908 H780"/><text class="ts" x="788" y="913">system bus</text>
+<path class="wd" d="M880,908 H920"/><text class="ts" x="928" y="913">clock-domain crossing (2-FF)</text>
+<text class="ts" x="30" y="950">Net labels with the same name are connected (pclk, fclk, irq).  Pin numbers: see constraints/tangnano9k.cst (verify against your board revision).</text>
+</svg>
+<line x1="30" y1="1000" x2="1870" y2="1000" stroke="#999" stroke-width="2" stroke-dasharray="10 6"/>

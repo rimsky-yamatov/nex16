@@ -34,3 +34,32 @@ start:  mov  sp, 0x7000
         mov  r3, 0x00E1
         call vputs
 
+        mov  r2, s_c1
+        mov  r5, 4*160+4
+        mov  r3, 0x0021                  ; blue
+        call vputs
+        mov  r2, s_c2
+        mov  r5, 5*160+4
+        mov  r3, 0x0041                  ; red
+        call vputs
+        mov  r2, s_c3
+        mov  r5, 6*160+4
+        mov  r3, 0x0061                  ; magenta
+        call vputs
+        mov  r2, s_c4
+        mov  r5, 7*160+4
+        mov  r3, 0x0081                  ; green
+        call vputs
+        mov  r2, s_c5
+        mov  r5, 8*160+4
+        mov  r3, 0x00A1                  ; cyan
+        call vputs
+        mov  r2, s_c6
+        mov  r5, 9*160+4
+        mov  r3, 0x00C1                  ; yellow
+        call vputs
+        mov  r2, s_c7
+        mov  r5, 10*160+4
+        mov  r3, 0x00E1                  ; white
+        call vputs
+

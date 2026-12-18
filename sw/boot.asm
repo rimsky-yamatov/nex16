@@ -145,3 +145,9 @@ conout: push r0
         st   [es:r4], r0
         addq r6, 1
         bra  co_chk
+co_cr:  mov  r4, r6                      ; r6 = (r6 / 80 + 1) * 80
+        div  r4, 80
+        addq r4, 1
+        mul  r4, 80
+        mov  r6, r4
+        bra  co_chk

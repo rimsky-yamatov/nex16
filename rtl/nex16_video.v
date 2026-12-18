@@ -5,3 +5,18 @@
 //   Pipeline (per 8-pixel cell):  addr -> VRAM -> font ROM -> shifter,
 //   all sync/de outputs are delayed by 8 pclk to line up with the pixels.
 // ============================================================================
+module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
+    input             pclk,
+    input             prst,                // active high, synchronous to pclk
+    // VRAM read port (pclk domain, 1-cycle latency)
+    output reg [10:0] v_addr,
+    input      [15:0] v_char,
+    input      [7:0]  v_attr,
+    // cursor registers from the CPU clock domain (sampled through 2 FFs)
+    input      [10:0] cur_pos_a,
+    input      [1:0]  cur_ctl_a,           // [0]=enable [1]=blink
+    // video out
+    output            hs, vs, de,          // hs/vs are active low
+    output     [7:0]  r, g, b,
+    output            vblank
+);

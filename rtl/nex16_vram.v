@@ -22,3 +22,11 @@ module nex16_vram (
     integer k;
     initial for (k = 0; k < 2048; k = k + 1) begin cl[k] = 8'h20; ch[k] = 8'h00; at[k] = 8'h00; end
 `endif
+    // port A : CPU read/write
+    always @(posedge clk) begin
+        if (we_cl) cl[a] <= wd[7:0];
+        if (we_ch) ch[a] <= wd[15:8];
+        if (we_at) at[a] <= wd[7:0];
+        rd_c <= {ch[a], cl[a]};
+        rd_a <= at[a];
+    end

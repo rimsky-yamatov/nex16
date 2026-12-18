@@ -171,3 +171,4 @@ module nex16_cpu (
                 ps = sg[ir[5:4]]; po = mem_ea; m_wdata = alu_a;
             end
             S_PUSH:  begin m_start = 1'b1; m_we = 1'b1; ps = sg[2]; po = r[7] - 16'd2; m_wdata = pv; end
+            S_POP:   begin m_start = 1'b1; ps = sg[2]; po = r[7]; end

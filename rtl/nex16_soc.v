@@ -183,3 +183,8 @@ module nex16_soc #(
     end
     assign led = led_r;
 
+    wire tmr_irq = tmr_flag & tmr_ie;
+    wire rx_irq  = rx_valid & rx_ie;
+    assign irq     = tmr_irq | rx_irq;
+    assign irq_vec = tmr_irq ? 8'h20 : 8'h21;
+

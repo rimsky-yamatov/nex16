@@ -11,3 +11,9 @@
 必要なもの: gcc, make, iverilog, yosys。画像生成に imagemagick, librsvg2-bin。Pythonは不要。
 
 ```
+make test        # アセンブル → ISAセルフテスト、ブート/UART、TMDS、画面1フレーム
+make synth       # yosysでTang Nano 9K向けに合成(リソース量を表示)
+make pnr         # nextpnr-himbaechel + gowin_pack (別途インストールが必要)
+make flash       # openFPGALoader で書き込み
+```
+

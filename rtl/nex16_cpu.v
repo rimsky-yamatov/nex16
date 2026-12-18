@@ -135,3 +135,5 @@ module nex16_cpu (
     nex16_alu u_alu (.func(f_fn), .a(alu_a), .b(alu_b), .cin(fc),
                      .y(alu_y), .c(alu_c), .v(alu_v), .wr(alu_wr), .setf(alu_setf));
 
+    wire do_alu = ((state == S_DEC) && (maj == 4'd0 || maj == 4'd3)) || (state == S_ALU);
+

@@ -508,3 +508,23 @@
 <path class="w" d="M1020,200 H1130"/><path class="w" d="M1020,240 H1130"/><path class="w" d="M1020,280 H1130"/>
 <path class="w" d="M1020,320 H1130"/><path class="w" d="M1020,360 H1130"/><path class="w" d="M1020,400 H1130" marker-end="url(#a)"/>
 
+<!-- right pins: TMDS -->
+<g class="t">
+<path class="w" d="M980,500 H1130" marker-end="url(#a)"/><text x="972" y="505" text-anchor="end">tmds_clk_p</text><text class="ts" x="1026" y="492">68</text>
+<path class="w" d="M980,540 H1130" marker-end="url(#a)"/><text x="972" y="545" text-anchor="end">tmds_clk_n</text><text class="ts" x="1026" y="532">69</text>
+<path class="w" d="M980,580 H1130" marker-end="url(#a)"/><text x="972" y="585" text-anchor="end">tmds_d_p[0]</text><text class="ts" x="1026" y="572">70</text>
+<path class="w" d="M980,620 H1130" marker-end="url(#a)"/><text x="972" y="625" text-anchor="end">tmds_d_n[0]</text><text class="ts" x="1026" y="612">71</text>
+<path class="w" d="M980,660 H1130" marker-end="url(#a)"/><text x="972" y="665" text-anchor="end">tmds_d_p[1]</text><text class="ts" x="1026" y="652">72</text>
+<path class="w" d="M980,700 H1130" marker-end="url(#a)"/><text x="972" y="705" text-anchor="end">tmds_d_n[1]</text><text class="ts" x="1026" y="692">73</text>
+<path class="w" d="M980,740 H1130" marker-end="url(#a)"/><text x="972" y="745" text-anchor="end">tmds_d_p[2]</text><text class="ts" x="1026" y="732">74</text>
+<path class="w" d="M980,780 H1130" marker-end="url(#a)"/><text x="972" y="785" text-anchor="end">tmds_d_n[2]</text><text class="ts" x="1026" y="772">75</text>
+</g>
+<rect class="ext" x="1130" y="470" width="260" height="330" rx="4"/>
+<text class="tb" x="1260" y="496" text-anchor="middle">HDMI connector</text>
+<text class="ts" x="1260" y="516" text-anchor="middle">TLVDS_OBUF · LVCMOS33D</text>
+<text class="ts" x="1260" y="546" text-anchor="middle">pair 0 : TMDS clock</text>
+<text class="ts" x="1260" y="586" text-anchor="middle">pair 1 : channel 0 = Blue + HS/VS</text>
+<text class="ts" x="1260" y="666" text-anchor="middle">pair 2 : channel 1 = Green</text>
+<text class="ts" x="1260" y="746" text-anchor="middle">pair 3 : channel 2 = Red</text>
+<text class="ts" x="1260" y="780" text-anchor="middle">640×480 @ 60 Hz, 25.2 MHz pixel clock</text>
+

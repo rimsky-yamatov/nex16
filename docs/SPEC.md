@@ -122,3 +122,5 @@ CPU側の前提（1MiB空間、seg:off、INTによるBIOS/DOS呼び出し、16bi
 - **フォント**: `sw/font8x16.hex`（Linuxコンソールの Fixed 8x16 = X11 misc-fixed 由来。256文字、ASCIIとLatin-1/15）。`tools/psf2hex.c` でPSFから変換。PC-98の半角カナは未収録。
 - **CPUからの使い方**: `ES=A000` として `fill`/`ldir` でクリア・スクロール（ブートROMの `conout` が実例）。
 - **クロック**: 27MHz→rPLL(IDIV=2, FBDIV=13, ODIV=4)で126MHz→÷5で25.2MHz。VRAMの2クロック間以外のクロック跨ぎ（カーソル・vblank）は2段FF同期。
+- **制限**: 漢字・グラフィック面なし。ブートROMのコンソールはポーリングで、1行スクロール（LDIR 2面）に約4ms(27MHz)かかる。その間の受信は64バイトのFIFOが受けるので、115200bpsで約46文字までの貼り付けは取りこぼさない（それ以上は溢れる）。カーソル位置は非同期取り込み（まれに1フレームだけ乱れる可能性）。HDMIのPLL/OSER10/ピンは実機未確認。
+

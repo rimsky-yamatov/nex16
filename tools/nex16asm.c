@@ -380,3 +380,16 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         return;
     }
 
+    /* bit operations */
+    {
+        int op = ieq(m, "btst") ? 0 : ieq(m, "bset") ? 1 : ieq(m, "bclr") ? 2 : ieq(m, "bchg") ? 3 : -1;
+        if (op >= 0) {
+            if (!need(2, nop_, m)) { put_word(0); return; }
+            int rd = need_reg(ops[0]);
+            long n = expr(ops[1]);
+            if (pass == 2 && (n < 0 || n > 15)) err("bit number out of range");
+            put_word(0xA000 | (rd << 9) | (op << 7) | (n & 15));
+            return;
+        }
+    }
+

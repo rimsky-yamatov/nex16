@@ -108,3 +108,7 @@ module nex16_cpu (
         .bus_wdata(bus_wdata), .bus_be(bus_be), .bus_rdata(bus_rdata), .bus_ready(bus_ready)
     );
 
+    // ------------------------------------------------------------ interrupts
+    wire int_take   = nmi_pend | (irq & fi);
+    wire at_bound   = (state == S_FETCH) | ((state == S_BLK) & (r[1] != 16'd0));
+    wire int_now    = at_bound & int_take;

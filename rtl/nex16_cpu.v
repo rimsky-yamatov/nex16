@@ -69,3 +69,25 @@ module nex16_cpu (
         phys = {s, 4'b0000} + {4'b0000, o};
     endfunction
 
+    function cond_ok(input [3:0] cc, input z, input n, input c, input v);
+        case (cc)
+            4'd0:  cond_ok = 1'b1;
+            4'd1:  cond_ok = z;
+            4'd2:  cond_ok = ~z;
+            4'd3:  cond_ok = c;
+            4'd4:  cond_ok = ~c;
+            4'd5:  cond_ok = n;
+            4'd6:  cond_ok = ~n;
+            4'd7:  cond_ok = v;
+            4'd8:  cond_ok = ~v;
+            4'd9:  cond_ok = (n != v);
+            4'd10: cond_ok = (n == v);
+            4'd11: cond_ok = ~z & (n == v);
+            4'd12: cond_ok = z | (n != v);
+            4'd13: cond_ok = ~c & ~z;
+            4'd14: cond_ok = c | z;
+            default: cond_ok = 1'b0;
+        endcase
+    endfunction
+
+    // ----------------------------------------------------------------- BIU

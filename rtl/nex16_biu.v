@@ -78,3 +78,8 @@ module nex16_biu (
                 rdata   <= {bus_rdata[7:0], lo};
                 done    <= 1'b1; st <= IDLE;
             end
+            default: st <= IDLE;
+            endcase
+        end
+    end
+endmodule

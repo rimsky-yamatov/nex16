@@ -6,3 +6,8 @@
 - 回路図: [docs/schematic.png](docs/schematic.png)
 - 画面(シミュレーション): [docs/screenshots/text_display_sim.png](docs/screenshots/text_display_sim.png)
 
+## ビルドとテスト
+
+必要なもの: gcc, make, iverilog, yosys。画像生成に imagemagick, librsvg2-bin。Pythonは不要。
+
+```

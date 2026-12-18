@@ -24,3 +24,6 @@ module tb_video;
             rxd = 1'b1; #(BITT * 80);     // slow typist: sim baud is far too fast for the CPU otherwise
         end
     endtask
+    task send_cr;
+        begin send(8'h0D); #4_000_000; end            // the scroll (LDIR of 2 x 1920 words) takes a few ms
+    endtask

@@ -211,3 +211,38 @@ s9:
 j9:     jmp  j9b
         bra  f5
 j9b:
+; ---- T10 conditional branches ---------------------------------------------
+        movq r6, 10
+        mov  r0, 0xFFFF
+        cmp  r0, 1             ; 65535 vs 1 : unsigned above, signed less
+        bls  f5
+        bge  f5
+        bcs  f5
+        bgt  f5
+        ble  tA
+        bra  f5
+tA:     bhi  tB
+        bra  f5
+tB:     movq r0, 1
+        cmp  r0, 0xFFFF        ; 1 vs 65535 : unsigned below, signed greater
+        bcc  f5
+        bhi  f5
+        blt  f5
+        ble  f5
+        bls  tC
+        bra  f5
+tC:     bgt  tD
+        bra  f5
+tD:     bge  tE
+        bra  f5
+tE:     cmp  r0, r0
+        bne  f5
+        bcs  f5
+        blt  f5
+        bgt  f5
+        bhi  f5
+        beq  tF
+        bra  f5
+tF:     bra  s11
+f5:     jmp  fail
+s11:

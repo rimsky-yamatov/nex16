@@ -39,3 +39,6 @@ module nex16_uart #(parameter DIV = 234) (
         if (rst) begin rs <= 2'd0; rc <= 16'd0; rb <= 3'd0; rsh <= 8'd0; rx_data <= 8'd0; end
         else case (rs)
             2'd0: if (!rx2) begin rs <= 2'd1; rc <= (DIV >> 1); end
+            2'd1: if (rc == 16'd0) begin
+                      if (!rx2) begin rs <= 2'd2; rc <= DIV - 1; rb <= 3'd0; end else rs <= 2'd0;
+                  end else rc <= rc - 16'd1;

@@ -78,3 +78,9 @@ module nex16_soc #(
         ram_qh <= ram_h[ra];
     end
 
+    // ---------------------------------------------------------------- ROM
+    (* ram_style = "block" *) reg [15:0] rom [0:2047];
+    reg [15:0] rom_q;
+    initial $readmemh(ROM_FILE, rom);
+    always @(posedge clk) rom_q <= rom[bus_addr[11:1]];
+

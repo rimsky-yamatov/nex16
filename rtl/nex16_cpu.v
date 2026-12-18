@@ -383,3 +383,4 @@ module nex16_cpu (
             S_BLK5: begin wr_r(1, r[1] - 16'd1); state <= S_BLK; end
 
             // ------------------------------------------------------ I/O
+            S_IO:  begin ret <= ir[5] ? S_FETCH : S_IOD; state <= S_WAIT; end

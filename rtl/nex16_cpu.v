@@ -251,3 +251,4 @@ module nex16_cpu (
                         end else if (cond_ok(iw[11:8], fz, fn, fc, fv)) pc <= pc + sx8w;
                         state <= S_FETCH;
                     end
+                    4'h7: case (iw[11:8])

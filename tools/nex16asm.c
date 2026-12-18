@@ -188,3 +188,5 @@ static int split_ops(char *s, char *ops[], int max)
     return n;
 }
 
+typedef struct { int seg, base, hasdisp; long disp; } Mem;
+

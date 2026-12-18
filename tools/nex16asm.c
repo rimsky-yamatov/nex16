@@ -220,3 +220,8 @@ static int parse_mem(const char *s, Mem *m)
 }
 
 /* ------------------------------------------------------------------ output */
+static void put_byte(int b)
+{
+    if (pc < 0 || pc >= IMGSIZE) { if (pass == 2) err("address 0x%x outside 4 KiB image", pc); pc++; return; }
+    image[pc++] = (uint8_t)b;
+}

@@ -49,3 +49,7 @@ module nex16_soc #(
         .irq(irq), .irq_vec(irq_vec), .irq_ack(irq_ack), .nmi(1'b0), .halted(halted)
     );
 
+    always @(posedge clk)
+        if (rst) bus_ready <= 1'b0;
+        else     bus_ready <= bus_req & ~bus_ready;
+

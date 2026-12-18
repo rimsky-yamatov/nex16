@@ -132,3 +132,7 @@ vputs:  ldb  r0, [cs:r2]
         bra  vputs
 vp_end: ret
 
+; ---- conout: character r0 -> console (preserves r0) ------------------------
+conout: push r0
+        cmp  r0, 0x0D
+        beq  co_cr

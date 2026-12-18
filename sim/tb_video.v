@@ -7,3 +7,12 @@ module tb_video;
     always #19.84 pclk = ~pclk;                  // 25.2 MHz
     wire [5:0] led; wire txd;
     wire hs, vs, de; wire [7:0] r, g, b;
+    nex16_soc #(.ROM_FILE("rom_boot.hex"), .FONT_FILE("font8x16.hex"), .CLK_HZ(100000), .BAUD(10000)) dut (
+        .clk(clk), .rst(rst), .led(led), .uart_tx(txd), .uart_rx(rxd),
+        .pclk(pclk), .prst(prst), .vid_hs(hs), .vid_vs(vs), .vid_de(de), .vid_r(r), .vid_g(g), .vid_b(b));
+    initial begin #100 rst = 1'b0; `ifdef SCROLL
+        #20_000_000 prst = 1'b0; end
+`else
+        #4_000_000 prst = 1'b0; end
+`endif   // video starts after the CPU has drawn the screen
+

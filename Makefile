@@ -48,3 +48,6 @@ pnr: synth
 	  --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=../constraints/tangnano9k.cst
 	cd build && gowin_pack -d GW1N-9C -o nex16.fs nex16_pnr.json
 
+flash: pnr
+	openFPGALoader -b tangnano9k build/nex16.fs
+

@@ -14,3 +14,4 @@ module nex16_dvi_tx (
 );
     wire [9:0] t0, t1, t2;
     nex16_tmds_enc e0 (.clk(pclk), .d(b), .c0(hs),   .c1(vs),   .de(de), .q(t0));
+    nex16_tmds_enc e1 (.clk(pclk), .d(g), .c0(1'b0), .c1(1'b0), .de(de), .q(t1));

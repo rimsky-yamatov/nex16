@@ -114,3 +114,9 @@ module nex16_soc #(
         .vblank(vblank)
     );
 
+    // ------------------------------------------------------- peripherals
+    wire io_acc = acc & bus_io;
+    wire io_wr  = io_acc & bus_we;
+    wire io_rd  = io_acc & ~bus_we;
+    wire [15:0] port = bus_addr[15:0];
+

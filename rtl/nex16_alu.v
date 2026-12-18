@@ -19,3 +19,15 @@ module nex16_alu (
     output reg        wr,       // write y back to destination
     output reg        setf      // update Z/N/C/V
 );
+    // ---------------- shared add / subtract -------------------------------
+    wire is_neg = (func == 6'h10);
+    wire is_sub = (func == 6'h03) || (func == 6'h04) || (func == 6'h08) || is_neg;
+    wire [15:0] ax   = is_neg ? 16'd0 : a;
+    wire [15:0] bx   = is_sub ? ~b : b;
+    wire        cx   = (func == 6'h02) ? cin :                   // ADC
+                       (func == 6'h03 || func == 6'h08 || is_neg) ? 1'b1 :   // SUB CMP NEG
+                       (func == 6'h04) ? ~cin : 1'b0;           // SBC / ADD
+    wire [16:0] sum  = {1'b0, ax} + {1'b0, bx} + {16'd0, cx};
+    wire        s_c  = is_sub ? ~sum[16] : sum[16];
+    wire        s_v  = (ax[15] == bx[15]) && (sum[15] != ax[15]);
+

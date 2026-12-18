@@ -48,3 +48,8 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
         end
     end
 
+    // ------------------------------------------------ cursor CDC (slow signals)
+    reg [10:0] cp1, cp2;
+    reg [1:0]  cc1, cc2;
+    always @(posedge pclk) begin cp1 <= cur_pos_a; cp2 <= cp1; cc1 <= cur_ctl_a; cc2 <= cc1; end
+

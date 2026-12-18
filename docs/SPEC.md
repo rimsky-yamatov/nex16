@@ -57,3 +57,7 @@ MOV/SWAP/EXTB/ZEXTB はフラグ不変。MUL/DIV/MOD は16サイクルの逐次�
 ベクタテーブルは物理0番地、256本×4バイト（オフセット,セグメント）。INT/IRQ/NMI/不正命令で FLAGS→CS→PC をスタックに積み、I=0、`[0:vec*4]`へ分岐。RETIで復帰。
 ベクタ: 2=NMI、6=不正命令、0x20=タイマ、0x21=UART受信、INT n は任意。割り込みは命令境界と、ブロック命令の1要素ごとに受け付ける（途中で割り込まれたブロック命令はレジスタの進捗を保ったまま再開）。HLTはIRQ/NMIで復帰。
 
+## 5. バス（CPU↔SoC）
+
+`bus_req/we/io/addr[19:0]/wdata/be[1:0]` → `bus_rdata/bus_ready`。マスタは ready まで保持。デバイスは `req && !ready` の1サイクルだけ動作する。ワード幅バス、IOは `bus_io=1` で16bitポート番号。BSRAMなら1アクセス2クロック。PSRAMなど低速デバイスも ready を遅らせるだけで接続可能。
+

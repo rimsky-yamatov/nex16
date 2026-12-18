@@ -375,3 +375,7 @@ module nex16_cpu (
                 else begin ret <= blk_fill ? S_BLK3 : S_BLK2; state <= S_WAIT; end
             end
             S_BLK2: begin ret <= S_BLK3; state <= S_WAIT; end
+            S_BLK3: begin
+                if (!blk_fill) wr_r(4, ir[2] ? r[4] - blk_step : r[4] + blk_step);
+                state <= S_BLK4;
+            end

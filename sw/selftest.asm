@@ -402,3 +402,16 @@ w16:    hlt
         out  [P_TCTL], r0
         cmp  sp, 0x7000
         bne  fail
+; ---- T17 illegal opcode trap ----------------------------------------------
+        movq r6, 17
+        mov  r0, isr6
+        st   [ds:0x18], r0
+        mov  r0, 0xF000
+        st   [ds:0x1A], r0
+        movq r4, 0
+        .word 0xF000
+        cmp  r4, 0x66
+        bne  fail
+        cmp  sp, 0x7000
+        bne  fail
+

@@ -183,3 +183,9 @@ module nex16_cpu (
                 m_start = 1'b1; m_we = 1'b1; m_byte = ir[0];
                 ps = sg[1]; po = r[5]; m_wdata = biu_rdata;
             end
+            S_IO:    begin
+                m_start = 1'b1; m_io = 1'b1; m_we = ir[5];
+                raw = 1'b1; raddr = {4'd0, ir[4] ? imm : r[f_rs]}; m_wdata = alu_a;
+            end
+            default: ;
+        endcase

@@ -318,3 +318,15 @@ module nex16_cpu (
                 end
             end
 
+            S_MUL: begin
+                if (cnt == 5'd16) begin
+                    wr_r(ir[11:9], mul_res);
+                    fz <= (mul_res == 16'd0); fn <= mul_res[15];
+                    fc <= (ir[5:0] == 6'h11) && (dr != 16'd0); fv <= 1'b0;
+                    state <= S_FETCH;
+                end else begin
+                    dr <= msum[16:1]; dq <= {msum[0], dq[15:1]}; cnt <= cnt + 5'd1;
+                end
+            end
+
+            // --------------------------------------------- load / store

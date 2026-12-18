@@ -362,3 +362,4 @@ module nex16_cpu (
             S_JF2:   begin pc <= tgt; wr_s(3, imm); state <= S_FETCH; end
 
             // ------------------------------------------------ interrupt
+            S_INT0: begin pv <= flagw; pret <= S_INT1; state <= S_PUSH; end

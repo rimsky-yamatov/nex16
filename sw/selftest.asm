@@ -19,3 +19,11 @@ start:  mov  sp, 0x7000
         add  r0, 7
         cmp  r0, 12
         bne  f1
+; ---- T2 sub / borrow / flags ----------------------------------------------
+        movq r6, 2
+        movq r0, 3
+        sub  r0, 5
+        bcc  f1
+        bpl  f1
+        cmp  r0, 0xFFFE
+        bne  f1

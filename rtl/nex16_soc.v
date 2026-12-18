@@ -53,3 +53,5 @@ module nex16_soc #(
         if (rst) bus_ready <= 1'b0;
         else     bus_ready <= bus_req & ~bus_ready;
 
+    wire acc = bus_req & ~bus_ready;                 // single-cycle access strobe
+

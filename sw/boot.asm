@@ -186,3 +186,5 @@ s_title:  .asciz "Nex16  16-bit CPU  -  PC-98 style text console"
           .align 2
 s_sub:    .asciz "80x25 text, 8x16 font, 8 colours, HDMI 640x480"
           .align 2
+s_c1:     .asciz "Colour 1 : BLUE"
+          .align 2

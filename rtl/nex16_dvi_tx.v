@@ -27,3 +27,7 @@ module nex16_dvi_tx (
     OSER10 s2 (.Q(ser[2]), .D0(t2[0]), .D1(t2[1]), .D2(t2[2]), .D3(t2[3]), .D4(t2[4]),
                .D5(t2[5]), .D6(t2[6]), .D7(t2[7]), .D8(t2[8]), .D9(t2[9]),
                .FCLK(fclk), .PCLK(pclk), .RESET(rst));
+    OSER10 sc (.Q(ser[3]), .D0(1'b1), .D1(1'b1), .D2(1'b1), .D3(1'b1), .D4(1'b1),
+               .D5(1'b0), .D6(1'b0), .D7(1'b0), .D8(1'b0), .D9(1'b0),
+               .FCLK(fclk), .PCLK(pclk), .RESET(rst));
+

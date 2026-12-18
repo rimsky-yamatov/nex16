@@ -237,3 +237,17 @@
 <text class="tt" x="30" y="42">nex16_cpu — datapath / control schematic</text>
 <text class="ts" x="30" y="66">Multi-cycle design: one instruction = FETCH → DEC → (IMM) → EXEC states.  Thick = 16-bit bus, thin = control, dashed = control fan-out.</text>
 
+<!-- BIU -->
+<rect class="box" x="60" y="400" width="200" height="220" rx="4"/>
+<text class="tb" x="160" y="424" text-anchor="middle">nex16_biu</text>
+<text class="ts" x="160" y="446" text-anchor="middle">in: start · we · byte_op · io_op</text>
+<text class="ts" x="160" y="462" text-anchor="middle">addr[19:0] · wdata[15:0]</text>
+<text class="ts" x="160" y="486" text-anchor="middle">out: done · rdata[15:0]</text>
+<text class="ts" x="160" y="510" text-anchor="middle">odd-address word →</text>
+<text class="ts" x="160" y="526" text-anchor="middle">two byte transfers</text>
+<text class="ts" x="160" y="550" text-anchor="middle">IO: 16-bit port, be = 11</text>
+<text class="ts" x="160" y="590" text-anchor="middle">bus_req/we/io/addr/be/</text>
+<text class="ts" x="160" y="606" text-anchor="middle">wdata ⇄ rdata/ready</text>
+<path class="tap" d="M20,540 H60" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text class="tr" x="8" y="520">system bus</text>
+

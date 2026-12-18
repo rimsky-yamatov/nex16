@@ -367,3 +367,6 @@ module nex16_cpu (
             S_INT2: begin pv <= rpc;   pret <= S_INT3; state <= S_PUSH; end
             S_INT3: begin ret <= S_INT4; state <= S_WAIT; end
             S_INT4: begin tgt <= biu_rdata; ret <= S_INT5; state <= S_WAIT; end
+            S_INT5: begin pc <= tgt; wr_s(3, biu_rdata); fi <= 1'b0; state <= S_FETCH; end
+
+            // ------------------------------------------------ block ops

@@ -330,3 +330,4 @@ module nex16_cpu (
             end
 
             // --------------------------------------------- load / store
+            S_MEM: begin ret <= is_st ? S_FETCH : S_LDD; state <= S_WAIT; end

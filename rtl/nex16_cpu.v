@@ -342,3 +342,6 @@ module nex16_cpu (
             S_POP:  begin ret <= S_POPD; state <= S_WAIT; end
             S_POPD: begin wr_r(7, r[7] + 16'd2); pv <= biu_rdata; state <= pret; end
             S_POPR: begin wr_r(ir[11:9], pv); state <= S_FETCH; end
+            S_POPF1: begin {fi, fv, fc, fn, fz} <= pv[4:0]; state <= S_FETCH; end
+
+            // ------------------------------------------- jumps / calls

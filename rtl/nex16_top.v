@@ -34,3 +34,7 @@ module nex16_top (
         .FBDSEL(6'b0), .IDSEL(6'b0), .ODSEL(6'b0), .PSDA(4'b0), .DUTYDA(4'b0), .FDLY(4'b0),
         .CLKOUT(fclk), .LOCK(pll_lock), .CLKOUTP(), .CLKOUTD(), .CLKOUTD3()
     );
+    CLKDIV #(.DIV_MODE("5"), .GSREN("false")) u_div5 (
+        .HCLKIN(fclk), .RESETN(pll_lock), .CALIB(1'b0), .CLKOUT(pclk)
+    );
+

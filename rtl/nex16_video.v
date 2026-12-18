@@ -53,3 +53,8 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
     reg [1:0]  cc1, cc2;
     always @(posedge pclk) begin cp1 <= cur_pos_a; cp2 <= cp1; cc1 <= cur_ctl_a; cc2 <= cc1; end
 
+    // ------------------------------------------------------------ fetch
+    wire [6:0] cell_c = hc[9:3];
+    wire [2:0] ph     = hc[2:0];
+    always @(posedge pclk) if (ph == 3'd0) v_addr <= rowb + {4'd0, cell_c};
+

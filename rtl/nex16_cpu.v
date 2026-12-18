@@ -137,3 +137,8 @@ module nex16_cpu (
 
     wire do_alu = ((state == S_DEC) && (maj == 4'd0 || maj == 4'd3)) || (state == S_ALU);
 
+    // divider helpers
+    wire [16:0] sh17    = {dr, dq[15]};
+    wire [16:0] dsub    = sh17 - {1'b0, alu_b};
+    wire [15:0] div_res = (ir[5:0] == 6'h14) ? dq : dr;
+

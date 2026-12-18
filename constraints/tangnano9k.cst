@@ -1,1 +1,4 @@
 // Tang Nano 9K pin constraints for nex16_top (check against your board revision's schematic)
+IO_LOC  "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+

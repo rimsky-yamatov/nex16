@@ -5,3 +5,6 @@ SIMRTL = rtl/nex16_alu.v rtl/nex16_biu.v rtl/nex16_cpu.v rtl/nex16_uart.v rtl/ne
 ALLRTL = $(SIMRTL) rtl/nex16_tmds_enc.v rtl/nex16_dvi_tx.v rtl/nex16_top.v
 ASM    = build/nex16asm
 
+.PHONY: all test video synth pnr flash schematics clean
+all: test
+

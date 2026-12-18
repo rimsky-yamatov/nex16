@@ -22,3 +22,9 @@ int main(int argc, char **argv)
         if ((buf[28] | (buf[29] << 8)) != 8) { fprintf(stderr, "width must be 8\n"); return 1; }
     } else { fprintf(stderr, "not a PSF font (did you gunzip it?)\n"); return 1; }
     if (size != 16 || glyphs < 256 || off + 256 * 16 > n) { fprintf(stderr, "need an 8x16 font with >=256 glyphs\n"); return 1; }
+    FILE *o = fopen(argv[2], "w");
+    if (!o) { perror(argv[2]); return 1; }
+    for (int i = 0; i < 256 * 16; i++) fprintf(o, "%02x\n", buf[off + i]);
+    fclose(o);
+    return 0;
+}

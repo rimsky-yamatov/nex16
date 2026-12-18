@@ -127,3 +127,8 @@ module nex16_cpu (
     wire        fn_mul  = (f_fn == 6'h11) || (f_fn == 6'h12) || (f_fn == 6'h13);
     wire        fn_slow = fn_div | fn_mul;
 
+    wire [15:0] alu_a = r[f_rd];
+    wire [15:0] alu_b = (maj == 4'd1) ? imm : (maj == 4'd3) ? sx9 : r[f_rs];
+    wire [15:0] alu_y;
+    wire        alu_c, alu_v, alu_wr, alu_setf;
+

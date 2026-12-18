@@ -13,3 +13,15 @@ module tb_tmds;
 
     always @(posedge clk) begin d1 <= d; de1 <= de; d2 <= d1; de2 <= de1; end
 
+    always @(negedge clk) if (de1) begin
+        m = q[9] ? ~q[7:0] : q[7:0];
+        dec[0] = m[0];
+        for (i = 1; i < 8; i = i + 1)
+            dec[i] = q[8] ? (m[i] ^ m[i-1]) : ~(m[i] ^ m[i-1]);
+        n = n + 1;
+        if (dec !== d1) begin errors = errors + 1; if (errors < 5) $display("MISMATCH d=%h dec=%h q=%b", d1, dec, q); end
+        run = run + (q[0]+q[1]+q[2]+q[3]+q[4]+q[5]+q[6]+q[7]+q[8]+q[9]) * 2 - 10;
+        if (run > maxrun) maxrun = run;
+        if (-run > maxrun) maxrun = -run;
+    end
+

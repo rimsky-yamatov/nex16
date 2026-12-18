@@ -145,3 +145,9 @@ static long expr(const char *s)
 /* ---------------------------------------------------------------- operands */
 static int ieq(const char *a, const char *b) { return strcasecmp(a, b) == 0; }
 
+static int reg_of(const char *s)
+{
+    if (ieq(s, "sp")) return 7;
+    if ((s[0] == 'r' || s[0] == 'R') && s[1] >= '0' && s[1] <= '7' && s[2] == 0) return s[1] - '0';
+    return -1;
+}

@@ -364,3 +364,4 @@ module nex16_cpu (
             // ------------------------------------------------ interrupt
             S_INT0: begin pv <= flagw; pret <= S_INT1; state <= S_PUSH; end
             S_INT1: begin pv <= sg[3]; pret <= S_INT2; state <= S_PUSH; end
+            S_INT2: begin pv <= rpc;   pret <= S_INT3; state <= S_PUSH; end

@@ -151,3 +151,10 @@ co_cr:  mov  r4, r6                      ; r6 = (r6 / 80 + 1) * 80
         mul  r4, 80
         mov  r6, r4
         bra  co_chk
+co_bs:  cmp  r6, 0
+        beq  co_end
+        dec  r6
+        mov  r4, r6
+        shl  r4, 1
+        mov  r3, 0x20
+        st   [es:r4], r3

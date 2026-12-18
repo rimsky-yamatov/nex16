@@ -151,3 +151,11 @@ static int reg_of(const char *s)
     if ((s[0] == 'r' || s[0] == 'R') && s[1] >= '0' && s[1] <= '7' && s[2] == 0) return s[1] - '0';
     return -1;
 }
+static int seg_of(const char *s)
+{
+    if (ieq(s, "ds")) return 0;
+    if (ieq(s, "es")) return 1;
+    if (ieq(s, "ss")) return 2;
+    if (ieq(s, "cs")) return 3;
+    return -1;
+}

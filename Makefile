@@ -19,3 +19,5 @@ build/rom_test.hex: sw/selftest.asm $(ASM)
 	$(ASM) $< -o $@
 build/rom_boot.hex: sw/boot.asm $(ASM)
 	$(ASM) $< -o $@
+# font8x16.hex is checked in (sw/).  Re-generate from a console font with:
+#   gunzip -c /usr/share/consolefonts/Lat15-Fixed16.psf.gz > build/font.psf && build/psf2hex build/font.psf sw/font8x16.hex

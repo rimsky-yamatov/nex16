@@ -55,3 +55,9 @@ module nex16_top (
     );
     assign led_n = ~led;
 
+    nex16_dvi_tx u_dvi (
+        .pclk(pclk), .fclk(fclk), .rst(prst),
+        .r(vr), .g(vg), .b(vb), .hs(hs), .vs(vs), .de(de),
+        .tmds_clk_p(tmds_clk_p), .tmds_clk_n(tmds_clk_n), .tmds_d_p(tmds_d_p), .tmds_d_n(tmds_d_n)
+    );
+endmodule

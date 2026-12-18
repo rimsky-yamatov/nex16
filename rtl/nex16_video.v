@@ -78,3 +78,10 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
 
     reg [7:0] sh;
     reg [2:0] shc;
+    always @(posedge pclk) begin
+        if (ph == 3'd7) begin
+            sh  <= (in_text && hc < 10'd640) ? bmp : 8'h00;
+            shc <= colx;
+        end else sh <= {sh[6:0], 1'b0};
+    end
+

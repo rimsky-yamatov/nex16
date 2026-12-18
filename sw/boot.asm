@@ -158,3 +158,9 @@ co_bs:  cmp  r6, 0
         shl  r4, 1
         mov  r3, 0x20
         st   [es:r4], r3
+co_chk: cmp  r6, 2000
+        blt  co_upd
+        mov  r4, 160                     ; scroll up one row (DS=ES=A000)
+        clr  r5
+        mov  r1, 1920
+        ldir

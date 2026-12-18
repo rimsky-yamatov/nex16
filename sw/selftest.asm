@@ -430,3 +430,5 @@ fhalt:  hlt
 ; ---- subroutines / handlers ------------------------------------------------
 sub1:   addq r4, 1
         ret
+farsub: movq r4, 0x33
+        retf

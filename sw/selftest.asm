@@ -299,3 +299,56 @@ jf1:    mov  r0, 0x0100
         bra  s14
 f6:     jmp  fail
 s14:
+; ---- T14 block operations --------------------------------------------------
+        movq r6, 14
+        mov  r0, 0xABCD
+        mov  r5, 0x500
+        movq r1, 8
+        fill
+        cmp  r1, 0
+        bne  f7
+        cmp  r5, 0x510
+        bne  f7
+        mov  r4, 0x500
+        mov  r5, 0x600
+        movq r1, 8
+        ldir
+        ld   r2, [ds:0x600]
+        cmp  r2, 0xABCD
+        bne  f7
+        ld   r2, [ds:0x60E]
+        cmp  r2, 0xABCD
+        bne  f7
+        ld   r2, [ds:0x610]
+        cmp  r2, 0
+        bne  f7
+        cmp  r4, 0x510
+        bne  f7
+        mov  r0, 0x1111
+        st   [ds:0x700], r0
+        mov  r0, 0x2222
+        st   [ds:0x70E], r0
+        mov  r4, 0x70E
+        mov  r5, 0x80E
+        movq r1, 8
+        lddr
+        ld   r2, [ds:0x800]
+        cmp  r2, 0x1111
+        bne  f7
+        ld   r2, [ds:0x80E]
+        cmp  r2, 0x2222
+        bne  f7
+        movq r0, 0x5A
+        mov  r5, 0x900
+        movq r1, 3
+        fillb
+        ld   r2, [ds:0x902]
+        cmp  r2, 0x005A
+        bne  f7
+        mov  r4, 0x900
+        mov  r5, 0xA01         ; unaligned byte copy
+        movq r1, 3
+        ldirb
+        ld   r2, [ds:0xA02]
+        cmp  r2, 0x5A5A
+        bne  f7

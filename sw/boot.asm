@@ -112,3 +112,10 @@ echo:   in   r1, [P_USTAT]
         out  [P_LED], r0
         bra  echo
 
+; ---- putc: r0 -> UART ------------------------------------------------------
+putc:   in   r1, [P_USTAT]
+        btst r1, 1                       ; tx busy?
+        bne  putc
+        out  [P_UDATA], r0
+        ret
+

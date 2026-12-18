@@ -264,3 +264,15 @@
 <text class="ts" x="170" y="300">biu_rdata</text>
 <path class="w" d="M430,136 V160" marker-end="url(#a)"/>
 
+<!-- sequencer -->
+<rect class="box" x="590" y="80" width="470" height="170" rx="4"/>
+<text class="tb" x="825" y="104" text-anchor="middle">Sequencer / decoder</text>
+<text class="ts" x="825" y="126" text-anchor="middle">states: FETCH WAIT DEC IMM ALU DIV MUL MEM LDD</text>
+<text class="ts" x="825" y="144" text-anchor="middle">PUSH POP RET CALL JMPA JF INT0-5 BLK BLK2-5 IO IOD HALT</text>
+<text class="ts" x="825" y="166" text-anchor="middle">return-state regs: ret · after_imm · pret</text>
+<text class="ts" x="825" y="188" text-anchor="middle">decode: maj=iw[15:12] f_rd=iw[11:9] f_rs=iw[8:6] fn=iw[5:0]</text>
+<text class="ts" x="825" y="210" text-anchor="middle">drives: wen/widx/wval · sen/sidx/sval · m_start/we/byte/io</text>
+<text class="ts" x="825" y="232" text-anchor="middle">one register write port per cycle</text>
+<path class="w" d="M540,205 H590" marker-end="url(#a)"/>
+<text class="ts" x="545" y="198">iw</text>
+

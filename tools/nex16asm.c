@@ -393,3 +393,7 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         }
     }
 
+    err("unknown mnemonic '%s'", m);
+}
+
+/* --------------------------------------------------------------- directives */

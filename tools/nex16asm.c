@@ -340,3 +340,10 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         put_word(expr(ops[0]));      /* segment */
         return;
     }
+    if (ieq(m, "int")) {
+        if (!need(1, nop_, m)) { put_word(0); return; }
+        long v = expr(ops[0]);
+        if (pass == 2 && (v < 0 || v > 255)) err("int number out of range");
+        put_word(0x7900 | (v & 0xFF));
+        return;
+    }

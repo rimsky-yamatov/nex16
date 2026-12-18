@@ -142,3 +142,8 @@ module nex16_cpu (
     wire [16:0] dsub    = sh17 - {1'b0, alu_b};
     wire [15:0] div_res = (ir[5:0] == 6'h14) ? dq : dr;
 
+    // multiplier helpers (shift-add, 16 cycles)
+    wire [16:0] msum    = {1'b0, dr} + (dq[0] ? {1'b0, alu_b} : 17'd0);
+    wire [15:0] mulhs_hi = dr - (alu_a[15] ? alu_b : 16'd0) - (alu_b[15] ? alu_a : 16'd0);
+    wire [15:0] mul_res = (ir[5:0] == 6'h11) ? dq : (ir[5:0] == 6'h12) ? dr : mulhs_hi;
+

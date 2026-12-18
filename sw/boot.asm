@@ -204,3 +204,5 @@ s_rev:    .asciz "Reverse video"
           .align 2
 s_ul:     .asciz "Underline"
           .align 2
+s_bl:     .asciz "Blinking"
+          .align 2

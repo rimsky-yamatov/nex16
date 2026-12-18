@@ -190,3 +190,33 @@ static int split_ops(char *s, char *ops[], int max)
 
 typedef struct { int seg, base, hasdisp; long disp; } Mem;
 
+static int parse_mem(const char *s, Mem *m)
+{
+    char buf[256];
+    size_t n = strlen(s);
+    if (n < 2 || s[0] != '[' || s[n - 1] != ']') return 0;
+    memcpy(buf, s + 1, n - 2); buf[n - 2] = 0;
+    char *p = trim(buf);
+    m->seg = 0; m->base = -1; m->hasdisp = 0; m->disp = 0;
+    if (isalpha((unsigned char)p[0]) && isalpha((unsigned char)p[1]) && p[2] == ':') {
+        char sn[3] = { p[0], p[1], 0 };
+        int sg = seg_of(sn);
+        if (sg >= 0) { m->seg = sg; p = trim(p + 3); }
+    }
+    char tok[64]; int k = 0; char *q = p;
+    while ((isalnum((unsigned char)*q) || *q == '_' || *q == '.') && k < 63) tok[k++] = *q++;
+    tok[k] = 0;
+    int r = k ? reg_of(tok) : -1;
+    if (r >= 0) {
+        m->base = r;
+        q = trim(q);
+        if (*q == '+') { m->hasdisp = 1; m->disp = expr(trim(q + 1)); }
+        else if (*q == '-') { m->hasdisp = 1; m->disp = expr(q); }
+        else if (*q) { err("bad memory operand '%s'", s); }
+    } else {
+        m->hasdisp = 1; m->disp = expr(p);
+    }
+    return 1;
+}
+
+/* ------------------------------------------------------------------ output */

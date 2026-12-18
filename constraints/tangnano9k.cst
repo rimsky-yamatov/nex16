@@ -5,3 +5,8 @@ IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC  "btn_n" 4;                       // S1, active low
 IO_PORT "btn_n" IO_TYPE=LVCMOS18 PULL_MODE=UP;
 
+IO_LOC  "uart_tx" 17;                    // to BL702 USB-UART
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "uart_rx" 18;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+

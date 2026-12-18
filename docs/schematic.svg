@@ -490,3 +490,21 @@
 <text class="ts" x="400" y="372">uart_tx</text>
 <text class="ts" x="400" y="422">uart_rx</text>
 
+<!-- right pins: LEDs -->
+<g class="t">
+<path class="w" d="M980,200 H1020"/><text x="972" y="205" text-anchor="end">led_n[0]</text><text class="ts" x="1026" y="192">10</text>
+<path class="w" d="M980,240 H1020"/><text x="972" y="245" text-anchor="end">led_n[1]</text><text class="ts" x="1026" y="232">11</text>
+<path class="w" d="M980,280 H1020"/><text x="972" y="285" text-anchor="end">led_n[2]</text><text class="ts" x="1026" y="272">13</text>
+<path class="w" d="M980,320 H1020"/><text x="972" y="325" text-anchor="end">led_n[3]</text><text class="ts" x="1026" y="312">14</text>
+<path class="w" d="M980,360 H1020"/><text x="972" y="365" text-anchor="end">led_n[4]</text><text class="ts" x="1026" y="352">15</text>
+<path class="w" d="M980,400 H1020"/><text x="972" y="405" text-anchor="end">led_n[5]</text><text class="ts" x="1026" y="392">16</text>
+</g>
+<rect class="ext" x="1130" y="180" width="260" height="240" rx="4"/>
+<text class="tb" x="1260" y="206" text-anchor="middle">6 user LEDs (on board)</text>
+<text class="ts" x="1260" y="226" text-anchor="middle">active low: pin = 0 → LED on</text>
+<text class="ts" x="1260" y="246" text-anchor="middle">LVCMOS18 · drive 8 mA</text>
+<text class="ts" x="1260" y="276" text-anchor="middle">led[5:0] = port 0010 bits (1 = on)</text>
+<text class="ts" x="1260" y="296" text-anchor="middle">led_n = ~led  (inverted in nex16_top)</text>
+<path class="w" d="M1020,200 H1130"/><path class="w" d="M1020,240 H1130"/><path class="w" d="M1020,280 H1130"/>
+<path class="w" d="M1020,320 H1130"/><path class="w" d="M1020,360 H1130"/><path class="w" d="M1020,400 H1130" marker-end="url(#a)"/>
+

@@ -57,3 +57,11 @@ module nex16_cpu (
 
     wire [15:0] flagw = {11'd0, fi, fv, fc, fn, fz};
 
+    // single write port into the register file / segment file (last call in a cycle wins)
+    task wr_r(input [2:0] idx, input [15:0] val);
+        begin wen = 1'b1; widx = idx; wval = val; end
+    endtask
+    task wr_s(input [1:0] idx, input [15:0] val);
+        begin sen = 1'b1; sidx = idx; sval = val; end
+    endtask
+

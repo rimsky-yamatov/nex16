@@ -166,3 +166,11 @@ module nex16_soc #(
             if (io_wr & (port == 16'h0010)) led_r <= bus_wdata[5:0];
             if (io_wr & (port == 16'h0040)) cur_pos <= bus_wdata[10:0];
             if (io_wr & (port == 16'h0041)) cur_ctl <= bus_wdata[1:0];
+            tick_div <= tick ? 16'd0 : tick_div + 16'd1;
+            if (tick) begin
+                ms_count <= ms_count + 16'd1;
+                if (tmr_en) begin
+                    if (tmr_cnt + 16'd1 >= tmr_reload) begin tmr_cnt <= 16'd0; tmr_flag <= 1'b1; end
+                    else tmr_cnt <= tmr_cnt + 16'd1;
+                end
+            end

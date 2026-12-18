@@ -276,3 +276,20 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         return;
     }
 
+    /* quick ops */
+    if (ieq(m, "movq") || ieq(m, "addq")) {
+        if (!need(2, nop_, m)) { put_word(0); return; }
+        int rd = need_reg(ops[0]);
+        long v = expr(ops[1]);
+        if (pass == 2 && (v < -256 || v > 255)) err("%s immediate %ld out of range -256..255", m, v);
+        put_word(((ieq(m, "movq") ? 2 : 3) << 12) | (rd << 9) | (v & 0x1FF));
+        return;
+    }
+    if (ieq(m, "inc") || ieq(m, "dec") || ieq(m, "clr")) {
+        if (!need(1, nop_, m)) { put_word(0); return; }
+        int rd = need_reg(ops[0]);
+        if (ieq(m, "clr")) put_word(0x2000 | (rd << 9));
+        else put_word(0x3000 | (rd << 9) | (ieq(m, "inc") ? 1 : 0x1FF));
+        return;
+    }
+

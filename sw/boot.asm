@@ -19,3 +19,4 @@ start:  mov  sp, 0x7000
         clr  r5                          ; clear characters
         mov  r1, 2000
         mov  r0, 0x0020
+        fill

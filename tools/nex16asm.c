@@ -245,3 +245,8 @@ static const struct { const char *n; int w; } fixed_tab[] = {
     {"ldir",0xD000},{"ldirb",0xD001},{"fill",0xD002},{"fillb",0xD003},{"lddr",0xD004},{"lddrb",0xD005},{NULL,0}
 };
 
+static int need(int n, int have, const char *m)
+{
+    if (n != have) { err("'%s' needs %d operand(s)", m, n); return 0; }
+    return 1;
+}

@@ -123,3 +123,7 @@ module nex16_cpu (
     wire [5:0]  f_fn = (maj == 4'd3) ? 6'h01 : iw[5:0];
     wire [15:0] sx9  = {{7{iw[8]}}, iw[8:0]};
     wire [15:0] sx8w = {{7{iw[7]}}, iw[7:0], 1'b0};
+    wire        fn_div  = (f_fn == 6'h14) || (f_fn == 6'h15);
+    wire        fn_mul  = (f_fn == 6'h11) || (f_fn == 6'h12) || (f_fn == 6'h13);
+    wire        fn_slow = fn_div | fn_mul;
+

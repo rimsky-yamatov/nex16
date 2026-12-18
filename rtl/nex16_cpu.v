@@ -340,3 +340,4 @@ module nex16_cpu (
             // -------------------------------------------- stack helpers
             S_PUSH: begin wr_r(7, r[7] - 16'd2); ret <= pret; state <= S_WAIT; end
             S_POP:  begin ret <= S_POPD; state <= S_WAIT; end
+            S_POPD: begin wr_r(7, r[7] + 16'd2); pv <= biu_rdata; state <= pret; end

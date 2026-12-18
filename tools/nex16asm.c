@@ -402,3 +402,10 @@ static void directive(const char *d, char *rest)
     if (ieq(d, ".org")) { pc = (int)expr(trim(rest)); return; }
     if (ieq(d, ".align")) { long a = expr(trim(rest)); if (a > 0) while (pc % a) put_byte(0); return; }
     if (ieq(d, ".space")) { long n = expr(trim(rest)); while (n-- > 0) put_byte(0); return; }
+    if (ieq(d, ".equ")) {
+        char *ops[2];
+        int n = split_ops(rest, ops, 2);
+        if (n != 2) { err(".equ name, value"); return; }
+        def_sym(ops[0], expr(ops[1]));
+        return;
+    }

@@ -55,3 +55,8 @@ module nex16_soc #(
 
     wire acc = bus_req & ~bus_ready;                 // single-cycle access strobe
 
+    wire sel_ram  = ~bus_io & (bus_addr[19:15] == 5'd0);
+    wire sel_rom  = ~bus_io & (bus_addr[19:16] == 4'hF);
+    wire sel_vram = ~bus_io & (bus_addr[19:14] == 6'b101000);   // A0000-A3FFF
+    wire v_attr_sel = bus_addr[13];                              // A2000-A3FFF = attributes
+

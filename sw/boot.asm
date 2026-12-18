@@ -103,3 +103,12 @@ uloop:  ldb  r0, [cs:r2]
         addq r2, 1
         bra  uloop
 
+echo:   in   r1, [P_USTAT]
+        btst r1, 0
+        beq  echo                        ; nothing received
+        in   r0, [P_UDATA]
+        call putc                        ; echo to serial
+        call conout                      ; and to the screen
+        out  [P_LED], r0
+        bra  echo
+

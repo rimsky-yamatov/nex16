@@ -229,3 +229,6 @@ module nex16_cpu (
                 state <= ret; cap_imm <= 1'b0;
                 if (cap_imm) imm <= biu_rdata;
             end
+            S_IMM:   begin pc <= pc + 16'd2; cap_imm <= 1'b1; ret <= after_imm; state <= S_WAIT; end
+
+            // ---------------------------------------------------- decode

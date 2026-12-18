@@ -88,3 +88,10 @@ chart:  st   [es:r5], r0
         cmp  r0, 0x7F
         bne  chart
 
+        mov  r2, s_prompt
+        mov  r5, 21*160+4
+        mov  r3, 0x00A1
+        call vputs
+        mov  r6, 22*80+4                 ; typing starts on row 22
+        out  [P_CURPOS], r6
+

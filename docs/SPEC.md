@@ -86,3 +86,9 @@ MOV/SWAP/EXTB/ZEXTB はフラグ不変。MUL/DIV/MOD は16サイクルの逐次�
 
 UARTは115200bps 8N1。クロックは27MHz直結。
 
+## 7. ツール
+
+- `tools/nex16asm.c` : Cで書いたアセンブラ（Python不要）。`nex16asm in.asm -o rom.hex [-s]`。構文: `label:`、`mov r1, 5`、`ld r1,[ds:r2+8]`、`st [es:0x100], r0`、`bne label`、`callf seg, off`、`.org .word .byte .asciz .equ .align .space`。
+- `make test` : アセンブル→シミュレーション。`make synth` / `make pnr` / `make flash` : 合成・配置配線・書き込み（nextpnr-himbaechel, gowin_pack, openFPGALoader が必要）。
+- ROM差し替え: `build/rom_boot.hex` を作り直して再合成（`$readmemh`でBSRAM初期化）。
+

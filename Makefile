@@ -1,0 +1,7 @@
+# Nex16 build (no Python needed).
+# Tools: gcc, iverilog, yosys, graphviz(dot), librsvg2-bin(rsvg-convert), imagemagick(convert)
+# Optional for FPGA: nextpnr-himbaechel, gowin_pack, openFPGALoader
+SIMRTL = rtl/nex16_alu.v rtl/nex16_biu.v rtl/nex16_cpu.v rtl/nex16_uart.v rtl/nex16_vram.v rtl/nex16_video.v rtl/nex16_soc.v
+ALLRTL = $(SIMRTL) rtl/nex16_tmds_enc.v rtl/nex16_dvi_tx.v rtl/nex16_top.v
+ASM    = build/nex16asm
+

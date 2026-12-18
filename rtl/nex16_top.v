@@ -8,3 +8,10 @@ module nex16_top (
     output       tmds_clk_p, tmds_clk_n,
     output [2:0] tmds_d_p,   tmds_d_n
 );
+    // ---- CPU reset
+    reg [7:0] por = 8'd0;
+    reg       b1 = 1'b1, b2 = 1'b1;
+    always @(posedge clk) begin
+        b1 <= btn_n; b2 <= b1;
+        if (por != 8'hFF) por <= por + 8'd1;
+    end

@@ -16,3 +16,10 @@ module tb_nex16;
 
     initial begin #100 rst = 1'b0; end
 
+    always @(posedge clk)
+        if (dut.bus_req && !dut.bus_ready && dut.bus_io && dut.bus_we && dut.bus_addr[15:0] == 16'h00FF) begin
+            if (dut.bus_wdata == 16'hCAFE) $display("PASS  (t=%0t ns)", $time);
+            else $display("FAIL  test %0d  (code %h)", dut.bus_wdata[7:0], dut.bus_wdata);
+            $finish;
+        end
+

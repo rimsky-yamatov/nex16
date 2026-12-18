@@ -124,3 +124,15 @@ module nex16_soc #(
     wire       tx_busy, rx_new;
     wire [7:0] rx_byte;
     reg        rx_ie;
+    // 64-byte receive FIFO (BSRAM): bytes are no longer lost while the CPU is busy (e.g. scrolling)
+    (* ram_style = "block" *) reg [7:0] rxf [0:63];
+    reg  [5:0] rxf_wp, rxf_rp;
+    reg  [6:0] rxf_cnt;
+    reg  [7:0] rxf_q;
+    wire       rx_valid = (rxf_cnt != 7'd0);
+    wire       rx_push  = rx_new & ~rxf_cnt[6];
+    wire       rx_pop   = io_rd & (port == 16'h0000) & rx_valid;
+    always @(posedge clk) begin
+        if (rx_push) rxf[rxf_wp] <= rx_byte;
+        rxf_q <= rxf[rxf_rp];
+    end

@@ -59,3 +59,17 @@ module nex16_biu (
                 end
                 st <= A1;
             end
+            A1: if (bus_ready) begin
+                if (r_unal) begin
+                    lo        <= bus_rdata[15:8];
+                    bus_addr  <= r_addr + 20'd1;
+                    bus_be    <= 2'b01;
+                    bus_wdata <= {r_wdata[15:8], r_wdata[15:8]};
+                    st        <= A2;
+                end else begin
+                    bus_req <= 1'b0;
+                    if (r_byte) rdata <= r_addr[0] ? {8'h00, bus_rdata[15:8]} : {8'h00, bus_rdata[7:0]};
+                    else        rdata <= bus_rdata;
+                    done <= 1'b1; st <= IDLE;
+                end
+            end

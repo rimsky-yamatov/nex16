@@ -210,3 +210,4 @@ s_vl:     .asciz "Vertical line"
           .align 2
 s_prompt: .asciz "UART console (type on the serial port):"
           .align 2
+s_uart:   .asciz "Nex16 ready\r\n"

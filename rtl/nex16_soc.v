@@ -42,3 +42,10 @@ module nex16_soc #(
     wire        irq, irq_ack, halted;
     wire [7:0]  irq_vec;
 
+    nex16_cpu u_cpu (
+        .clk(clk), .rst(rst),
+        .bus_req(bus_req), .bus_we(bus_we), .bus_io(bus_io), .bus_addr(bus_addr),
+        .bus_wdata(bus_wdata), .bus_be(bus_be), .bus_rdata(bus_rdata), .bus_ready(bus_ready),
+        .irq(irq), .irq_vec(irq_vec), .irq_ack(irq_ack), .nmi(1'b0), .halted(halted)
+    );
+

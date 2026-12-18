@@ -16,3 +16,14 @@ module nex16_uart #(parameter DIV = 234) (
     reg [15:0] tx_c;
     assign txd     = tx_sh[0];
     assign tx_busy = (tx_n != 4'd0);
+    always @(posedge clk) begin
+        if (rst) begin tx_sh <= 10'h3FF; tx_n <= 4'd0; tx_c <= 16'd0; end
+        else if (tx_n == 4'd0) begin
+            if (tx_start) begin tx_sh <= {1'b1, tx_data, 1'b0}; tx_n <= 4'd10; tx_c <= DIV - 1; end
+        end else begin
+            if (tx_c == 16'd0) begin
+                tx_sh <= {1'b1, tx_sh[9:1]}; tx_n <= tx_n - 4'd1; tx_c <= DIV - 1;
+            end else tx_c <= tx_c - 16'd1;
+        end
+    end
+

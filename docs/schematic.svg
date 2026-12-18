@@ -299,3 +299,18 @@
 <path class="wd" d="M1245,290 V320" marker-end="url(#ap)"/>
 <text class="tl" x="1100" y="284">control fan-out (state-dependent)</text>
 
+<!-- register file -->
+<rect class="mem" x="320" y="320" width="230" height="190" rx="4"/>
+<text class="tb" x="435" y="344" text-anchor="middle">Register file</text>
+<text class="ts" x="435" y="364" text-anchor="middle">R0 R1 R2 R3 R4 R5 R6 R7</text>
+<text class="ts" x="435" y="382" text-anchor="middle">16 bit × 8 (flip-flops)</text>
+<text class="ts" x="435" y="404" text-anchor="middle">R7 = SP · R1 = count</text>
+<text class="ts" x="435" y="420" text-anchor="middle">R4 src · R5 dst · R0 fill</text>
+<text class="ts" x="435" y="446" text-anchor="middle">W: wen · widx · wval</text>
+<text class="ts" x="435" y="466" text-anchor="middle">A: r[f_rd]   B: r[f_rs]</text>
+<text class="ts" x="435" y="484" text-anchor="middle">C: r[iw[2:0]] (JMP/CALL reg, WSEG)</text>
+<path class="wb" d="M550,350 H820" marker-end="url(#a)"/>
+<text class="ts" x="620" y="344">alu_a  (A port)</text>
+<path class="wb" d="M550,420 H640" marker-end="url(#a)"/>
+<text class="ts" x="560" y="414">B port</text>
+

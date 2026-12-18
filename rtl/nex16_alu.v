@@ -43,3 +43,6 @@ module nex16_alu (
     wire [15:0] mshr = 16'hFFFF >> n;                            // bits kept by SHR
     wire        rc   = (n == 4'd0) ? cin : (left ? rot[0] : rot[15]);
 
+    always @* begin
+        y = 16'h0000; c = 1'b0; v = 1'b0; wr = 1'b1; setf = 1'b1;
+        case (func)

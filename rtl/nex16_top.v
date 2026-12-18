@@ -38,3 +38,9 @@ module nex16_top (
         .HCLKIN(fclk), .RESETN(pll_lock), .CALIB(1'b0), .CLKOUT(pclk)
     );
 
+    reg [2:0] prst_sr = 3'b111;
+    always @(posedge pclk or negedge pll_lock)
+        if (!pll_lock) prst_sr <= 3'b111;
+        else           prst_sr <= {prst_sr[1:0], 1'b0};
+    wire prst = prst_sr[2];
+

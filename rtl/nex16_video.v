@@ -30,3 +30,21 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
     wire vlast = (vc == 10'd524);
     wire [9:0] vc_n = vlast ? 10'd0 : vc + 10'd1;
 
+    always @(posedge pclk) begin
+        if (prst) begin
+            hc <= 10'd0; vc <= 10'd0; in_text <= 1'b0; lcnt <= 4'd0; rowb <= 11'd0; fcnt <= 6'd0;
+        end else begin
+            hc <= hlast ? 10'd0 : hc + 10'd1;
+            if (hlast) begin
+                vc <= vc_n;
+                if (vlast) fcnt <= fcnt + 6'd1;
+                if (vc_n == 10'd40) begin in_text <= 1'b1; lcnt <= 4'd0; rowb <= 11'd0; end
+                else if (vc_n == 10'd440) in_text <= 1'b0;
+                else if (in_text) begin
+                    lcnt <= lcnt + 4'd1;
+                    if (lcnt == 4'd15) rowb <= rowb + 11'd80;
+                end
+            end
+        end
+    end
+

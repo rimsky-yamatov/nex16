@@ -18,3 +18,7 @@ module nex16_vram (
     (* ram_style = "block" *) reg [7:0] cl [0:2047];
     (* ram_style = "block" *) reg [7:0] ch [0:2047];
     (* ram_style = "block" *) reg [7:0] at [0:2047];
+`ifndef SYNTHESIS
+    integer k;
+    initial for (k = 0; k < 2048; k = k + 1) begin cl[k] = 8'h20; ch[k] = 8'h00; at[k] = 8'h00; end
+`endif

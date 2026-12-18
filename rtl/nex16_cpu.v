@@ -303,3 +303,5 @@ module nex16_cpu (
             end
 
             // ------------------------------------------------- ALU / DIV
+            S_ALU: if (fn_slow) begin dq <= alu_a; dr <= 16'd0; cnt <= 5'd0; state <= fn_mul ? S_MUL : S_DIV; end
+                   else state <= S_FETCH;

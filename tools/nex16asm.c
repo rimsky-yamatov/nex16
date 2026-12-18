@@ -435,3 +435,5 @@ static void directive(const char *d, char *rest)
     err("unknown directive '%s'", d);
 }
 
+static void do_line(char *line)
+{

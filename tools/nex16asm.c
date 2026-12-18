@@ -293,3 +293,20 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         return;
     }
 
+    /* load / store */
+    int ld = ieq(m, "ld") || ieq(m, "ldb") || ieq(m, "ldbs");
+    int st = ieq(m, "st") || ieq(m, "stb");
+    if (ld || st) {
+        if (!need(2, nop_, m)) { put_word(0); return; }
+        Mem mm; int rd;
+        int byte = ieq(m, "ldb") || ieq(m, "ldbs") || ieq(m, "stb");
+        int sx = ieq(m, "ldbs");
+        if (ld) { rd = need_reg(ops[0]); if (!parse_mem(ops[1], &mm)) { err("memory operand expected"); return; } }
+        else    { rd = need_reg(ops[1]); if (!parse_mem(ops[0], &mm)) { err("memory operand expected"); return; } }
+        int w = ((ld ? 4 : 5) << 12) | (rd << 9) | ((mm.base < 0 ? 0 : mm.base) << 6) | (mm.seg << 4) |
+                (byte << 3) | (sx << 2) | (mm.hasdisp << 1) | (mm.base < 0);
+        put_word(w);
+        if (mm.hasdisp) put_word(mm.disp);
+        return;
+    }
+

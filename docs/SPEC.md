@@ -45,3 +45,6 @@
 | D | ブロック: `[1:0]`=0 LDIR(word) 1 LDIRB 2 FILL 3 FILLB、`[2]`=1で逆方向(LDDR) |
 | その他 | 不正命令 → INT 6 |
 
+**ALU func**: 00 MOV, 01 ADD, 02 ADC, 03 SUB, 04 SBC, 05 AND, 06 OR, 07 XOR, 08 CMP, 09 TEST, 0A SHL, 0B SHR, 0C SAR, 0D ROL, 0E ROR, 0F NOT, 10 NEG, 11 MUL(下位), 12 MULH(符号なし上位), 13 MULHS(符号付き上位), 14 DIV, 15 MOD, 16 SWAP, 17 EXTB, 18 ZEXTB。
+MOV/SWAP/EXTB/ZEXTB はフラグ不変。MUL/DIV/MOD は16サイクルの逐次演算。0除算は商FFFF・剰余=被除数・C=1（例外なし）。
+

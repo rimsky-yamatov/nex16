@@ -147,3 +147,7 @@ module nex16_cpu (
     wire [15:0] mulhs_hi = dr - (alu_a[15] ? alu_b : 16'd0) - (alu_b[15] ? alu_a : 16'd0);
     wire [15:0] mul_res = (ir[5:0] == 6'h11) ? dq : (ir[5:0] == 6'h12) ? dr : mulhs_hi;
 
+    // memory EA
+    wire [15:0] mem_ea  = (ir[0] ? 16'd0 : r[f_rs]) + (ir[1] ? imm : 16'd0);
+    wire        is_st   = (ir[15:12] == 4'd5);
+

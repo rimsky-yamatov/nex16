@@ -159,3 +159,10 @@ static int seg_of(const char *s)
     if (ieq(s, "cs")) return 3;
     return -1;
 }
+static char *trim(char *s)
+{
+    while (*s == ' ' || *s == '\t') s++;
+    char *e = s + strlen(s);
+    while (e > s && (e[-1] == ' ' || e[-1] == '\t' || e[-1] == '\r' || e[-1] == '\n')) *--e = 0;
+    return s;
+}

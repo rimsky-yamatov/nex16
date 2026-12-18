@@ -121,3 +121,5 @@ module nex16_cpu (
     wire [2:0]  f_rd = iw[11:9];
     wire [2:0]  f_rs = iw[8:6];
     wire [5:0]  f_fn = (maj == 4'd3) ? 6'h01 : iw[5:0];
+    wire [15:0] sx9  = {{7{iw[8]}}, iw[8:0]};
+    wire [15:0] sx8w = {{7{iw[7]}}, iw[7:0], 1'b0};

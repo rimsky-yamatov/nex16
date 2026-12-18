@@ -14,3 +14,5 @@ module tb_nex16;
         .clk(clk), .rst(rst), .led(led), .uart_tx(uart_tx), .uart_rx(1'b1),
         .pclk(pclk), .prst(1'b0), .vid_hs(), .vid_vs(), .vid_de(), .vid_r(), .vid_g(), .vid_b());
 
+    initial begin #100 rst = 1'b0; end
+

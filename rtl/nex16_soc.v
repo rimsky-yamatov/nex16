@@ -106,3 +106,11 @@ module nex16_soc #(
     reg        vb1, vb2;
     always @(posedge clk) begin vb1 <= vblank; vb2 <= vb1; end
 
+    nex16_video #(.FONT_FILE(FONT_FILE)) u_video (
+        .pclk(pclk), .prst(prst),
+        .v_addr(v_addr), .v_char(v_char), .v_attr(v_attr),
+        .cur_pos_a(cur_pos), .cur_ctl_a(cur_ctl),
+        .hs(vid_hs), .vs(vid_vs), .de(vid_de), .r(vid_r), .g(vid_g), .b(vid_b),
+        .vblank(vblank)
+    );
+

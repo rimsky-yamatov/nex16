@@ -38,3 +38,8 @@ module nex16_tmds_enc (
             q[8]   <= qm[8];
             q[7:0] <= qm[8] ? qm[7:0] : ~qm[7:0];
             cnt    <= qm[8] ? cnt + dn : cnt - dn;
+        end else if ((cnt > 6'sd0 && n1q > n0q) || (cnt < 6'sd0 && n0q > n1q)) begin
+            q[9]   <= 1'b1;
+            q[8]   <= qm[8];
+            q[7:0] <= ~qm[7:0];
+            cnt    <= cnt + (qm[8] ? 6'sd2 : 6'sd0) - dn;

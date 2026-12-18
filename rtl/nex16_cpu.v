@@ -115,3 +115,9 @@ module nex16_cpu (
     assign irq_ack  = int_now & ~nmi_pend & irq;
     assign halted   = (state == S_HALT);
 
+    // --------------------------------------------------------------- decode
+    wire [15:0] iw   = (state == S_DEC) ? biu_rdata : ir;
+    wire [3:0]  maj  = iw[15:12];
+    wire [2:0]  f_rd = iw[11:9];
+    wire [2:0]  f_rs = iw[8:6];
+    wire [5:0]  f_fn = (maj == 4'd3) ? 6'h01 : iw[5:0];

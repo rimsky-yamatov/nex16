@@ -338,3 +338,4 @@ module nex16_cpu (
             end
 
             // -------------------------------------------- stack helpers
+            S_PUSH: begin wr_r(7, r[7] - 16'd2); ret <= pret; state <= S_WAIT; end

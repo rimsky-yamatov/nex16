@@ -37,3 +37,8 @@ static void err(const char *fmt, ...)
 }
 
 /* ---------------------------------------------------------------- symbols */
+static Sym *find_sym(const char *n)
+{
+    for (int i = 0; i < nsym; i++) if (!strcmp(syms[i].name, n)) return &syms[i];
+    return NULL;
+}

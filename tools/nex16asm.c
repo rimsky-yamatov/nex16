@@ -437,3 +437,11 @@ static void directive(const char *d, char *rest)
 
 static void do_line(char *line)
 {
+    /* strip comment (not inside a string) */
+    int instr = 0;
+    for (char *p = line; *p; p++) {
+        if (*p == '"') instr = !instr;
+        if (*p == '\'' && !instr && p[1] && p[2] == '\'') { p += 2; continue; }
+        if (*p == ';' && !instr) { *p = 0; break; }
+    }
+    char *p = trim(line);

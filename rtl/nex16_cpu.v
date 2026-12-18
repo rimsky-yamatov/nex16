@@ -370,3 +370,7 @@ module nex16_cpu (
             S_INT5: begin pc <= tgt; wr_s(3, biu_rdata); fi <= 1'b0; state <= S_FETCH; end
 
             // ------------------------------------------------ block ops
+            S_BLK: begin
+                if (r[1] == 16'd0) state <= S_FETCH;
+                else begin ret <= blk_fill ? S_BLK3 : S_BLK2; state <= S_WAIT; end
+            end

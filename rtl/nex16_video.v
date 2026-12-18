@@ -95,3 +95,6 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
         hs_d  <= {hs_d[6:0],  hs_n};
         vs_d  <= {vs_d[6:0],  vs_n};
     end
+    assign de = act_d[7];
+    assign hs = hs_d[7];
+    assign vs = vs_d[7];

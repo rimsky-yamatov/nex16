@@ -142,3 +142,9 @@ module nex16_soc #(
         .tx_busy(tx_busy), .rx_new(rx_new), .rx_data(rx_byte)
     );
 
+    // timer
+    reg [15:0] tick_div, ms_count, tmr_reload, tmr_cnt;
+    reg        tmr_en, tmr_ie, tmr_flag;
+    wire       tick = (tick_div == (CLK_HZ / 1000) - 1);
+    reg  [5:0] led_r;
+

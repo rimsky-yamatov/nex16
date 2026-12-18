@@ -34,3 +34,19 @@ start:  mov  sp, 0x7000
         bvc  f1
         bpl  f1
         bcs  f1
+; ---- T4 logic --------------------------------------------------------------
+        movq r6, 4
+        mov  r0, 0xF0F0
+        and  r0, 0x0FF0
+        cmp  r0, 0x00F0
+        bne  f1
+        or   r0, 0x0F00
+        xor  r0, 0x00FF
+        cmp  r0, 0x0F0F
+        bne  f1
+        not  r0, r0
+        cmp  r0, 0xF0F0
+        bne  f1
+        bra  s2
+f1:     jmp  fail
+s2:

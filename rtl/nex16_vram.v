@@ -15,3 +15,6 @@ module nex16_vram (
     output reg [15:0] vq_c,
     output reg [7:0]  vq_a
 );
+    (* ram_style = "block" *) reg [7:0] cl [0:2047];
+    (* ram_style = "block" *) reg [7:0] ch [0:2047];
+    (* ram_style = "block" *) reg [7:0] at [0:2047];

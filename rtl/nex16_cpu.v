@@ -380,3 +380,6 @@ module nex16_cpu (
                 state <= S_BLK4;
             end
             S_BLK4: begin wr_r(5, ir[2] ? r[5] - blk_step : r[5] + blk_step); state <= S_BLK5; end
+            S_BLK5: begin wr_r(1, r[1] - 16'd1); state <= S_BLK; end
+
+            // ------------------------------------------------------ I/O

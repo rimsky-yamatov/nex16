@@ -182,3 +182,15 @@
 <path class="wd" d="M1340,250 H1322 V575 H1200" marker-end="url(#ap)"/>
 <text class="tl" x="1208" y="592">vblank</text>
 
+<!-- board I/O -->
+<rect class="ext" x="1660" y="650" width="220" height="64" rx="4"/>
+<text class="tb" x="1770" y="676" text-anchor="middle">6 LEDs (active low)</text>
+<text class="ts" x="1770" y="696" text-anchor="middle">pins 10 11 13 14 15 16</text>
+<path class="w" d="M1200,710 H1660" marker-end="url(#a)"/>
+<text class="ts" x="1400" y="704">led[5:0]</text>
+<rect class="ext" x="1660" y="740" width="220" height="64" rx="4"/>
+<text class="tb" x="1770" y="766" text-anchor="middle">BL702 USB-UART</text>
+<text class="ts" x="1770" y="786" text-anchor="middle">uart_tx pin 17 · uart_rx pin 18</text>
+<path class="w" d="M1200,755 H1660" marker-end="url(#a)" marker-start="url(#a)"/>
+<text class="ts" x="1400" y="749">uart_tx / uart_rx</text>
+

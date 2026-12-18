@@ -92,3 +92,7 @@ UARTは115200bps 8N1。クロックは27MHz直結。
 - `make test` : アセンブル→シミュレーション。`make synth` / `make pnr` / `make flash` : 合成・配置配線・書き込み（nextpnr-himbaechel, gowin_pack, openFPGALoader が必要）。
 - ROM差し替え: `build/rom_boot.hex` を作り直して再合成（`$readmemh`でBSRAM初期化）。
 
+## 8. 性能の目安（概算・未計測）
+
+レジスタ間演算で約6クロック、メモリ/即値は1アクセスごとに約+5クロック。27MHzで数MIPS弱、同クロックのZ80より大幅に速い。MUL/DIV/MODは+17クロック前後。
+

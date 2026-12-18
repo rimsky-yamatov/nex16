@@ -332,3 +332,14 @@
 <text class="ts" x="935" y="416" text-anchor="middle">(SHL SHR SAR ROL ROR)</text>
 <text class="ts" x="935" y="438" text-anchor="middle">func · cin=fc → y · c · v · wr · setf</text>
 
+<!-- MUL/DIV -->
+<rect class="box" x="1130" y="320" width="230" height="130" rx="4"/>
+<text class="tb" x="1245" y="344" text-anchor="middle">MUL / DIV unit</text>
+<text class="ts" x="1245" y="364" text-anchor="middle">dq (16) · dr (16) · cnt (5)</text>
+<text class="ts" x="1245" y="382" text-anchor="middle">MUL: msum = dr + (dq[0] ? b : 0)</text>
+<text class="ts" x="1245" y="400" text-anchor="middle">DIV: dsub = {dr,dq15} − b</text>
+<text class="ts" x="1245" y="418" text-anchor="middle">MULHS: signed correction</text>
+<text class="ts" x="1245" y="438" text-anchor="middle">16 iterations, b = alu_b</text>
+<path class="w" d="M1050,380 H1130"/>
+<text class="ts" x="1062" y="373">a, b</text>
+

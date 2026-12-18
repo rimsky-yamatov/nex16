@@ -44,3 +44,7 @@ module nex16_top (
         else           prst_sr <= {prst_sr[1:0], 1'b0};
     wire prst = prst_sr[2];
 
+    // ---- SoC
+    wire [5:0] led;
+    wire       hs, vs, de;
+    wire [7:0] vr, vg, vb;

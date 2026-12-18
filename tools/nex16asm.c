@@ -109,3 +109,13 @@ static long e_mul(void)
         else return v;
     }
 }
+static long e_add(void)
+{
+    long v = e_mul();
+    for (;;) {
+        ws();
+        if (*ep == '+') { ep++; v += e_mul(); }
+        else if (*ep == '-') { ep++; v -= e_mul(); }
+        else return v;
+    }
+}

@@ -155,3 +155,10 @@ module nex16_soc #(
             tmr_en <= 1'b0; tmr_ie <= 1'b0; tmr_flag <= 1'b0; led_r <= 6'd0;
             cur_pos <= 11'd0; cur_ctl <= 2'b11;
         end else begin
+            if (rx_push) rxf_wp <= rxf_wp + 6'd1;
+            if (rx_pop)  rxf_rp <= rxf_rp + 6'd1;
+            case ({rx_push, rx_pop})
+                2'b10: rxf_cnt <= rxf_cnt + 7'd1;
+                2'b01: rxf_cnt <= rxf_cnt - 7'd1;
+                default: ;
+            endcase

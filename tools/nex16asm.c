@@ -347,3 +347,12 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         put_word(0x7900 | (v & 0xFF));
         return;
     }
+    if (ieq(m, "wseg") || ieq(m, "rseg")) {
+        if (!need(2, nop_, m)) { put_word(0); return; }
+        int w = ieq(m, "rseg");
+        int sg = seg_of(ops[w ? 1 : 0]), r = reg_of(ops[w ? 0 : 1]);
+        if (sg < 0 || r < 0) { err("%s: bad operands", m); put_word(0); return; }
+        put_word(0x7C00 | (sg << 4) | (w << 3) | r);
+        return;
+    }
+

@@ -27,3 +27,9 @@ module nex16_uart #(parameter DIV = 234) (
         end
     end
 
+    // ---------------- RX
+    reg        rx1, rx2;
+    reg [1:0]  rs;               // 0 idle, 1 start-check, 2 data, 3 stop
+    reg [15:0] rc;
+    reg [2:0]  rb;
+    reg [7:0]  rsh;

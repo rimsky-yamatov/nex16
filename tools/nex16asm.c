@@ -333,3 +333,10 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         else { put_word(0x7000 | (c << 9)); put_word(expr(ops[0])); }
         return;
     }
+    if (ieq(m, "jmpf") || ieq(m, "callf")) {
+        if (!need(2, nop_, m)) { put_word(0); return; }
+        put_word(ieq(m, "jmpf") ? 0x7600 : 0x7700);
+        put_word(expr(ops[1]));      /* offset */
+        put_word(expr(ops[0]));      /* segment */
+        return;
+    }

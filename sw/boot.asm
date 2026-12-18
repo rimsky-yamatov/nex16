@@ -182,3 +182,5 @@ co_end: pop  r0
         ret
 
 ; ---- strings ---------------------------------------------------------------
+s_title:  .asciz "Nex16  16-bit CPU  -  PC-98 style text console"
+          .align 2

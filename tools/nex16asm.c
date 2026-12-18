@@ -257,3 +257,5 @@ static int need_reg(const char *s)
     return r < 0 ? 0 : r;
 }
 
+static void assemble_insn(const char *m, int nop_, char *ops[])
+{

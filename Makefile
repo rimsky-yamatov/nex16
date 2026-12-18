@@ -55,3 +55,5 @@ flash: pnr
 schematics:
 	rsvg-convert docs/schematic.svg -o docs/schematic.png
 
+clean:
+	rm -rf build

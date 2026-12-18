@@ -12,3 +12,6 @@ module tb_boot;
         .pclk(pclk), .prst(1'b0), .vid_hs(), .vid_vs(), .vid_de(), .vid_r(), .vid_g(), .vid_b());
     initial #100 rst = 1'b0;
 
+    reg [7:0] buffer [0:63];
+    integer n = 0, j;
+    reg [7:0] c;

@@ -136,3 +136,12 @@ vp_end: ret
 conout: push r0
         cmp  r0, 0x0D
         beq  co_cr
+        cmp  r0, 0x08
+        beq  co_bs
+        cmp  r0, 0x20
+        bcs  co_end                      ; other control codes ignored
+        mov  r4, r6
+        shl  r4, 1
+        st   [es:r4], r0
+        addq r6, 1
+        bra  co_chk

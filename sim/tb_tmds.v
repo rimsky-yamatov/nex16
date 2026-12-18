@@ -25,3 +25,16 @@ module tb_tmds;
         if (-run > maxrun) maxrun = -run;
     end
 
+    integer t;
+    initial begin
+        de = 0; d = 0; #50;
+        for (t = 0; t < 20000; t = t + 1) begin
+            @(posedge clk); #1; de = 1;
+            d = (t < 256) ? t[7:0] : ($random & 8'hFF);
+        end
+        de = 0; #100;
+        $display("TMDS: %0d words, %0d decode errors, max running disparity %0d", n, errors, maxrun);
+        if (errors == 0 && maxrun <= 12) $display("PASS (tmds)"); else $display("FAIL (tmds)");
+        $finish;
+    end
+endmodule

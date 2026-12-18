@@ -102,3 +102,5 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
     assign r = (de && pix && shc[1]) ? 8'hFF : 8'h00;
     assign g = (de && pix && shc[2]) ? 8'hFF : 8'h00;
     assign b = (de && pix && shc[0]) ? 8'hFF : 8'h00;
+    assign vblank = (vc >= 10'd480);
+endmodule

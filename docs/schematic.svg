@@ -291,3 +291,11 @@
 <path class="w" d="M1520,165 H1460" marker-end="url(#a)"/><text class="ts" x="1470" y="158">irq_vec</text>
 <path class="w" d="M1460,205 H1520" marker-end="url(#a)"/><text class="ts" x="1470" y="198">irq_ack</text>
 
+<!-- control fan-out -->
+<path class="wd" d="M825,250 V290"/>
+<path class="wd" d="M330,290 H1360"/>
+<path class="wd" d="M435,290 V320" marker-end="url(#ap)"/>
+<path class="wd" d="M935,290 V320" marker-end="url(#ap)"/>
+<path class="wd" d="M1245,290 V320" marker-end="url(#ap)"/>
+<text class="tl" x="1100" y="284">control fan-out (state-dependent)</text>
+

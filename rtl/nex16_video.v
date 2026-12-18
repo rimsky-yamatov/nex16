@@ -73,3 +73,6 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
         if (!a_vis || (a_blk && fcnt[5])) bmp = 8'h00;
         if (a_rev ^ cur_here) bmp = ~bmp;
     end
+    wire [2:0] col  = a_vis ? v_attr[7:5] : 3'b000;
+    wire [2:0] colx = (col == 3'b000 && cur_here) ? 3'b111 : col;
+

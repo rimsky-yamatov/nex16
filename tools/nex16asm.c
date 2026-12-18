@@ -480,3 +480,10 @@ int main(int argc, char **argv)
         else in = argv[i];
     }
     if (!in || !out) { fprintf(stderr, "usage: nex16asm input.asm -o rom.hex [-s]\n"); return 2; }
+    FILE *f = fopen(in, "r");
+    if (!f) { perror(in); return 1; }
+    fname = in;
+    static char text[1 << 20];
+    size_t len = fread(text, 1, sizeof text - 1, f);
+    text[len] = 0; fclose(f);
+

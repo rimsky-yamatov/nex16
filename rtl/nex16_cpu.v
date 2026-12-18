@@ -6,3 +6,22 @@
 //   FLAGS: Z N C V I            reset: CS:PC = F000:0000
 //   See docs/SPEC.md for the full ISA.
 // ============================================================================
+module nex16_cpu (
+    input         clk,
+    input         rst,
+    // system bus
+    output        bus_req,
+    output        bus_we,
+    output        bus_io,
+    output [19:0] bus_addr,
+    output [15:0] bus_wdata,
+    output [1:0]  bus_be,
+    input  [15:0] bus_rdata,
+    input         bus_ready,
+    // interrupts
+    input         irq,
+    input  [7:0]  irq_vec,
+    output        irq_ack,
+    input         nmi,
+    output        halted
+);

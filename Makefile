@@ -15,3 +15,5 @@ build/psf2hex: tools/psf2hex.c
 	@mkdir -p build
 	gcc -O2 -Wall -o $@ $<
 
+build/rom_test.hex: sw/selftest.asm $(ASM)
+	$(ASM) $< -o $@

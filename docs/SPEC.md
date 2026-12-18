@@ -27,3 +27,21 @@
 リセット: CS=F000, PC=0000, DS=ES=SS=0, 全レジスタ0, I=0。→ 物理 F0000 から実行。
 **C は SUB/SBC/CMP/NEG ではボロー**（a<b 符号なしで1）。
 
+## 3. 命令セット
+
+命令は16bit語。必要なら直後に即値語が続く。メモリはリトルエンディアン、ワードの奇数アドレスアクセスも可（内部で2回に分割）。
+
+| bit15:12 | 内容 |
+|---|---|
+| 0 | ALU reg,reg : `[11:9]=rd [8:6]=rs [5:0]=func` |
+| 1 | ALU reg,imm16 : 即値語が続く |
+| 2 / 3 | MOVQ / ADDQ rd, simm9 (-256..255) |
+| 4 / 5 | LD / ST : `[11:9]=reg [8:6]=base [5:4]=seg(0DS 1ES 2SS 3CS) [3]=byte [2]=符号拡張 [1]=disp16あり [0]=baseなし` |
+| 6 | Bcc : `[11:8]=cond [7:0]=simm8(語単位)`。cond=15は DJNZ(R1) |
+| 7 | 制御（下表） |
+| 8 | PUSH rd / POP rd（bit8=1でPOP） |
+| 9 | IN / OUT : `[11:9]=reg [8:6]=portreg [5]=OUT [4]=port即値` |
+| A | BTST/BSET/BCLR/BCHG rd,n (`[8:7]`=0..3) |
+| D | ブロック: `[1:0]`=0 LDIR(word) 1 LDIRB 2 FILL 3 FILLB、`[2]`=1で逆方向(LDDR) |
+| その他 | 不正命令 → INT 6 |
+

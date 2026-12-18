@@ -259,3 +259,7 @@ static int need_reg(const char *s)
 
 static void assemble_insn(const char *m, int nop_, char *ops[])
 {
+    /* fixed (no operand) */
+    for (int i = 0; fixed_tab[i].n; i++)
+        if (ieq(m, fixed_tab[i].n)) { if (need(0, nop_, m)) put_word(fixed_tab[i].w); else put_word(0x7A00); return; }
+

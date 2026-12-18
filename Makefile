@@ -11,3 +11,7 @@ all: test
 $(ASM): tools/nex16asm.c
 	@mkdir -p build
 	gcc -O2 -Wall -o $@ $<
+build/psf2hex: tools/psf2hex.c
+	@mkdir -p build
+	gcc -O2 -Wall -o $@ $<
+

@@ -234,3 +234,8 @@ static const struct { const char *n; int f; } alu_tab[] = {
     {"neg",0x10},{"mul",0x11},{"mulh",0x12},{"mulhs",0x13},{"div",0x14},{"mod",0x15},{"swap",0x16},
     {"extb",0x17},{"zextb",0x18},{NULL,0}
 };
+static const struct { const char *n; int cc; } br_tab[] = {
+    {"bra",0},{"beq",1},{"bz",1},{"bne",2},{"bnz",2},{"bcs",3},{"bc",3},{"blo",3},{"bcc",4},{"bnc",4},{"bhs",4},
+    {"bmi",5},{"bpl",6},{"bvs",7},{"bvc",8},{"blt",9},{"bge",10},{"bgt",11},{"ble",12},{"bhi",13},{"bls",14},
+    {"djnz",15},{NULL,0}
+};

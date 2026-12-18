@@ -419,3 +419,35 @@
 <text class="ts" x="30" y="975">Every state that touches memory/I-O asserts m_start for one cycle and waits in S_WAIT until biu_done.  Register file and segment file each have exactly one write port.</text>
 </svg>
 <line x1="30" y1="2000" x2="1870" y2="2000" stroke="#999" stroke-width="2" stroke-dasharray="10 6"/>
+<svg x="150" y="2000" width="1600" height="900" viewBox="0 0 1600 900">
+<style>
+  .bg{fill:#ffffff}
+  .box{fill:#eaf2fb;stroke:#1f3a5f;stroke-width:2}
+  .sub{fill:#ffffff;stroke:#1f3a5f;stroke-width:1.4}
+  .mem{fill:#fff1d6;stroke:#a35b00;stroke-width:2}
+  .io{fill:#e6f6ea;stroke:#1b6b34;stroke-width:2}
+  .iosub{fill:#ffffff;stroke:#1b6b34;stroke-width:1.2}
+  .vid{fill:#f1e9fb;stroke:#5b2a86;stroke-width:2}
+  .ext{fill:#eeeeee;stroke:#444444;stroke-width:2}
+  .bus{stroke:#c0392b;stroke-width:7;fill:none;stroke-linecap:round}
+  .tap{stroke:#c0392b;stroke-width:2.4;fill:none}
+  .w{stroke:#222;stroke-width:1.8;fill:none}
+  .wd{stroke:#6a3d9a;stroke-width:1.8;fill:none;stroke-dasharray:7 4}
+  .wb{stroke:#222;stroke-width:3.2;fill:none}
+  .t{font:14px 'DejaVu Sans',sans-serif;fill:#111}
+  .tb{font:bold 15px 'DejaVu Sans',sans-serif;fill:#111}
+  .ts{font:12px 'DejaVu Sans',sans-serif;fill:#333}
+  .tt{font:bold 26px 'DejaVu Sans',sans-serif;fill:#111}
+  .tl{font:12px 'DejaVu Sans',sans-serif;fill:#6a3d9a}
+  .tr{font:12px 'DejaVu Sans',sans-serif;fill:#c0392b}
+  .dot{fill:#222}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+  <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3d9a"/></marker>
+</defs>
+<rect class="bg" width="1600" height="900"/>
+<text class="tt" x="30" y="42">Nex16 on Tang Nano 9K — board-level connections</text>
+<text class="ts" x="30" y="66">Top-level ports of nex16_top ↔ FPGA pins ↔ on-board parts. Passive parts and power/config circuitry are on the Sipeed board and are not repeated here.</text>
+

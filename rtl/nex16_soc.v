@@ -60,3 +60,11 @@ module nex16_soc #(
     wire sel_vram = ~bus_io & (bus_addr[19:14] == 6'b101000);   // A0000-A3FFF
     wire v_attr_sel = bus_addr[13];                              // A2000-A3FFF = attributes
 
+    // ---------------------------------------------------------------- RAM
+    (* ram_style = "block" *) reg [7:0] ram_l [0:16383];
+    (* ram_style = "block" *) reg [7:0] ram_h [0:16383];
+    reg [7:0] ram_ql, ram_qh;
+`ifndef SYNTHESIS
+    integer k;   // simulation only: BSRAM powers up as zero on the FPGA
+    initial for (k = 0; k < 16384; k = k + 1) begin ram_l[k] = 8'd0; ram_h[k] = 8'd0; end
+`endif

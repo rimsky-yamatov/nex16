@@ -445,3 +445,29 @@ static void do_line(char *line)
         if (*p == ';' && !instr) { *p = 0; break; }
     }
     char *p = trim(line);
+    /* labels */
+    for (;;) {
+        char *q = p; int k = 0;
+        while ((isalnum((unsigned char)*q) || *q == '_' || *q == '.') && k < 63) { q++; k++; }
+        char *r = q;
+        while (*r == ' ' || *r == '\t') r++;
+        if (k > 0 && *r == ':' && !isdigit((unsigned char)p[0])) {
+            char name[64]; memcpy(name, p, k); name[k] = 0;
+            def_sym(name, pc);
+            p = trim(r + 1);
+        } else break;
+    }
+    if (!*p) return;
+    char *sp = p;
+    while (*sp && *sp != ' ' && *sp != '\t') sp++;
+    char mn[32];
+    size_t ml = (size_t)(sp - p);
+    if (ml >= sizeof mn) { err("mnemonic too long"); return; }
+    memcpy(mn, p, ml); mn[ml] = 0;
+    char *rest = sp;
+    if (mn[0] == '.') { directive(mn, rest); return; }
+    char *ops[4];
+    int n = split_ops(rest, ops, 4);
+    assemble_insn(mn, n, ops);
+}
+

@@ -225,3 +225,6 @@ static void put_byte(int b)
     if (pc < 0 || pc >= IMGSIZE) { if (pass == 2) err("address 0x%x outside 4 KiB image", pc); pc++; return; }
     image[pc++] = (uint8_t)b;
 }
+static void put_word(long w) { put_byte((int)(w & 0xFF)); put_byte((int)((w >> 8) & 0xFF)); }
+
+/* --------------------------------------------------------------- mnemonics */

@@ -52,3 +52,8 @@ MOV/SWAP/EXTB/ZEXTB はフラグ不変。MUL/DIV/MOD は16サイクルの逐次�
 
 **制御 (bit15:12=7, `[11:8]`)**: 0 JMP abs, 1 JMP reg, 2 CALL abs, 3 CALL reg, 4 RET, 5 RETI, 6 JMPF off,seg, 7 CALLF off,seg, 8 RETF, 9 INT n, A NOP/HLT/EI/DI (`[7:0]`=0/1/2/3), B PUSHF/POPF, C セグメントレジスタ移動 (WSEG/RSEG)。
 
+## 4. 割り込み
+
+ベクタテーブルは物理0番地、256本×4バイト（オフセット,セグメント）。INT/IRQ/NMI/不正命令で FLAGS→CS→PC をスタックに積み、I=0、`[0:vec*4]`へ分岐。RETIで復帰。
+ベクタ: 2=NMI、6=不正命令、0x20=タイマ、0x21=UART受信、INT n は任意。割り込みは命令境界と、ブロック命令の1要素ごとに受け付ける（途中で割り込まれたブロック命令はレジスタの進捗を保ったまま再開）。HLTはIRQ/NMIで復帰。
+

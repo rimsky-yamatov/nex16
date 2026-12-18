@@ -91,3 +91,12 @@ module nex16_soc #(
     wire [10:0] v_addr;
     wire [15:0] v_char;
     wire [7:0]  v_attr;
+    nex16_vram u_vram (
+        .clk(clk), .a(bus_addr[11:1]), .wd(bus_wdata),
+        .we_cl(we_v & ~v_attr_sel & bus_be[0]),
+        .we_ch(we_v & ~v_attr_sel & bus_be[1]),
+        .we_at(we_v &  v_attr_sel & bus_be[0]),
+        .rd_c(vr_c), .rd_a(vr_a),
+        .pclk(pclk), .va(v_addr), .vq_c(v_char), .vq_a(v_attr)
+    );
+

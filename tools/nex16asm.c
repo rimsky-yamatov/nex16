@@ -250,3 +250,10 @@ static int need(int n, int have, const char *m)
     if (n != have) { err("'%s' needs %d operand(s)", m, n); return 0; }
     return 1;
 }
+static int need_reg(const char *s)
+{
+    int r = reg_of(s);
+    if (r < 0) err("register expected, got '%s'", s);
+    return r < 0 ? 0 : r;
+}
+

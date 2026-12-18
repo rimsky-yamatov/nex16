@@ -368,3 +368,12 @@
 <path class="wb" d="M260,580 H320" marker-end="url(#a)"/>
 <text class="ts" x="266" y="574">rdata</text>
 
+<!-- segment regs -->
+<rect class="mem" x="320" y="700" width="230" height="130" rx="4"/>
+<text class="tb" x="435" y="724" text-anchor="middle">Segment registers</text>
+<text class="ts" x="435" y="744" text-anchor="middle">DS(0) · ES(1) · SS(2) · CS(3)</text>
+<text class="ts" x="435" y="762" text-anchor="middle">reset: CS = F000, others 0</text>
+<text class="ts" x="435" y="784" text-anchor="middle">W: sen · sidx · sval</text>
+<text class="ts" x="435" y="802" text-anchor="middle">R: sg[ir[5:4]] · SS · CS · sg[iw[5:4]]</text>
+<text class="ts" x="435" y="820" text-anchor="middle">(WSEG / RSEG / far call, RETF, RETI, INT)</text>
+

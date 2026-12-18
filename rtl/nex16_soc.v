@@ -15,3 +15,21 @@
 //                                                                                0043 video status b0=vblank
 //                                                                                00FF debug port (sim monitor only)
 // ============================================================================
+module nex16_soc #(
+    parameter ROM_FILE  = "rom_boot.hex",
+    parameter FONT_FILE = "font8x16.hex",
+    parameter CLK_HZ    = 27000000,
+    parameter BAUD      = 115200
+) (
+    input        clk,
+    input        rst,            // active high
+    output [5:0] led,            // 1 = on
+    output       uart_tx,
+    input        uart_rx,
+    // video (pixel clock domain)
+    input        pclk,
+    input        prst,
+    output       vid_hs, vid_vs, vid_de,
+    output [7:0] vid_r, vid_g, vid_b
+);
+    // ---------------------------------------------------------------- CPU

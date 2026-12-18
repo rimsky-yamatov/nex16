@@ -129,3 +129,7 @@ static long e_shift(void)
         else return v;
     }
 }
+static long e_and(void) { long v = e_shift(); for (;;) { ws(); if (*ep == '&') { ep++; v &= e_shift(); } else return v; } }
+static long e_xor(void) { long v = e_and();   for (;;) { ws(); if (*ep == '^') { ep++; v ^= e_and();   } else return v; } }
+static long e_or(void)  { long v = e_xor();   for (;;) { ws(); if (*ep == '|') { ep++; v |= e_xor();   } else return v; } }
+

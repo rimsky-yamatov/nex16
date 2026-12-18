@@ -50,3 +50,32 @@ start:  mov  sp, 0x7000
         bra  s2
 f1:     jmp  fail
 s2:
+; ---- T5 shifts / rotates ---------------------------------------------------
+        movq r6, 5
+        mov  r0, 0x8001
+        shl  r0, 1
+        bcc  f2
+        cmp  r0, 2
+        bne  f2
+        mov  r0, 0x8000
+        sar  r0, 4
+        cmp  r0, 0xF800
+        bne  f2
+        mov  r0, 0x8000
+        shr  r0, 15
+        cmp  r0, 1
+        bne  f2
+        mov  r0, 0x1234
+        rol  r0, 4
+        cmp  r0, 0x2341
+        bne  f2
+        ror  r0, 4
+        cmp  r0, 0x1234
+        bne  f2
+        movq r1, 8
+        shl  r0, r1            ; register count: 0x3400
+        cmp  r0, 0x3400
+        bne  f2
+        bra  s3
+f2:     jmp  fail
+s3:

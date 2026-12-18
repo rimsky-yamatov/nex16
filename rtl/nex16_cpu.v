@@ -297,3 +297,4 @@ module nex16_cpu (
                         endcase
                         state <= S_FETCH;
                     end
+                    4'hD: state <= S_BLK;

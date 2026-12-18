@@ -80,3 +80,11 @@ start:  mov  sp, 0x7000
         mov  r3, 0x00F1                  ; vertical line
         call vputs
 
+        mov  r5, 17*160+4                ; ASCII chart 0x20..0x7E
+        mov  r0, 0x20
+chart:  st   [es:r5], r0
+        addq r5, 2
+        addq r0, 1
+        cmp  r0, 0x7F
+        bne  chart
+

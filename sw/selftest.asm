@@ -180,3 +180,34 @@ s4:
         bra  s9
 f4:     jmp  fail
 s9:
+; ---- T9 stack / call / ret -------------------------------------------------
+        movq r6, 9
+        mov  r0, 0x1111
+        mov  r1, 0x2222
+        push r0
+        push r1
+        pop  r2
+        pop  r3
+        cmp  r2, 0x2222
+        bne  f5
+        cmp  r3, 0x1111
+        bne  f5
+        cmp  sp, 0x7000
+        bne  f5
+        movq r4, 0
+        call sub1
+        call sub1
+        cmp  r4, 2
+        bne  f5
+        mov  r5, sub1
+        call r5
+        cmp  r4, 3
+        bne  f5
+        cmp  sp, 0x7000
+        bne  f5
+        mov  r5, j9
+        jmp  r5
+        bra  f5
+j9:     jmp  j9b
+        bra  f5
+j9b:

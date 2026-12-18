@@ -34,3 +34,7 @@ test: build/rom_test.hex build/rom_boot.hex build/font8x16.hex
 	$(MAKE) video
 
 # renders one frame of the text screen (boot ROM demo) -> build/frame.png  (~20 s)
+video: build/rom_boot.hex build/font8x16.hex
+	iverilog -g2005 -o build/tb_video $(SIMRTL) sim/tb_video.v
+	cd build && vvp tb_video | grep "frame written" && convert frame.ppm frame.png && echo "build/frame.png written"
+

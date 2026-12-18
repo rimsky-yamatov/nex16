@@ -345,3 +345,4 @@ module nex16_cpu (
             S_POPF1: begin {fi, fv, fc, fn, fz} <= pv[4:0]; state <= S_FETCH; end
 
             // ------------------------------------------- jumps / calls
+            S_JMPA:  begin pc <= imm; state <= S_FETCH; end

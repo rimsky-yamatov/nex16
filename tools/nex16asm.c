@@ -58,3 +58,43 @@ static const char *ep;
 static long e_or(void);
 static void ws(void) { while (*ep == ' ' || *ep == '\t') ep++; }
 
+static long e_prim(void)
+{
+    ws();
+    if (*ep == '(') { ep++; long v = e_or(); ws(); if (*ep == ')') ep++; else err("missing ')'"); return v; }
+    if (*ep == '-') { ep++; return -e_prim(); }
+    if (*ep == '+') { ep++; return  e_prim(); }
+    if (*ep == '~') { ep++; return ~e_prim(); }
+    if (*ep == '$') { ep++; return pc; }
+    if (*ep == '\'') {
+        long v = (unsigned char)ep[1];
+        if (ep[1] == '\\') { v = ep[2] == 'n' ? 10 : ep[2] == 'r' ? 13 : ep[2] == 't' ? 9 : ep[2] == '0' ? 0 : ep[2]; ep += 4; }
+        else ep += 3;
+        return v;
+    }
+    if (isdigit((unsigned char)*ep)) {
+        long v = 0;
+        if (ep[0] == '0' && (ep[1] == 'x' || ep[1] == 'X')) {
+            ep += 2;
+            while (isxdigit((unsigned char)*ep)) { v = v * 16 + (isdigit((unsigned char)*ep) ? *ep - '0' : (tolower(*ep) - 'a' + 10)); ep++; }
+        } else if (ep[0] == '0' && (ep[1] == 'b' || ep[1] == 'B')) {
+            ep += 2;
+            while (*ep == '0' || *ep == '1') { v = v * 2 + (*ep - '0'); ep++; }
+        } else {
+            while (isdigit((unsigned char)*ep)) { v = v * 10 + (*ep - '0'); ep++; }
+        }
+        return v;
+    }
+    if (isalpha((unsigned char)*ep) || *ep == '_' || *ep == '.') {
+        char n[64]; int k = 0;
+        while ((isalnum((unsigned char)*ep) || *ep == '_' || *ep == '.') && k < 63) n[k++] = *ep++;
+        n[k] = 0;
+        Sym *s = find_sym(n);
+        if (s) return s->val;
+        if (pass == 2) err("undefined symbol '%s'", n);
+        return 0;
+    }
+    err("bad expression near '%s'", ep);
+    if (*ep) ep++;
+    return 0;
+}

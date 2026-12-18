@@ -174,3 +174,10 @@ module nex16_soc #(
                     else tmr_cnt <= tmr_cnt + 16'd1;
                 end
             end
+            if (io_wr & (port == 16'h0020)) begin tmr_reload <= bus_wdata; tmr_cnt <= 16'd0; end
+            if (io_wr & (port == 16'h0021)) begin
+                tmr_en <= bus_wdata[0]; tmr_ie <= bus_wdata[1];
+                if (bus_wdata[7]) tmr_flag <= 1'b0;
+            end
+        end
+    end

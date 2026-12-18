@@ -100,3 +100,11 @@ module nex16_cpu (
     wire        biu_done;
     wire [15:0] biu_rdata;
 
+    nex16_biu u_biu (
+        .clk(clk), .rst(rst),
+        .start(m_start), .we(m_we), .byte_op(m_byte), .io_op(m_io),
+        .addr(m_addr), .wdata(m_wdata), .done(biu_done), .rdata(biu_rdata),
+        .bus_req(bus_req), .bus_we(bus_we), .bus_io(bus_io), .bus_addr(bus_addr),
+        .bus_wdata(bus_wdata), .bus_be(bus_be), .bus_rdata(bus_rdata), .bus_ready(bus_ready)
+    );
+

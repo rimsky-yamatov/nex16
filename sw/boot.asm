@@ -168,3 +168,12 @@ co_chk: cmp  r6, 2000
         mov  r5, AOFF
         mov  r1, 1920
         ldir
+        mov  r5, 3840                    ; blank the last row (chars + attributes)
+        mov  r1, 80
+        mov  r0, 0x20
+        fill
+        mov  r5, AOFF+3840
+        mov  r1, 80
+        mov  r0, 0xE1
+        fill
+        mov  r6, 1920

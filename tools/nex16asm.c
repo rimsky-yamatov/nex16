@@ -143,3 +143,5 @@ static long expr(const char *s)
 }
 
 /* ---------------------------------------------------------------- operands */
+static int ieq(const char *a, const char *b) { return strcasecmp(a, b) == 0; }
+

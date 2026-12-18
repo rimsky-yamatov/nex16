@@ -206,3 +206,12 @@ module nex16_soc #(
         endcase
     end
 
+    // -------------------------------------------------------- read mux
+    always @* begin
+        if (bus_io)         bus_rdata = io_q;
+        else if (sel_ram)   bus_rdata = {ram_qh, ram_ql};
+        else if (sel_vram)  bus_rdata = v_attr_sel ? {8'd0, vr_a} : vr_c;
+        else if (sel_rom)   bus_rdata = rom_q;
+        else                bus_rdata = 16'hFFFF;
+    end
+endmodule

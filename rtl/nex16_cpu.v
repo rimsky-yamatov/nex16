@@ -244,3 +244,10 @@ module nex16_cpu (
                         if (iw[1]) begin after_imm <= S_MEM; state <= S_IMM; end
                         else state <= S_MEM;
                     end
+                    4'h6: begin
+                        if (iw[11:8] == 4'hF) begin
+                            wr_r(1, r[1] - 16'd1);
+                            if ((r[1] - 16'd1) != 16'd0) pc <= pc + sx8w;
+                        end else if (cond_ok(iw[11:8], fz, fn, fc, fv)) pc <= pc + sx8w;
+                        state <= S_FETCH;
+                    end

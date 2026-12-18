@@ -17,3 +17,6 @@
 #include <stdint.h>
 #include <stdarg.h>
 
+#define IMGSIZE 4096
+#define MAXSYM  2048
+

@@ -394,3 +394,7 @@ module nex16_cpu (
 
             if (wen) r[widx]  <= wval;
             if (sen) sg[sidx] <= sval;
+            if (nmi && !nmi_q) nmi_pend <= 1'b1;
+        end
+    end
+endmodule

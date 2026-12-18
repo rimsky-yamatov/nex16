@@ -246,3 +246,13 @@ tE:     cmp  r0, r0
 tF:     bra  s11
 f5:     jmp  fail
 s11:
+; ---- T11 DJNZ loop ---------------------------------------------------------
+        movq r6, 11
+        movq r0, 0
+        movq r1, 10
+lp11:   addq r0, 3
+        djnz lp11
+        cmp  r0, 30
+        bne  f6
+        cmp  r1, 0
+        bne  f6

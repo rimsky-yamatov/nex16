@@ -1,0 +1,8 @@
+# Nex16
+
+16ビットCPU「Nex16」と、Tang Nano 9K (GW1NR-9) 向けの参照SoC。Verilog-2005。Z80のような汎用レジスタ型で、8086/PC-98と同じセグメント:オフセット方式(1MiB)を持つ。PC-98風の80x25テキスト表示(HDMI)付き。
+
+- 仕様: [docs/SPEC.md](docs/SPEC.md)
+- 回路図: [docs/schematic.png](docs/schematic.png)
+- 画面(シミュレーション): [docs/screenshots/text_display_sim.png](docs/screenshots/text_display_sim.png)
+

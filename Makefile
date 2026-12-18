@@ -43,3 +43,8 @@ synth: build/rom_boot.hex build/font8x16.hex
 	cd build && yosys -p "read_verilog $(addprefix ../,$(ALLRTL)); \
 	  hierarchy -top nex16_top; synth_gowin -top nex16_top -json nex16.json; stat" | tail -30
 
+pnr: synth
+	cd build && nextpnr-himbaechel --json nex16.json --write nex16_pnr.json \
+	  --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=../constraints/tangnano9k.cst
+	cd build && gowin_pack -d GW1N-9C -o nex16.fs nex16_pnr.json
+

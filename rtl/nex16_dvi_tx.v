@@ -3,3 +3,12 @@
 //  3 x TMDS encoder + 3 x OSER10 (10:1 DDR serializer, FCLK = 5 x PCLK) + clock channel
 //  Uses Gowin primitives OSER10 / TLVDS_OBUF -> synthesis only (NOT simulated here).
 // ============================================================================
+module nex16_dvi_tx (
+    input        pclk,        // pixel clock (25.2 MHz)
+    input        fclk,        // 5 x pixel clock (126 MHz)
+    input        rst,         // active high
+    input  [7:0] r, g, b,
+    input        hs, vs, de,  // hs/vs active low (sent as-is on channel 0)
+    output       tmds_clk_p, tmds_clk_n,
+    output [2:0] tmds_d_p,   tmds_d_n
+);

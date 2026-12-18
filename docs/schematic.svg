@@ -101,3 +101,13 @@
 <text class="ts" x="535" y="560">irq, irq_vec[7:0]  (net)</text>
 <text class="ts" x="535" y="576">nmi tied low in this SoC</text>
 
+<!-- system bus -->
+<path class="tap" d="M700,484 H780" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<path class="bus" d="M780,130 V820"/>
+<text class="tr" x="330" y="640">System bus (red) signals:</text>
+<text class="tr" x="330" y="658">bus_addr[19:0] · bus_wdata[15:0] · bus_rdata[15:0]</text>
+<text class="tr" x="330" y="674">bus_be[1:0] · bus_req · bus_we · bus_io · bus_ready</text>
+<text class="tr" x="330" y="698">Master holds the request until bus_ready = 1.</text>
+<text class="tr" x="330" y="714">Devices act only while (bus_req &amp; !bus_ready).</text>
+<text class="tr" x="330" y="730">BSRAM read: 2 clocks per access.</text>
+

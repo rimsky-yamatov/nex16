@@ -457,3 +457,11 @@
 <text class="ts" x="770" y="148" text-anchor="middle">nex16_top</text>
 <text class="ts" x="770" y="168" text-anchor="middle">27 MHz CPU · 25.2 MHz pixel · 126 MHz serial</text>
 
+<!-- left pins -->
+<g class="t">
+<path class="w" d="M520,220 H560"/><text x="568" y="225">clk</text><text class="ts" x="528" y="212">52</text>
+<path class="w" d="M520,300 H560"/><text x="568" y="305">btn_n</text><text class="ts" x="528" y="292">4</text>
+<path class="w" d="M520,380 H560"/><text x="568" y="385">uart_tx</text><text class="ts" x="528" y="372">17</text>
+<path class="w" d="M520,430 H560"/><text x="568" y="435">uart_rx</text><text class="ts" x="528" y="422">18</text>
+</g>
+

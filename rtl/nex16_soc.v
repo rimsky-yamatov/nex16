@@ -100,3 +100,9 @@ module nex16_soc #(
         .pclk(pclk), .va(v_addr), .vq_c(v_char), .vq_a(v_attr)
     );
 
+    reg [10:0] cur_pos;
+    reg [1:0]  cur_ctl;
+    wire       vblank;
+    reg        vb1, vb2;
+    always @(posedge clk) begin vb1 <= vblank; vb2 <= vb1; end
+

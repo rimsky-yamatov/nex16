@@ -61,3 +61,13 @@ MOV/SWAP/EXTB/ZEXTB はフラグ不変。MUL/DIV/MOD は16サイクルの逐次�
 
 `bus_req/we/io/addr[19:0]/wdata/be[1:0]` → `bus_rdata/bus_ready`。マスタは ready まで保持。デバイスは `req && !ready` の1サイクルだけ動作する。ワード幅バス、IOは `bus_io=1` で16bitポート番号。BSRAMなら1アクセス2クロック。PSRAMなど低速デバイスも ready を遅らせるだけで接続可能。
 
+## 6. 参照SoC (`nex16_soc.v`)
+
+| 物理アドレス | 内容 |
+|---|---|
+| 00000-07FFF | RAM 32KiB (BSRAM) |
+| A0000-A0FFF | テキストVRAM 文字（1セル=1ワード、下位バイト=ANKコード） |
+| A2000-A2FFF | テキストVRAM 属性（1セル=1ワード、下位バイトのみ有効） |
+| F0000-FFFFF | ブートROM 4KiB（ミラー） |
+| 他 | オープンバス (FFFF) |
+

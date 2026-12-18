@@ -95,3 +95,11 @@ chart:  st   [es:r5], r0
         mov  r6, 22*80+4                 ; typing starts on row 22
         out  [P_CURPOS], r6
 
+        mov  r2, s_uart                  ; banner on the serial port too
+uloop:  ldb  r0, [cs:r2]
+        cmp  r0, 0
+        beq  echo
+        call putc
+        addq r2, 1
+        bra  uloop
+

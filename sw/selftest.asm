@@ -256,3 +256,21 @@ lp11:   addq r0, 3
         bne  f6
         cmp  r1, 0
         bne  f6
+; ---- T12 INT / RETI --------------------------------------------------------
+        movq r6, 12
+        mov  r0, isr1
+        st   [ds:0x100], r0
+        mov  r0, 0xF000
+        st   [ds:0x102], r0
+        movq r4, 0
+        mov  r5, 0x5555
+        cmp  r5, r5            ; Z=1 C=0 must survive the interrupt
+        int  0x40
+        bne  f6
+        bcs  f6
+        cmp  r4, 0x77
+        bne  f6
+        cmp  r5, 0x5555
+        bne  f6
+        cmp  sp, 0x7000
+        bne  f6

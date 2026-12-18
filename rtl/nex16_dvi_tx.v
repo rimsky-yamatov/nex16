@@ -18,3 +18,6 @@ module nex16_dvi_tx (
     nex16_tmds_enc e2 (.clk(pclk), .d(r), .c0(1'b0), .c1(1'b0), .de(de), .q(t2));
 
     wire [3:0] ser;
+    OSER10 s0 (.Q(ser[0]), .D0(t0[0]), .D1(t0[1]), .D2(t0[2]), .D3(t0[3]), .D4(t0[4]),
+               .D5(t0[5]), .D6(t0[6]), .D7(t0[7]), .D8(t0[8]), .D9(t0[9]),
+               .FCLK(fclk), .PCLK(pclk), .RESET(rst));

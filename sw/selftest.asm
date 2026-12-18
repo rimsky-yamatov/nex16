@@ -274,3 +274,28 @@ lp11:   addq r0, 3
         bne  f6
         cmp  sp, 0x7000
         bne  f6
+; ---- T13 far call / far jump / segments -----------------------------------
+        movq r6, 13
+        movq r4, 0
+        callf 0xF000, farsub
+        cmp  r4, 0x33
+        bne  f6
+        cmp  sp, 0x7000
+        bne  f6
+        jmpf 0xF000, jf1
+        bra  f6
+jf1:    mov  r0, 0x0100
+        wseg es, r0            ; ES = 0x0100 -> physical 0x1000
+        mov  r1, 0x7E7E
+        st   [es:0x0010], r1
+        ld   r2, [ds:0x1010]
+        cmp  r2, 0x7E7E
+        bne  f6
+        movq r3, 0
+        wseg es, r3
+        rseg r2, cs
+        cmp  r2, 0xF000
+        bne  f6
+        bra  s14
+f6:     jmp  fail
+s14:

@@ -1,0 +1,14 @@
+; ============================================================================
+;  Nex16 boot ROM
+;   - draws a PC-98 style text demo on the 80x25 screen (VRAM at A000:0000 / A000:2000)
+;   - UART console: received characters are echoed to the UART and to the screen
+;     (CR = newline, BS = backspace, scrolls with LDIR), hardware cursor follows
+;   DS = ES = A000 while the console runs.  r6 = cursor cell (0..1999).
+; ============================================================================
+        .equ P_UDATA,  0x00
+        .equ P_USTAT,  0x01
+        .equ P_LED,    0x10
+        .equ P_CURPOS, 0x40
+        .equ AOFF,     0x2000            ; attribute plane offset inside A000
+
+        .org 0

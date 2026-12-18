@@ -45,3 +45,21 @@ module tb_video;
     reg [23:0] fb [0:307199];
     integer x = 0, y = 0, frames = 0, i, fd;
     reg de_q = 0, vs_q = 1;
+    always @(posedge pclk) begin
+        if (de) begin fb[y * 640 + x] = {r, g, b}; x = x + 1; end
+        if (de_q && !de) begin x = 0; y = y + 1; end
+        if (vs_q && !vs) begin
+            frames = frames + 1; y = 0; x = 0;
+            if (frames == 1) begin
+                fd = $fopen("frame.ppm", "w");
+                $fwrite(fd, "P3\n640 480\n255\n");
+                for (i = 0; i < 307200; i = i + 1)
+                    $fwrite(fd, "%0d %0d %0d\n", fb[i][23:16], fb[i][15:8], fb[i][7:0]);
+                $fclose(fd);
+                $display("frame written");
+                $finish;
+            end
+        end
+        de_q = de; vs_q = vs;
+    end
+endmodule

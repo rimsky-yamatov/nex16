@@ -51,3 +51,7 @@ pnr: synth
 flash: pnr
 	openFPGALoader -b tangnano9k build/nex16.fs
 
+# ---- schematic sheet: SVG -> PNG ---------------------------------------------
+schematics:
+	rsvg-convert docs/schematic.svg -o docs/schematic.png
+

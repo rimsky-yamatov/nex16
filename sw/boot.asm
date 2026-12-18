@@ -188,3 +188,5 @@ s_sub:    .asciz "80x25 text, 8x16 font, 8 colours, HDMI 640x480"
           .align 2
 s_c1:     .asciz "Colour 1 : BLUE"
           .align 2
+s_c2:     .asciz "Colour 2 : RED"
+          .align 2

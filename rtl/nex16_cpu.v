@@ -232,3 +232,6 @@ module nex16_cpu (
             S_IMM:   begin pc <= pc + 16'd2; cap_imm <= 1'b1; ret <= after_imm; state <= S_WAIT; end
 
             // ---------------------------------------------------- decode
+            S_DEC: begin
+                ir <= iw;
+                case (maj)

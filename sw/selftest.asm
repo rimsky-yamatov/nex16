@@ -134,3 +134,49 @@ s4:
         neg  r3, r2
         cmp  r3, 0xFFF6
         bne  f4
+; ---- T8 memory -------------------------------------------------------------
+        movq r6, 8
+        mov  r0, 0xBEEF
+        st   [ds:0x200], r0
+        ld   r1, [ds:0x200]
+        cmp  r1, 0xBEEF
+        bne  f4
+        ldb  r1, [ds:0x200]
+        cmp  r1, 0x00EF
+        bne  f4
+        ldb  r1, [ds:0x201]
+        cmp  r1, 0x00BE
+        bne  f4
+        ldbs r1, [ds:0x200]
+        cmp  r1, 0xFFEF
+        bne  f4
+        movq r0, 0
+        st   [ds:0x300], r0
+        st   [ds:0x302], r0
+        mov  r0, 0x1234
+        st   [ds:0x301], r0    ; unaligned write
+        ld   r1, [ds:0x300]
+        cmp  r1, 0x3400
+        bne  f4
+        ld   r1, [ds:0x302]
+        cmp  r1, 0x0012
+        bne  f4
+        ld   r1, [ds:0x301]   ; unaligned read
+        cmp  r1, 0x1234
+        bne  f4
+        mov  r2, 0x400
+        mov  r0, 0xA5A5
+        st   [ds:r2+8], r0
+        ld   r1, [ds:0x408]
+        cmp  r1, 0xA5A5
+        bne  f4
+        ld   r1, [ds:r2+8]
+        cmp  r1, 0xA5A5
+        bne  f4
+        stb  [es:r2], r0
+        ldb  r1, [ds:r2]
+        cmp  r1, 0x00A5
+        bne  f4
+        bra  s9
+f4:     jmp  fail
+s9:

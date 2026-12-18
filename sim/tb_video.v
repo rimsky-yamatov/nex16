@@ -42,3 +42,6 @@ module tb_video;
 `endif
     end
 
+    reg [23:0] fb [0:307199];
+    integer x = 0, y = 0, frames = 0, i, fd;
+    reg de_q = 0, vs_q = 1;

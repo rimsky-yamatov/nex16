@@ -120,3 +120,7 @@ module nex16_soc #(
     wire io_rd  = io_acc & ~bus_we;
     wire [15:0] port = bus_addr[15:0];
 
+    // UART
+    wire       tx_busy, rx_new;
+    wire [7:0] rx_byte;
+    reg        rx_ie;

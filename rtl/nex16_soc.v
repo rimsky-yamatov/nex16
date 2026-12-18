@@ -33,3 +33,12 @@ module nex16_soc #(
     output [7:0] vid_r, vid_g, vid_b
 );
     // ---------------------------------------------------------------- CPU
+    wire        bus_req, bus_we, bus_io;
+    wire [19:0] bus_addr;
+    wire [15:0] bus_wdata;
+    wire [1:0]  bus_be;
+    reg  [15:0] bus_rdata;
+    reg         bus_ready;
+    wire        irq, irq_ack, halted;
+    wire [7:0]  irq_vec;
+

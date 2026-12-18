@@ -35,3 +35,12 @@ module nex16_biu (
     reg [15:0] r_wdata;
     reg [7:0]  lo;
 
+    always @(posedge clk) begin
+        if (rst) begin
+            st <= IDLE; done <= 1'b0; rdata <= 16'd0;
+            bus_req <= 1'b0; bus_we <= 1'b0; bus_io <= 1'b0;
+            bus_addr <= 20'd0; bus_wdata <= 16'd0; bus_be <= 2'b00;
+            r_byte <= 1'b0; r_unal <= 1'b0; r_addr <= 20'd0; r_wdata <= 16'd0; lo <= 8'd0;
+        end else begin
+            done <= 1'b0;
+            case (st)

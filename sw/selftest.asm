@@ -27,3 +27,10 @@ start:  mov  sp, 0x7000
         bpl  f1
         cmp  r0, 0xFFFE
         bne  f1
+; ---- T3 signed overflow ----------------------------------------------------
+        movq r6, 3
+        mov  r0, 0x7FFF
+        add  r0, 1
+        bvc  f1
+        bpl  f1
+        bcs  f1

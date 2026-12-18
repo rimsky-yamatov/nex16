@@ -252,3 +252,4 @@ module nex16_cpu (
                         state <= S_FETCH;
                     end
                     4'h7: case (iw[11:8])
+                        4'h0: begin after_imm <= S_JMPA; state <= S_IMM; end

@@ -65,3 +65,7 @@ module nex16_cpu (
         begin sen = 1'b1; sidx = idx; sval = val; end
     endtask
 
+    function [19:0] phys(input [15:0] s, input [15:0] o);
+        phys = {s, 4'b0000} + {4'b0000, o};
+    endfunction
+

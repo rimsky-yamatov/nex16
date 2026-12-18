@@ -38,3 +38,4 @@ video: build/rom_boot.hex build/font8x16.hex
 	iverilog -g2005 -o build/tb_video $(SIMRTL) sim/tb_video.v
 	cd build && vvp tb_video | grep "frame written" && convert frame.ppm frame.png && echo "build/frame.png written"
 
+# ---- FPGA (Tang Nano 9K, GW1NR-9) -----------------------------------------

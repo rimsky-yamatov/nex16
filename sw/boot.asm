@@ -202,3 +202,5 @@ s_c7:     .asciz "Colour 7 : WHITE"
           .align 2
 s_rev:    .asciz "Reverse video"
           .align 2
+s_ul:     .asciz "Underline"
+          .align 2

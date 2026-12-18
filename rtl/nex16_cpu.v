@@ -189,3 +189,6 @@ module nex16_cpu (
             end
             default: ;
         endcase
+        m_addr = raw ? raddr : phys(ps, po);
+    end
+

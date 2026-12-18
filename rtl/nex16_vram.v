@@ -30,3 +30,9 @@ module nex16_vram (
         rd_c <= {ch[a], cl[a]};
         rd_a <= at[a];
     end
+    // port B : video read
+    always @(posedge pclk) begin
+        vq_c <= {ch[va], cl[va]};
+        vq_a <= at[va];
+    end
+endmodule

@@ -310,3 +310,17 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         return;
     }
 
+    /* branches */
+    for (int i = 0; br_tab[i].n; i++) {
+        if (!ieq(m, br_tab[i].n)) continue;
+        if (!need(1, nop_, m)) { put_word(0); return; }
+        long t = expr(ops[0]);
+        long d = t - (pc + 2);
+        if (pass == 2) {
+            if (d & 1) err("branch target 0x%lx is odd", t);
+            if (d / 2 < -128 || d / 2 > 127) err("branch to 0x%lx out of range (use jmp)", t);
+        }
+        put_word(0x6000 | (br_tab[i].cc << 8) | ((d / 2) & 0xFF));
+        return;
+    }
+

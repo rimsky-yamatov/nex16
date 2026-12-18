@@ -55,3 +55,6 @@ static void def_sym(const char *n, long v)
 
 /* ------------------------------------------------------------- expressions */
 static const char *ep;
+static long e_or(void);
+static void ws(void) { while (*ep == ' ' || *ep == '\t') ep++; }
+

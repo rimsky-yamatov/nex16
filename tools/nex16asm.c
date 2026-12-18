@@ -42,3 +42,16 @@ static Sym *find_sym(const char *n)
     for (int i = 0; i < nsym; i++) if (!strcmp(syms[i].name, n)) return &syms[i];
     return NULL;
 }
+static void def_sym(const char *n, long v)
+{
+    Sym *s = find_sym(n);
+    if (!s) {
+        if (nsym >= MAXSYM) { err("too many symbols"); return; }
+        s = &syms[nsym++];
+        strncpy(s->name, n, 63); s->name[63] = 0;
+    }
+    s->val = v;
+}
+
+/* ------------------------------------------------------------- expressions */
+static const char *ep;

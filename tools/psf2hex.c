@@ -21,3 +21,4 @@ int main(int argc, char **argv)
         size = buf[20] | (buf[21] << 8) | (buf[22] << 16) | ((size_t)buf[23] << 24);
         if ((buf[28] | (buf[29] << 8)) != 8) { fprintf(stderr, "width must be 8\n"); return 1; }
     } else { fprintf(stderr, "not a PSF font (did you gunzip it?)\n"); return 1; }
+    if (size != 16 || glyphs < 256 || off + 256 * 16 > n) { fprintf(stderr, "need an 8x16 font with >=256 glyphs\n"); return 1; }

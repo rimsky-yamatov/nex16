@@ -73,3 +73,8 @@ module nex16_biu (
                     done <= 1'b1; st <= IDLE;
                 end
             end
+            A2: if (bus_ready) begin
+                bus_req <= 1'b0;
+                rdata   <= {bus_rdata[7:0], lo};
+                done    <= 1'b1; st <= IDLE;
+            end

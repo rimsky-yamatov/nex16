@@ -68,3 +68,13 @@ module nex16_soc #(
     integer k;   // simulation only: BSRAM powers up as zero on the FPGA
     initial for (k = 0; k < 16384; k = k + 1) begin ram_l[k] = 8'd0; ram_h[k] = 8'd0; end
 `endif
+    wire [13:0] ra = bus_addr[14:1];
+    always @(posedge clk) begin
+        if (acc & sel_ram & bus_we & bus_be[0]) ram_l[ra] <= bus_wdata[7:0];
+        ram_ql <= ram_l[ra];
+    end
+    always @(posedge clk) begin
+        if (acc & sel_ram & bus_we & bus_be[1]) ram_h[ra] <= bus_wdata[15:8];
+        ram_qh <= ram_h[ra];
+    end
+

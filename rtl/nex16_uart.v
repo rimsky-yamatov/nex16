@@ -46,3 +46,10 @@ module nex16_uart #(parameter DIV = 234) (
                       rsh <= {rx2, rsh[7:1]}; rc <= DIV - 1;
                       if (rb == 3'd7) rs <= 2'd3; else rb <= rb + 3'd1;
                   end else rc <= rc - 16'd1;
+            2'd3: if (rc == 16'd0) begin
+                      if (rx2) begin rx_data <= rsh; rx_new <= 1'b1; end
+                      rs <= 2'd0;
+                  end else rc <= rc - 16'd1;
+        endcase
+    end
+endmodule

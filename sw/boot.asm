@@ -25,3 +25,12 @@ start:  mov  sp, 0x7000
         mov  r0, 0x00E1
         fill
 
+        mov  r2, s_title
+        mov  r5, 1*160+4
+        mov  r3, 0x00C1                  ; yellow
+        call vputs
+        mov  r2, s_sub
+        mov  r5, 2*160+4
+        mov  r3, 0x00E1
+        call vputs
+

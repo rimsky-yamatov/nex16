@@ -359,3 +359,6 @@ module nex16_cpu (
             S_CALLF3: begin pv <= pc; pret <= S_CALLF4; state <= S_PUSH; end
             S_CALLF4: begin pc <= tgt; wr_s(3, imm); state <= S_FETCH; end
             S_JF1:   begin tgt <= imm; after_imm <= S_JF2; state <= S_IMM; end
+            S_JF2:   begin pc <= tgt; wr_s(3, imm); state <= S_FETCH; end
+
+            // ------------------------------------------------ interrupt

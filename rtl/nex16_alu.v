@@ -57,3 +57,4 @@ module nex16_alu (
             6'h0B: begin y = rot & mshr; c = rc; end
             6'h0C: begin y = (rot & mshr) | (a[15] ? ~mshr : 16'd0); c = rc; end
             6'h0D: begin y = rot; c = rc; end
+            6'h0E: begin y = rot; c = rc; end

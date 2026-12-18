@@ -208,3 +208,11 @@ module nex16_cpu (
             wen = 1'b0; widx = 3'd0; wval = 16'd0;
             sen = 1'b0; sidx = 2'd0; sval = 16'd0;
 
+            // ALU write-back (single-cycle ops)
+            if (do_alu && !fn_slow) begin
+                if (alu_wr) wr_r(f_rd, alu_y);
+                if (alu_setf) begin
+                    fz <= (alu_y == 16'd0); fn <= alu_y[15]; fc <= alu_c; fv <= alu_v;
+                end
+            end
+

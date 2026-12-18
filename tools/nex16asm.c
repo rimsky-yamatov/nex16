@@ -166,3 +166,25 @@ static char *trim(char *s)
     while (e > s && (e[-1] == ' ' || e[-1] == '\t' || e[-1] == '\r' || e[-1] == '\n')) *--e = 0;
     return s;
 }
+static int split_ops(char *s, char *ops[], int max)
+{
+    int n = 0, depth = 0;
+    char *start = s;
+    s = trim(s);
+    if (!*s) return 0;
+    start = s;
+    for (char *p = s;; p++) {
+        if (*p == '[' || *p == '(') depth++;
+        else if (*p == ']' || *p == ')') depth--;
+        if ((*p == ',' && depth == 0) || *p == 0) {
+            int last = (*p == 0);
+            *p = 0;
+            if (n < max) ops[n++] = trim(start);
+            else { err("too many operands"); return n; }
+            if (last) break;
+            start = p + 1;
+        }
+    }
+    return n;
+}
+

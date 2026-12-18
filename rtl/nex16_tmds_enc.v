@@ -25,3 +25,11 @@ module nex16_tmds_enc (
     reg  signed [5:0] cnt;                                                   // running disparity
 
     always @(posedge clk) begin
+        if (!de) begin
+            cnt <= 6'sd0;
+            case ({c1, c0})
+                2'b00: q <= 10'b1101010100;
+                2'b01: q <= 10'b0010101011;
+                2'b10: q <= 10'b0101010100;
+                2'b11: q <= 10'b1010101011;
+            endcase

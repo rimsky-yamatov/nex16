@@ -354,3 +354,17 @@
 <path class="w" d="M1170,450 V535 H1130" marker-end="url(#a)"/>
 <text class="ts" x="1176" y="500">c v</text>
 
+<!-- result bus / wval mux -->
+<rect class="sub" x="320" y="545" width="230" height="75" rx="3"/>
+<text class="t" x="435" y="566" text-anchor="middle">wval mux  (write data)</text>
+<text class="ts" x="435" y="584" text-anchor="middle">alu_y · mul/div result · sx9 · pv</text>
+<text class="ts" x="435" y="600" text-anchor="middle">biu_rdata · segment reg · R±step</text>
+<text class="ts" x="435" y="614" text-anchor="middle">bit-op result · R7±2 · R1−1</text>
+<path class="wb" d="M435,545 V510" marker-end="url(#a)"/>
+<path class="wb" d="M860,450 V660 H435 V620" marker-end="url(#a)"/>
+<path class="wb" d="M1330,450 V660 H860"/>
+<circle class="dot" cx="860" cy="660" r="4"/>
+<text class="ts" x="700" y="652">result bus (alu_y · mul_res · div_res)</text>
+<path class="wb" d="M260,580 H320" marker-end="url(#a)"/>
+<text class="ts" x="266" y="574">rdata</text>
+

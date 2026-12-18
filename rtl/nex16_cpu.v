@@ -224,3 +224,4 @@ module nex16_cpu (
             end else begin
             case (state)
             // ------------------------------------------------ fetch / wait
+            S_FETCH: begin pc_i <= pc; pc <= pc + 16'd2; ret <= S_DEC; state <= S_WAIT; end

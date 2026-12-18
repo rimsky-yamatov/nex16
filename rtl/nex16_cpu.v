@@ -55,3 +55,5 @@ module nex16_cpu (
     reg [1:0]  sidx;
     reg [15:0] wval, sval;
 
+    wire [15:0] flagw = {11'd0, fi, fv, fc, fn, fz};
+

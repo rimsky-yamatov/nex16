@@ -528,3 +528,18 @@
 <text class="ts" x="1260" y="746" text-anchor="middle">pair 3 : channel 2 = Red</text>
 <text class="ts" x="1260" y="780" text-anchor="middle">640×480 @ 60 Hz, 25.2 MHz pixel clock</text>
 
+<!-- inside-FPGA summary -->
+<rect class="sub" x="580" y="500" width="270" height="260" rx="4"/>
+<text class="tb" x="715" y="524" text-anchor="middle">Inside the FPGA (resources)</text>
+<text class="ts" x="715" y="550" text-anchor="middle">LUT4 ≈ 5 000 + 660 carry cells (≈ 66 %)</text>
+<text class="ts" x="715" y="570" text-anchor="middle">Flip-flops ≈ 850</text>
+<text class="ts" x="715" y="590" text-anchor="middle">BSRAM 24 / 26 blocks</text>
+<text class="ts" x="715" y="610" text-anchor="middle">(RAM 16 · ROM 2 · VRAM 3 · font 2 · FIFO 1)</text>
+<text class="ts" x="715" y="630" text-anchor="middle">rPLL 1 · CLKDIV 1 · OSER10 4 · TLVDS 4</text>
+<text class="ts" x="715" y="660" text-anchor="middle">yosys synth_gowin result;</text>
+<text class="ts" x="715" y="678" text-anchor="middle">place &amp; route not run in this environment</text>
+<text class="ts" x="715" y="720" text-anchor="middle">Pins: constraints/tangnano9k.cst</text>
+<text class="ts" x="715" y="738" text-anchor="middle">(verify against your board revision)</text>
+<text class="ts" x="30" y="870">Power (USB-C 5 V → on-board regulators), JTAG/SPI-flash configuration and the unused PMOD / LCD headers are part of the Sipeed Tang Nano 9K board.</text>
+</svg>
+</svg>

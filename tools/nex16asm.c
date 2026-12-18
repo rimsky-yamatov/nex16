@@ -20,3 +20,10 @@
 #define IMGSIZE 4096
 #define MAXSYM  2048
 
+typedef struct { char name[64]; long val; } Sym;
+static Sym syms[MAXSYM];
+static int nsym;
+static uint8_t image[IMGSIZE];
+static int pass, pc, errors, lineno;
+static const char *fname;
+

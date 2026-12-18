@@ -487,3 +487,21 @@ int main(int argc, char **argv)
     size_t len = fread(text, 1, sizeof text - 1, f);
     text[len] = 0; fclose(f);
 
+    for (pass = 1; pass <= 2; pass++) {
+        pc = 0; lineno = 0;
+        char *cur = text;
+        while (*cur) {
+            char *nl = strchr(cur, '\n');
+            char line[1024];
+            size_t l = nl ? (size_t)(nl - cur) : strlen(cur);
+            if (l >= sizeof line) l = sizeof line - 1;
+            memcpy(line, cur, l); line[l] = 0;
+            lineno++;
+            do_line(line);
+            if (!nl) break;
+            cur = nl + 1;
+        }
+        if (errors) break;
+    }
+    if (errors) { fprintf(stderr, "%d error(s)\n", errors); return 1; }
+

@@ -8,3 +8,14 @@
 //   18 ZEXTB                 (* iterative units inside the CPU, 16 cycles)
 //  C flag after SUB/SBC/CMP/NEG = borrow (1 when a < b unsigned), like Z80/x86.
 // ============================================================================
+module nex16_alu (
+    input      [5:0]  func,
+    input      [15:0] a,        // destination operand
+    input      [15:0] b,        // source operand
+    input             cin,      // current carry flag
+    output reg [15:0] y,
+    output reg        c,
+    output reg        v,
+    output reg        wr,       // write y back to destination
+    output reg        setf      // update Z/N/C/V
+);

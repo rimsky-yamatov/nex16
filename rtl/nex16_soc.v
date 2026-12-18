@@ -188,3 +188,21 @@ module nex16_soc #(
     assign irq     = tmr_irq | rx_irq;
     assign irq_vec = tmr_irq ? 8'h20 : 8'h21;
 
+    reg [15:0] io_q;
+    always @* begin
+        case (port)
+            16'h0000: io_q = {8'd0, rxf_q};
+            16'h0001: io_q = {14'd0, tx_busy, rx_valid};
+            16'h0002: io_q = {15'd0, rx_ie};
+            16'h0010: io_q = {10'd0, led_r};
+            16'h0020: io_q = tmr_reload;
+            16'h0021: io_q = {8'd0, tmr_flag, 5'd0, tmr_ie, tmr_en};
+            16'h0023: io_q = ms_count;
+            16'h0030: io_q = 16'h4E16;
+            16'h0040: io_q = {5'd0, cur_pos};
+            16'h0041: io_q = {14'd0, cur_ctl};
+            16'h0043: io_q = {15'd0, vb2};
+            default:  io_q = 16'h0000;
+        endcase
+    end
+

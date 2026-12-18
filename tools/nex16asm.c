@@ -119,3 +119,13 @@ static long e_add(void)
         else return v;
     }
 }
+static long e_shift(void)
+{
+    long v = e_add();
+    for (;;) {
+        ws();
+        if (ep[0] == '<' && ep[1] == '<') { ep += 2; v <<= e_add(); }
+        else if (ep[0] == '>' && ep[1] == '>') { ep += 2; v >>= e_add(); }
+        else return v;
+    }
+}

@@ -119,3 +119,16 @@ putc:   in   r1, [P_USTAT]
         out  [P_UDATA], r0
         ret
 
+; ---- vputs: string at CS:r2 -> screen cell offset r5 (bytes), attr r3 ------
+vputs:  ldb  r0, [cs:r2]
+        cmp  r0, 0
+        beq  vp_end
+        st   [es:r5], r0
+        mov  r4, r5
+        add  r4, AOFF
+        st   [es:r4], r3
+        addq r2, 1
+        addq r5, 2
+        bra  vputs
+vp_end: ret
+

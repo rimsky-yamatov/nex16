@@ -417,3 +417,21 @@ static void directive(const char *d, char *rest)
         }
         return;
     }
+    if (ieq(d, ".ascii") || ieq(d, ".asciz")) {
+        char *p = trim(rest);
+        if (*p != '"') { err("string expected"); return; }
+        p++;
+        while (*p && *p != '"') {
+            int c = (unsigned char)*p++;
+            if (c == '\\') {
+                c = *p++;
+                c = c == 'n' ? 10 : c == 'r' ? 13 : c == 't' ? 9 : c == '0' ? 0 : c;
+            }
+            put_byte(c);
+        }
+        if (ieq(d, ".asciz")) put_byte(0);
+        return;
+    }
+    err("unknown directive '%s'", d);
+}
+

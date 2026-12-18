@@ -432,3 +432,7 @@ sub1:   addq r4, 1
         ret
 farsub: movq r4, 0x33
         retf
+isr1:   movq r4, 0x77
+        movq r3, 1
+        cmp  r3, 2             ; trash flags; RETI must restore them
+        reti

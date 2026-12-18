@@ -346,3 +346,4 @@ module nex16_cpu (
 
             // ------------------------------------------- jumps / calls
             S_JMPA:  begin pc <= imm; state <= S_FETCH; end
+            S_CALLA: begin pv <= pc; pret <= S_CALLB; state <= S_PUSH; end

@@ -60,3 +60,44 @@
 <text class="ts" x="30" y="520">Net labels: fclk → DVI TX</text>
 <text class="ts" x="30" y="536">pclk → video, VRAM port B, DVI TX</text>
 
+<!-- CPU -->
+<rect class="box" x="330" y="90" width="390" height="440" rx="6"/>
+<text class="tb" x="525" y="114" text-anchor="middle">nex16_cpu  (16-bit, multi-cycle)</text>
+<rect class="sub" x="350" y="130" width="150" height="90" rx="3"/>
+<text class="t" x="425" y="154" text-anchor="middle">Sequencer</text>
+<text class="ts" x="425" y="174" text-anchor="middle">41 states · decoder</text>
+<text class="ts" x="425" y="190" text-anchor="middle">ret / after_imm / pret</text>
+<text class="ts" x="425" y="206" text-anchor="middle">1 write port (wen)</text>
+<rect class="sub" x="540" y="130" width="160" height="90" rx="3"/>
+<text class="t" x="620" y="154" text-anchor="middle">Register file</text>
+<text class="ts" x="620" y="174" text-anchor="middle">R0 … R7  (R7 = SP)</text>
+<text class="ts" x="620" y="190" text-anchor="middle">16 bit × 8</text>
+<text class="ts" x="620" y="206" text-anchor="middle">3 read ports</text>
+<rect class="sub" x="350" y="250" width="150" height="60" rx="3"/>
+<text class="t" x="425" y="274" text-anchor="middle">Segment regs</text>
+<text class="ts" x="425" y="294" text-anchor="middle">DS · ES · SS · CS</text>
+<rect class="sub" x="540" y="250" width="160" height="60" rx="3"/>
+<text class="t" x="620" y="274" text-anchor="middle">PC · pc_i · IR</text>
+<text class="ts" x="620" y="294" text-anchor="middle">imm · tgt · pv · rpc</text>
+<rect class="sub" x="350" y="340" width="150" height="80" rx="3"/>
+<text class="t" x="425" y="362" text-anchor="middle">ALU</text>
+<text class="ts" x="425" y="380" text-anchor="middle">add/sub · logic</text>
+<text class="ts" x="425" y="396" text-anchor="middle">rotator · MUL/DIV</text>
+<text class="ts" x="425" y="412" text-anchor="middle">(16-cycle iterative)</text>
+<rect class="sub" x="540" y="340" width="160" height="80" rx="3"/>
+<text class="t" x="620" y="362" text-anchor="middle">Flags · interrupts</text>
+<text class="ts" x="620" y="380" text-anchor="middle">Z N C V I</text>
+<text class="ts" x="620" y="396" text-anchor="middle">IRQ / NMI / INT n / trap</text>
+<text class="ts" x="620" y="412" text-anchor="middle">vector at 0000:vec*4</text>
+<line class="wb" x1="520" y1="140" x2="520" y2="440"/>
+<path class="w" d="M500,175 H540"/><path class="w" d="M500,280 H540"/><path class="w" d="M500,380 H540"/>
+<text class="ts" x="528" y="436" >internal A / B / result buses</text>
+<rect class="sub" x="350" y="450" width="350" height="68" rx="3"/>
+<text class="t" x="525" y="470" text-anchor="middle">nex16_biu  (bus interface)</text>
+<text class="ts" x="525" y="488" text-anchor="middle">byte / word / unaligned split · I/O cycles</text>
+<text class="ts" x="525" y="506" text-anchor="middle">phys addr (20 bit) = (seg &lt;&lt; 4) + offset</text>
+<path class="w" d="M520,440 V450"/>
+<path class="w" d="M525,580 V530" marker-end="url(#a)"/>
+<text class="ts" x="535" y="560">irq, irq_vec[7:0]  (net)</text>
+<text class="ts" x="535" y="576">nmi tied low in this SoC</text>
+

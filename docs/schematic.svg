@@ -323,3 +323,12 @@
 <path class="wb" d="M760,430 H820" marker-end="url(#a)"/>
 <text class="ts" x="768" y="424">alu_b</text>
 
+<!-- ALU -->
+<rect class="box" x="820" y="320" width="230" height="130" rx="4"/>
+<text class="tb" x="935" y="344" text-anchor="middle">nex16_alu</text>
+<text class="ts" x="935" y="364" text-anchor="middle">add / sub (shared 17-bit adder)</text>
+<text class="ts" x="935" y="382" text-anchor="middle">AND OR XOR NOT · SWAP EXTB</text>
+<text class="ts" x="935" y="400" text-anchor="middle">16-bit rotator + masks</text>
+<text class="ts" x="935" y="416" text-anchor="middle">(SHL SHR SAR ROL ROR)</text>
+<text class="ts" x="935" y="438" text-anchor="middle">func · cin=fc → y · c · v · wr · setf</text>
+

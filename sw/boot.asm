@@ -12,3 +12,10 @@
         .equ AOFF,     0x2000            ; attribute plane offset inside A000
 
         .org 0
+start:  mov  sp, 0x7000
+        mov  r0, 0xA000
+        wseg es, r0
+        wseg ds, r0
+        clr  r5                          ; clear characters
+        mov  r1, 2000
+        mov  r0, 0x0020

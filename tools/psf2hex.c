@@ -4,3 +4,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+int main(int argc, char **argv)
+{
+    if (argc != 3) { fprintf(stderr, "usage: psf2hex font.psf out.hex\n"); return 2; }
+    FILE *f = fopen(argv[1], "rb");
+    if (!f) { perror(argv[1]); return 1; }
+    static unsigned char buf[1 << 20];
+    size_t n = fread(buf, 1, sizeof buf, f);
+    fclose(f);
+    size_t off, glyphs, size;

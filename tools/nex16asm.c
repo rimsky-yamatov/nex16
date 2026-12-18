@@ -356,3 +356,11 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         return;
     }
 
+    /* stack */
+    if (ieq(m, "push") || ieq(m, "pop")) {
+        if (!need(1, nop_, m)) { put_word(0); return; }
+        int rd = need_reg(ops[0]);
+        put_word(0x8000 | (ieq(m, "pop") ? 0x100 : 0) | (rd << 9));
+        return;
+    }
+

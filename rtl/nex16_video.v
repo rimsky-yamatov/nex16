@@ -58,3 +58,8 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
     wire [2:0] ph     = hc[2:0];
     always @(posedge pclk) if (ph == 3'd0) v_addr <= rowb + {4'd0, cell_c};
 
+    (* ram_style = "block" *) reg [7:0] font [0:4095];
+    initial $readmemh(FONT_FILE, font);
+    reg [7:0] f_q;
+    always @(posedge pclk) f_q <= font[{v_char[7:0], lcnt}];
+

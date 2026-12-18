@@ -91,3 +91,12 @@ module nex16_cpu (
     endfunction
 
     // ----------------------------------------------------------------- BIU
+    reg         m_start, m_we, m_byte, m_io;
+    reg  [19:0] m_addr;
+    reg  [15:0] ps, po;      // segment / offset fed to the single address adder
+    reg         raw;         // 1 = m_addr given directly (vector fetch, I/O port)
+    reg  [19:0] raddr;
+    reg  [15:0] m_wdata;
+    wire        biu_done;
+    wire [15:0] biu_rdata;
+

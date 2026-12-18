@@ -237,3 +237,4 @@ module nex16_cpu (
                 case (maj)
                     4'h0: if (fn_slow) begin dq <= alu_a; dr <= 16'd0; cnt <= 5'd0; state <= fn_mul ? S_MUL : S_DIV; end
                           else state <= S_FETCH;
+                    4'h1: begin after_imm <= S_ALU; state <= S_IMM; end

@@ -22,3 +22,12 @@ module tb_boot;
         buffer[n] = c; n = n + 1;
     end
 
+    task send(input [7:0] d);
+        integer q;
+        begin
+            rxd = 1'b0; #BITT;
+            for (q = 0; q < 8; q = q + 1) begin rxd = d[q]; #BITT; end
+            rxd = 1'b1; #BITT;
+        end
+    endtask
+

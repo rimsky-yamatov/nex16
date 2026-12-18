@@ -11,3 +11,5 @@
         .equ P_DBG,   0xFF
 
         .org 0
+start:  mov  sp, 0x7000
+

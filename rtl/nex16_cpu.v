@@ -166,3 +166,7 @@ module nex16_cpu (
         case (state)
             S_FETCH: if (!int_take) begin m_start = 1'b1; ps = sg[3]; po = pc; end
             S_IMM:   begin m_start = 1'b1; ps = sg[3]; po = pc; end
+            S_MEM:   begin
+                m_start = 1'b1; m_we = is_st; m_byte = ir[3];
+                ps = sg[ir[5:4]]; po = mem_ea; m_wdata = alu_a;
+            end

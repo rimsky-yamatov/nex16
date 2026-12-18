@@ -118,3 +118,19 @@ s3:
         bra  s4
 f3:     jmp  fail
 s4:
+; ---- T7 byte helpers -------------------------------------------------------
+        movq r6, 7
+        mov  r0, 0x12F4
+        swap r1, r0
+        cmp  r1, 0xF412
+        bne  f4
+        extb r1, r0
+        cmp  r1, 0xFFF4
+        bne  f4
+        zextb r1, r0
+        cmp  r1, 0x00F4
+        bne  f4
+        movq r2, 10
+        neg  r3, r2
+        cmp  r3, 0xFFF6
+        bne  f4

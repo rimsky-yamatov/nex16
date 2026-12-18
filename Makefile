@@ -24,3 +24,12 @@ build/rom_boot.hex: sw/boot.asm $(ASM)
 build/font8x16.hex: sw/font8x16.hex
 	@mkdir -p build && cp $< $@
 
+test: build/rom_test.hex build/rom_boot.hex build/font8x16.hex
+	iverilog -g2005 -o build/tb_nex16 $(SIMRTL) sim/tb_nex16.v
+	iverilog -g2005 -o build/tb_boot  $(SIMRTL) sim/tb_boot.v
+	iverilog -g2005 -o build/tb_tmds  rtl/nex16_tmds_enc.v sim/tb_tmds.v
+	cd build && vvp tb_nex16 | grep -E "PASS|FAIL|TIMEOUT"
+	cd build && vvp tb_boot  | grep -E "PASS|FAIL"
+	cd build && vvp tb_tmds  | grep -E "PASS|FAIL"
+	$(MAKE) video
+

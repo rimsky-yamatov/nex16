@@ -17,3 +17,5 @@ module nex16_top (
     end
     wire rst = (por != 8'hFF) | ~b2;
 
+    // ---- video clocks: 27 MHz -> 126 MHz (x5 serial clock) -> /5 = 25.2 MHz pixel clock
+    wire fclk, pll_lock, pclk;

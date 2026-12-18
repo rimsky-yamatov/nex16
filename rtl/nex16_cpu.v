@@ -179,3 +179,7 @@ module nex16_cpu (
                 if (blk_fill) begin m_we = 1'b1; ps = sg[1]; po = r[5]; m_wdata = r[0]; end
                 else          begin ps = sg[0]; po = r[4]; end
             end
+            S_BLK2:  begin
+                m_start = 1'b1; m_we = 1'b1; m_byte = ir[0];
+                ps = sg[1]; po = r[5]; m_wdata = biu_rdata;
+            end

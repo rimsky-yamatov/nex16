@@ -23,3 +23,4 @@ IO_PORT "led_n[3]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8;
 IO_PORT "led_n[4]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8;
 IO_PORT "led_n[5]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8;
 
+// HDMI (DVI) output, true differential (verify against the board schematic)

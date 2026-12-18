@@ -208,3 +208,5 @@ s_bl:     .asciz "Blinking"
           .align 2
 s_vl:     .asciz "Vertical line"
           .align 2
+s_prompt: .asciz "UART console (type on the serial port):"
+          .align 2

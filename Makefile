@@ -39,3 +39,7 @@ video: build/rom_boot.hex build/font8x16.hex
 	cd build && vvp tb_video | grep "frame written" && convert frame.ppm frame.png && echo "build/frame.png written"
 
 # ---- FPGA (Tang Nano 9K, GW1NR-9) -----------------------------------------
+synth: build/rom_boot.hex build/font8x16.hex
+	cd build && yosys -p "read_verilog $(addprefix ../,$(ALLRTL)); \
+	  hierarchy -top nex16_top; synth_gowin -top nex16_top -json nex16.json; stat" | tail -30
+

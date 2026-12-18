@@ -177,3 +177,7 @@ co_chk: cmp  r6, 2000
         mov  r0, 0xE1
         fill
         mov  r6, 1920
+co_upd: out  [P_CURPOS], r6
+co_end: pop  r0
+        ret
+

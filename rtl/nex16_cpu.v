@@ -216,3 +216,11 @@ module nex16_cpu (
                 end
             end
 
+            if (int_now) begin
+                vec      <= nmi_pend ? 8'd2 : irq_vec;
+                rpc      <= (state == S_BLK) ? pc_i : pc;
+                nmi_pend <= 1'b0;
+                state    <= S_INT0;
+            end else begin
+            case (state)
+            // ------------------------------------------------ fetch / wait

@@ -136,3 +136,9 @@ module nex16_soc #(
         if (rx_push) rxf[rxf_wp] <= rx_byte;
         rxf_q <= rxf[rxf_rp];
     end
+    nex16_uart #(.DIV(CLK_HZ / BAUD)) u_uart (
+        .clk(clk), .rst(rst), .rxd(uart_rx), .txd(uart_tx),
+        .tx_start(io_wr & (port == 16'h0000) & ~tx_busy), .tx_data(bus_wdata[7:0]),
+        .tx_busy(tx_busy), .rx_new(rx_new), .rx_data(rx_byte)
+    );
+

@@ -20,3 +20,13 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
     output     [7:0]  r, g, b,
     output            vblank
 );
+    // ------------------------------------------------------------ timing
+    reg [9:0] hc, vc;
+    reg       in_text;
+    reg [3:0] lcnt;
+    reg [10:0] rowb;
+    reg [5:0] fcnt;
+    wire hlast = (hc == 10'd799);
+    wire vlast = (vc == 10'd524);
+    wire [9:0] vc_n = vlast ? 10'd0 : vc + 10'd1;
+

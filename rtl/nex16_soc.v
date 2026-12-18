@@ -162,3 +162,7 @@ module nex16_soc #(
                 2'b01: rxf_cnt <= rxf_cnt - 7'd1;
                 default: ;
             endcase
+            if (io_wr & (port == 16'h0002)) rx_ie <= bus_wdata[0];
+            if (io_wr & (port == 16'h0010)) led_r <= bus_wdata[5:0];
+            if (io_wr & (port == 16'h0040)) cur_pos <= bus_wdata[10:0];
+            if (io_wr & (port == 16'h0041)) cur_ctl <= bus_wdata[1:0];

@@ -15,3 +15,10 @@ module tb_boot;
     reg [7:0] buffer [0:63];
     integer n = 0, j;
     reg [7:0] c;
+    initial forever begin
+        @(negedge txd);
+        #(BITT + BITT/2);
+        for (j = 0; j < 8; j = j + 1) begin c = {txd, c[7:1]}; #BITT; end
+        buffer[n] = c; n = n + 1;
+    end
+

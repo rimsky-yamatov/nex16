@@ -17,3 +17,14 @@ make pnr         # nextpnr-himbaechel + gowin_pack (別途インストールが�
 make flash       # openFPGALoader で書き込み
 ```
 
+## 構成
+
+| ディレクトリ | 内容 |
+|---|---|
+| rtl/ | CPU, BIU, ALU, SoC, UART, テキストVRAM, ビデオ, TMDS/DVI, トップ |
+| sw/ | セルフテスト、ブートROM(アセンブリ)、フォント |
+| sim/ | テストベンチ |
+| tools/ | アセンブラ(C)、PSFフォント変換(C) |
+| constraints/ | Tang Nano 9K ピン制約 |
+| prebuilt/ | アセンブル済みROMイメージ |
+

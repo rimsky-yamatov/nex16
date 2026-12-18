@@ -13,3 +13,5 @@ int main(int argc, char **argv)
     size_t n = fread(buf, 1, sizeof buf, f);
     fclose(f);
     size_t off, glyphs, size;
+    if (n > 4 && buf[0] == 0x36 && buf[1] == 0x04) {            /* PSF1 */
+        glyphs = (buf[2] & 1) ? 512 : 256; size = buf[3]; off = 4;

@@ -31,3 +31,15 @@ module tb_boot;
         end
     endtask
 
+    integer ok;
+    initial begin
+        #4_000_000;                         // screen drawn + banner done
+        send("Q"); send("R"); send("S"); send("T");
+        #300_000;
+        ok = (n == 17) && buffer[0] == "N" && buffer[4] == "6" && buffer[11] == 8'h0D
+             && buffer[13] == "Q" && buffer[14] == "R" && buffer[15] == "S" && buffer[16] == "T" && led == 6'h14;   // "T" = 0x54 -> low 6 bits 0x14
+        $display("received %0d bytes, last=%c led=%h", n, buffer[n-1], led);
+        if (ok) $display("PASS (boot)"); else $display("FAIL (boot)");
+        $finish;
+    end
+endmodule

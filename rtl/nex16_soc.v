@@ -181,3 +181,5 @@ module nex16_soc #(
             end
         end
     end
+    assign led = led_r;
+

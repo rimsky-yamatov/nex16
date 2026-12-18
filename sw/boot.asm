@@ -206,3 +206,5 @@ s_ul:     .asciz "Underline"
           .align 2
 s_bl:     .asciz "Blinking"
           .align 2
+s_vl:     .asciz "Vertical line"
+          .align 2

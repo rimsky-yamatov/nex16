@@ -148,3 +148,10 @@ module nex16_soc #(
     wire       tick = (tick_div == (CLK_HZ / 1000) - 1);
     reg  [5:0] led_r;
 
+    always @(posedge clk) begin
+        if (rst) begin
+            rx_ie <= 1'b0; rxf_wp <= 6'd0; rxf_rp <= 6'd0; rxf_cnt <= 7'd0;
+            tick_div <= 16'd0; ms_count <= 16'd0; tmr_reload <= 16'd0; tmr_cnt <= 16'd0;
+            tmr_en <= 1'b0; tmr_ie <= 1'b0; tmr_flag <= 1'b0; led_r <= 6'd0;
+            cur_pos <= 11'd0; cur_ctl <= 2'b11;
+        end else begin

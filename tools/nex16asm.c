@@ -98,3 +98,14 @@ static long e_prim(void)
     if (*ep) ep++;
     return 0;
 }
+static long e_mul(void)
+{
+    long v = e_prim();
+    for (;;) {
+        ws();
+        if (*ep == '*') { ep++; v *= e_prim(); }
+        else if (*ep == '/') { ep++; long d = e_prim(); v = d ? v / d : 0; }
+        else if (*ep == '%') { ep++; long d = e_prim(); v = d ? v % d : 0; }
+        else return v;
+    }
+}

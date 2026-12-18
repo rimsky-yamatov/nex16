@@ -364,3 +364,19 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         return;
     }
 
+    /* I/O */
+    if (ieq(m, "in") || ieq(m, "out")) {
+        if (!need(2, nop_, m)) { put_word(0); return; }
+        int out = ieq(m, "out");
+        const char *port = ops[out ? 0 : 1];
+        int rd = need_reg(ops[out ? 1 : 0]);
+        size_t n = strlen(port);
+        if (n < 2 || port[0] != '[' || port[n - 1] != ']') { err("port operand must be [reg] or [number]"); return; }
+        char buf[128]; memcpy(buf, port + 1, n - 2); buf[n - 2] = 0;
+        char *p = trim(buf);
+        int rs = reg_of(p);
+        if (rs >= 0) put_word(0x9000 | (rd << 9) | (rs << 6) | (out << 5));
+        else { put_word(0x9000 | (rd << 9) | (out << 5) | 0x10); put_word(expr(p)); }
+        return;
+    }
+

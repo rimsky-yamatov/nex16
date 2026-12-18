@@ -331,3 +331,10 @@ module nex16_cpu (
 
             // --------------------------------------------- load / store
             S_MEM: begin ret <= is_st ? S_FETCH : S_LDD; state <= S_WAIT; end
+            S_LDD: begin
+                wr_r(ir[11:9], ir[3] ? (ir[2] ? {{8{biu_rdata[7]}}, biu_rdata[7:0]} : {8'd0, biu_rdata[7:0]})
+                                     : biu_rdata);
+                state <= S_FETCH;
+            end
+
+            // -------------------------------------------- stack helpers

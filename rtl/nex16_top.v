@@ -19,3 +19,18 @@ module nex16_top (
 
     // ---- video clocks: 27 MHz -> 126 MHz (x5 serial clock) -> /5 = 25.2 MHz pixel clock
     wire fclk, pll_lock, pclk;
+    rPLL #(
+        .FCLKIN("27"), .DEVICE("GW1NR-9C"),
+        .DYN_IDIV_SEL("false"), .IDIV_SEL(2),
+        .DYN_FBDIV_SEL("false"), .FBDIV_SEL(13),
+        .DYN_ODIV_SEL("false"), .ODIV_SEL(4),
+        .PSDA_SEL("0000"), .DYN_DA_EN("false"), .DUTYDA_SEL("1000"),
+        .CLKOUT_FT_DIR(1'b1), .CLKOUTP_FT_DIR(1'b1),
+        .CLKOUT_DLY_STEP(0), .CLKOUTP_DLY_STEP(0),
+        .CLKFB_SEL("internal"), .CLKOUT_BYPASS("false"), .CLKOUTP_BYPASS("false"),
+        .CLKOUTD_BYPASS("false"), .DYN_SDIV_SEL(2), .CLKOUTD_SRC("CLKOUT"), .CLKOUTD3_SRC("CLKOUT")
+    ) u_pll (
+        .CLKIN(clk), .CLKFB(1'b0), .RESET(1'b0), .RESET_P(1'b0),
+        .FBDSEL(6'b0), .IDSEL(6'b0), .ODSEL(6'b0), .PSDA(4'b0), .DUTYDA(4'b0), .FDLY(4'b0),
+        .CLKOUT(fclk), .LOCK(pll_lock), .CLKOUTP(), .CLKOUTD(), .CLKOUTD3()
+    );

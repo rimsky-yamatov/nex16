@@ -85,3 +85,9 @@ module nex16_soc #(
     always @(posedge clk) rom_q <= rom[bus_addr[11:1]];
 
     // --------------------------------------------------------- text VRAM
+    wire        we_v = acc & sel_vram & bus_we;
+    wire [15:0] vr_c;
+    wire [7:0]  vr_a;
+    wire [10:0] v_addr;
+    wire [15:0] v_char;
+    wire [7:0]  v_attr;

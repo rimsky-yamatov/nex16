@@ -63,3 +63,7 @@ module nex16_alu (
             6'h16: begin y = {b[7:0], b[15:8]}; setf = 1'b0; end
             6'h17: begin y = {{8{b[7]}}, b[7:0]}; setf = 1'b0; end
             6'h18: begin y = {8'd0, b[7:0]}; setf = 1'b0; end
+            default: begin y = a; wr = 1'b0; setf = 1'b0; end
+        endcase
+    end
+endmodule

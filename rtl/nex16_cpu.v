@@ -151,3 +151,7 @@ module nex16_cpu (
     wire [15:0] mem_ea  = (ir[0] ? 16'd0 : r[f_rs]) + (ir[1] ? imm : 16'd0);
     wire        is_st   = (ir[15:12] == 4'd5);
 
+    // block ops
+    wire        blk_fill = ir[1];
+    wire [15:0] blk_step = ir[0] ? 16'd1 : 16'd2;
+

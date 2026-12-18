@@ -192,3 +192,5 @@ s_c2:     .asciz "Colour 2 : RED"
           .align 2
 s_c3:     .asciz "Colour 3 : MAGENTA"
           .align 2
+s_c4:     .asciz "Colour 4 : GREEN"
+          .align 2

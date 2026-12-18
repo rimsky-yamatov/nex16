@@ -324,3 +324,12 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
         return;
     }
 
+    /* jumps / calls */
+    if (ieq(m, "jmp") || ieq(m, "call")) {
+        if (!need(1, nop_, m)) { put_word(0); return; }
+        int c = ieq(m, "call");
+        int r = reg_of(ops[0]);
+        if (r >= 0) put_word(0x7100 | (c << 9) | r);
+        else { put_word(0x7000 | (c << 9)); put_word(expr(ops[0])); }
+        return;
+    }

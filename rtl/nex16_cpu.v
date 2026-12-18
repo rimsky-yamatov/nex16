@@ -388,3 +388,9 @@ module nex16_cpu (
 
             S_HALT: if (int_take) state <= S_FETCH;
 
+            default: state <= S_FETCH;
+            endcase
+            end
+
+            if (wen) r[widx]  <= wval;
+            if (sen) sg[sidx] <= sval;

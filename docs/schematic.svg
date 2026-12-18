@@ -251,3 +251,16 @@
 <path class="tap" d="M20,540 H60" marker-end="url(#ar)" marker-start="url(#ar)"/>
 <text class="tr" x="8" y="520">system bus</text>
 
+<!-- IR / iw -->
+<rect class="sub" x="320" y="80" width="220" height="56" rx="3"/>
+<text class="t" x="430" y="102" text-anchor="middle">iw mux</text>
+<text class="ts" x="430" y="122" text-anchor="middle">iw = S_DEC ? biu_rdata : IR</text>
+<rect class="sub" x="320" y="160" width="220" height="90" rx="3"/>
+<text class="t" x="430" y="182" text-anchor="middle">IR · imm · tgt · pv · rpc</text>
+<text class="ts" x="430" y="202" text-anchor="middle">IR ← iw (in S_DEC)</text>
+<text class="ts" x="430" y="218" text-anchor="middle">imm ← rdata (S_WAIT, cap_imm)</text>
+<text class="ts" x="430" y="234" text-anchor="middle">pv = pushed / popped word</text>
+<path class="wb" d="M160,400 V108 H320" marker-end="url(#a)"/>
+<text class="ts" x="170" y="300">biu_rdata</text>
+<path class="w" d="M430,136 V160" marker-end="url(#a)"/>
+

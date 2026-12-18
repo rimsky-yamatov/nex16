@@ -165,3 +165,4 @@ module nex16_cpu (
         ps = 16'd0; po = 16'd0; raw = 1'b0; raddr = 20'd0;
         case (state)
             S_FETCH: if (!int_take) begin m_start = 1'b1; ps = sg[3]; po = pc; end
+            S_IMM:   begin m_start = 1'b1; ps = sg[3]; po = pc; end

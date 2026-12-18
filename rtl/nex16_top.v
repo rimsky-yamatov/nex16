@@ -48,3 +48,8 @@ module nex16_top (
     wire [5:0] led;
     wire       hs, vs, de;
     wire [7:0] vr, vg, vb;
+    nex16_soc #(.ROM_FILE("rom_boot.hex"), .FONT_FILE("font8x16.hex"), .CLK_HZ(27000000), .BAUD(115200)) u_soc (
+        .clk(clk), .rst(rst), .led(led), .uart_tx(uart_tx), .uart_rx(uart_rx),
+        .pclk(pclk), .prst(prst),
+        .vid_hs(hs), .vid_vs(vs), .vid_de(de), .vid_r(vr), .vid_g(vg), .vid_b(vb)
+    );

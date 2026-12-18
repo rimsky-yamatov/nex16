@@ -15,3 +15,9 @@ int main(int argc, char **argv)
     size_t off, glyphs, size;
     if (n > 4 && buf[0] == 0x36 && buf[1] == 0x04) {            /* PSF1 */
         glyphs = (buf[2] & 1) ? 512 : 256; size = buf[3]; off = 4;
+    } else if (n > 32 && buf[0] == 0x72 && buf[1] == 0xb5 && buf[2] == 0x4a && buf[3] == 0x86) { /* PSF2 */
+        off = buf[8] | (buf[9] << 8) | (buf[10] << 16) | ((size_t)buf[11] << 24);
+        glyphs = buf[16] | (buf[17] << 8) | (buf[18] << 16) | ((size_t)buf[19] << 24);
+        size = buf[20] | (buf[21] << 8) | (buf[22] << 16) | ((size_t)buf[23] << 24);
+        if ((buf[28] | (buf[29] << 8)) != 8) { fprintf(stderr, "width must be 8\n"); return 1; }
+    } else { fprintf(stderr, "not a PSF font (did you gunzip it?)\n"); return 1; }

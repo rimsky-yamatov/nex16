@@ -384,3 +384,5 @@ module nex16_cpu (
 
             // ------------------------------------------------------ I/O
             S_IO:  begin ret <= ir[5] ? S_FETCH : S_IOD; state <= S_WAIT; end
+            S_IOD: begin wr_r(ir[11:9], biu_rdata); state <= S_FETCH; end
+

@@ -34,3 +34,11 @@ module tb_video;
 `endif
         send("H"); send("e"); send("l"); send("l"); send("o"); send(" "); send("N"); send("e"); send("x"); send("1"); send("6"); send("!");
     end
+    initial begin                                // make the (slow, 2 Hz) blinking cursor visible in the capture
+        `ifdef SCROLL
+        #20_500_000 dut.u_video.fcnt = 6'd16;
+`else
+        #4_500_000 dut.u_video.fcnt = 6'd16;
+`endif
+    end
+

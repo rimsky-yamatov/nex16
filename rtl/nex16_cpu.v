@@ -239,3 +239,4 @@ module nex16_cpu (
                           else state <= S_FETCH;
                     4'h1: begin after_imm <= S_ALU; state <= S_IMM; end
                     4'h2: begin wr_r(f_rd, sx9); state <= S_FETCH; end
+                    4'h3: state <= S_FETCH;

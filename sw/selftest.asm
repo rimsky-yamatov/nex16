@@ -436,3 +436,7 @@ isr1:   movq r4, 0x77
         movq r3, 1
         cmp  r3, 2             ; trash flags; RETI must restore them
         reti
+isr_t:  addq r4, 1
+        movq r3, 0x83          ; keep enabled, clear flag
+        out  [P_TCTL], r3
+        reti

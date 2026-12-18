@@ -263,3 +263,16 @@ static void assemble_insn(const char *m, int nop_, char *ops[])
     for (int i = 0; fixed_tab[i].n; i++)
         if (ieq(m, fixed_tab[i].n)) { if (need(0, nop_, m)) put_word(fixed_tab[i].w); else put_word(0x7A00); return; }
 
+    /* ALU */
+    for (int i = 0; alu_tab[i].n; i++) {
+        if (!ieq(m, alu_tab[i].n)) continue;
+        int f = alu_tab[i].f;
+        if (nop_ < 1 || nop_ > 2) { err("'%s' needs 1 or 2 operands", m); put_word(0); return; }
+        int rd = need_reg(ops[0]);
+        if (nop_ == 1) { put_word((rd << 9) | (rd << 6) | f); return; }
+        int rs = reg_of(ops[1]);
+        if (rs >= 0) put_word((rd << 9) | (rs << 6) | f);
+        else { put_word(0x1000 | (rd << 9) | f); put_word(expr(ops[1])); }
+        return;
+    }
+

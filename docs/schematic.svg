@@ -111,3 +111,25 @@
 <text class="tr" x="330" y="714">Devices act only while (bus_req &amp; !bus_ready).</text>
 <text class="tr" x="330" y="730">BSRAM read: 2 clocks per access.</text>
 
+<!-- decoder + memories -->
+<rect class="box" x="900" y="100" width="300" height="50" rx="4"/>
+<text class="tb" x="1050" y="122" text-anchor="middle">Address decoder</text>
+<text class="ts" x="1050" y="140" text-anchor="middle">sel_ram · sel_rom · sel_vram · bus_io</text>
+<path class="tap" d="M780,125 H900" marker-end="url(#ar)"/>
+<rect class="mem" x="900" y="170" width="300" height="70" rx="4"/>
+<text class="tb" x="1050" y="192" text-anchor="middle">RAM 32 KiB   00000–07FFF</text>
+<text class="ts" x="1050" y="212" text-anchor="middle">2 × 16K×8 BSRAM (even / odd byte lane)</text>
+<text class="ts" x="1050" y="228" text-anchor="middle">interrupt vectors at 00000–003FF</text>
+<path class="tap" d="M780,205 H900" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<rect class="mem" x="900" y="260" width="300" height="60" rx="4"/>
+<text class="tb" x="1050" y="282" text-anchor="middle">Boot ROM 4 KiB   F0000–FFFFF</text>
+<text class="ts" x="1050" y="302" text-anchor="middle">2K×16 BSRAM · init rom_boot.hex · mirrored</text>
+<path class="tap" d="M780,290 H900" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<rect class="mem" x="900" y="340" width="300" height="110" rx="4"/>
+<text class="tb" x="1050" y="362" text-anchor="middle">Text VRAM   A0000–A3FFF</text>
+<text class="ts" x="1050" y="382" text-anchor="middle">chars 2K×16 (A0000) · attrs 2K×8 (A2000)</text>
+<text class="ts" x="1050" y="400" text-anchor="middle">3 BSRAM, true dual-port (nex16_vram)</text>
+<text class="ts" x="1050" y="420" text-anchor="middle">port A: clk 27 MHz (CPU read/write)</text>
+<text class="ts" x="1050" y="436" text-anchor="middle">port B: pclk 25.2 MHz (video read)</text>
+<path class="tap" d="M780,395 H900" marker-end="url(#ar)" marker-start="url(#ar)"/>
+

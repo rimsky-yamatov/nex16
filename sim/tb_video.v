@@ -27,3 +27,10 @@ module tb_video;
     task send_cr;
         begin send(8'h0D); #4_000_000; end            // the scroll (LDIR of 2 x 1920 words) takes a few ms
     endtask
+    initial begin
+        #3_500_000;
+        `ifdef SCROLL
+        send("A"); send_cr; send("B"); send_cr; send("C"); send_cr; send("D"); #1_000_000;
+`endif
+        send("H"); send("e"); send("l"); send("l"); send("o"); send(" "); send("N"); send("e"); send("x"); send("1"); send("6"); send("!");
+    end

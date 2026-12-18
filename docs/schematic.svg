@@ -133,3 +133,17 @@
 <text class="ts" x="1050" y="436" text-anchor="middle">port B: pclk 25.2 MHz (video read)</text>
 <path class="tap" d="M780,395 H900" marker-end="url(#ar)" marker-start="url(#ar)"/>
 
+<!-- I/O block -->
+<rect class="io" x="900" y="480" width="300" height="340" rx="4"/>
+<text class="tb" x="1050" y="502" text-anchor="middle">I/O ports  (bus_io = 1)</text>
+<rect class="iosub" x="915" y="512" width="270" height="36" rx="3"/><text class="ts" x="1050" y="535" text-anchor="middle">0040 / 0041   cursor cell · ctl (en, blink)</text>
+<rect class="iosub" x="915" y="557" width="270" height="36" rx="3"/><text class="ts" x="1050" y="580" text-anchor="middle">0043   video status (vblank, 2-FF sync)</text>
+<rect class="iosub" x="915" y="602" width="270" height="36" rx="3"/><text class="ts" x="1050" y="625" text-anchor="middle">0020–0023   timer (1 kHz tick) · uptime ms</text>
+<rect class="iosub" x="915" y="647" width="270" height="36" rx="3"/><text class="ts" x="1050" y="670" text-anchor="middle">0030   ID = 4E16</text>
+<rect class="iosub" x="915" y="692" width="270" height="36" rx="3"/><text class="ts" x="1050" y="715" text-anchor="middle">0010   LED[5:0]</text>
+<rect class="iosub" x="915" y="737" width="270" height="36" rx="3"/><text class="ts" x="1050" y="760" text-anchor="middle">0000–0002   UART 8N1 · RX FIFO 64</text>
+<rect class="iosub" x="915" y="782" width="270" height="30" rx="3"/><text class="ts" x="1050" y="802" text-anchor="middle">IRQ: timer → vec 20h · UART rx → vec 21h</text>
+<path class="tap" d="M780,650 H900" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<path class="w" d="M1050,820 V858" marker-end="url(#a)"/>
+<text class="ts" x="1060" y="846">irq, irq_vec[7:0]  (net → CPU)</text>
+

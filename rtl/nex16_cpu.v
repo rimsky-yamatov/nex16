@@ -272,3 +272,8 @@ module nex16_cpu (
                             if (iw[0]) begin pret <= S_POPF1; state <= S_POP; end
                             else begin pv <= flagw; pret <= S_FETCH; state <= S_PUSH; end
                         end
+                        4'hC: begin
+                            if (iw[3]) wr_r(iw[2:0], sg[iw[5:4]]);
+                            else       wr_s(iw[5:4], r[iw[2:0]]);
+                            state <= S_FETCH;
+                        end

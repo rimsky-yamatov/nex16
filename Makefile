@@ -17,3 +17,5 @@ build/psf2hex: tools/psf2hex.c
 
 build/rom_test.hex: sw/selftest.asm $(ASM)
 	$(ASM) $< -o $@
+build/rom_boot.hex: sw/boot.asm $(ASM)
+	$(ASM) $< -o $@

@@ -53,3 +53,5 @@ module nex16_top (
         .pclk(pclk), .prst(prst),
         .vid_hs(hs), .vid_vs(vs), .vid_de(de), .vid_r(vr), .vid_g(vg), .vid_b(vb)
     );
+    assign led_n = ~led;
+

@@ -172,3 +172,4 @@ module nex16_cpu (
             end
             S_PUSH:  begin m_start = 1'b1; m_we = 1'b1; ps = sg[2]; po = r[7] - 16'd2; m_wdata = pv; end
             S_POP:   begin m_start = 1'b1; ps = sg[2]; po = r[7]; end
+            S_INT3:  begin m_start = 1'b1; raw = 1'b1; raddr = {10'd0, vec, 2'b00}; end

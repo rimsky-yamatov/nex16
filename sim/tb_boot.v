@@ -7,3 +7,8 @@ module tb_boot;
     wire [5:0] led;
     wire txd;
     reg  pclk = 1'b0; always #20 pclk = ~pclk;
+    nex16_soc #(.ROM_FILE("rom_boot.hex"), .CLK_HZ(100000), .BAUD(10000)) dut (
+        .clk(clk), .rst(rst), .led(led), .uart_tx(txd), .uart_rx(rxd),
+        .pclk(pclk), .prst(1'b0), .vid_hs(), .vid_vs(), .vid_de(), .vid_r(), .vid_g(), .vid_b());
+    initial #100 rst = 1'b0;
+

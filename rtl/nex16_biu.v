@@ -28,3 +28,10 @@ module nex16_biu (
     input      [15:0] bus_rdata,
     input             bus_ready
 );
+    localparam IDLE = 2'd0, A1 = 2'd1, A2 = 2'd2;
+    reg [1:0]  st;
+    reg        r_byte, r_unal;
+    reg [19:0] r_addr;
+    reg [15:0] r_wdata;
+    reg [7:0]  lo;
+

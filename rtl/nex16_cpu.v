@@ -192,3 +192,19 @@ module nex16_cpu (
         m_addr = raw ? raddr : phys(ps, po);
     end
 
+    // ------------------------------------------------------ sequencer (seq)
+    always @(posedge clk) begin
+        if (rst) begin
+            state <= S_FETCH; ret <= S_FETCH; after_imm <= S_FETCH; pret <= S_FETCH;
+            for (i = 0; i < 8; i = i + 1) r[i] <= 16'd0;
+            sg[0] <= 16'd0; sg[1] <= 16'd0; sg[2] <= 16'd0; sg[3] <= 16'hF000;
+            pc <= 16'd0; pc_i <= 16'd0; ir <= 16'd0; imm <= 16'd0; tgt <= 16'd0;
+            pv <= 16'd0; rpc <= 16'd0; vec <= 8'd0;
+            fz <= 1'b0; fn <= 1'b0; fc <= 1'b0; fv <= 1'b0; fi <= 1'b0;
+            nmi_q <= 1'b0; nmi_pend <= 1'b0; cap_imm <= 1'b0;
+            dq <= 16'd0; dr <= 16'd0; cnt <= 5'd0;
+        end else begin
+            nmi_q <= nmi;
+            wen = 1'b0; widx = 3'd0; wval = 16'd0;
+            sen = 1'b0; sidx = 2'd0; sval = 16'd0;
+

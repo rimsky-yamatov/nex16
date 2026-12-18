@@ -257,3 +257,4 @@ module nex16_cpu (
                         4'h2: begin after_imm <= S_CALLA; state <= S_IMM; end
                         4'h3: begin imm <= r[iw[2:0]]; pv <= pc; pret <= S_CALLB; state <= S_PUSH; end
                         4'h4: begin pret <= S_RETA; state <= S_POP; end
+                        4'h5: begin pret <= S_RETI1; state <= S_POP; end

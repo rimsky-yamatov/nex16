@@ -228,3 +228,9 @@ static void put_byte(int b)
 static void put_word(long w) { put_byte((int)(w & 0xFF)); put_byte((int)((w >> 8) & 0xFF)); }
 
 /* --------------------------------------------------------------- mnemonics */
+static const struct { const char *n; int f; } alu_tab[] = {
+    {"mov",0x00},{"add",0x01},{"adc",0x02},{"sub",0x03},{"sbc",0x04},{"and",0x05},{"or",0x06},{"xor",0x07},
+    {"cmp",0x08},{"test",0x09},{"shl",0x0A},{"shr",0x0B},{"sar",0x0C},{"rol",0x0D},{"ror",0x0E},{"not",0x0F},
+    {"neg",0x10},{"mul",0x11},{"mulh",0x12},{"mulhs",0x13},{"div",0x14},{"mod",0x15},{"swap",0x16},
+    {"extb",0x17},{"zextb",0x18},{NULL,0}
+};

@@ -277,3 +277,5 @@ module nex16_cpu (
                             else       wr_s(iw[5:4], r[iw[2:0]]);
                             state <= S_FETCH;
                         end
+                        default: begin vec <= 8'd6; rpc <= pc_i; state <= S_INT0; end
+                    endcase

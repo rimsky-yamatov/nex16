@@ -415,3 +415,9 @@ w16:    hlt
         cmp  sp, 0x7000
         bne  fail
 
+; ---- done ------------------------------------------------------------------
+        mov  r0, 0xCAFE
+        out  [P_DBG], r0
+done:   hlt
+        bra  done
+

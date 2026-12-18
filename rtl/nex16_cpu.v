@@ -298,3 +298,8 @@ module nex16_cpu (
                         state <= S_FETCH;
                     end
                     4'hD: state <= S_BLK;
+                    default: begin vec <= 8'd6; rpc <= pc_i; state <= S_INT0; end
+                endcase
+            end
+
+            // ------------------------------------------------- ALU / DIV

@@ -6,3 +6,10 @@ module tb_tmds;
     wire [9:0] q;
     nex16_tmds_enc dut(.clk(clk), .d(d), .c0(1'b0), .c1(1'b0), .de(de), .q(q));
 
+    reg [7:0] d1, d2;                    // 1-cycle pipeline delay
+    reg de1, de2;
+    integer errors = 0, n = 0, run = 0, maxrun = 0, i;
+    reg [7:0] m, dec;
+
+    always @(posedge clk) begin d1 <= d; de1 <= de; d2 <= d1; de2 <= de1; end
+

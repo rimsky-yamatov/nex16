@@ -409,3 +409,11 @@ static void directive(const char *d, char *rest)
         def_sym(ops[0], expr(ops[1]));
         return;
     }
+    if (ieq(d, ".word") || ieq(d, ".byte")) {
+        char *ops[32];
+        int n = split_ops(rest, ops, 32);
+        for (int i = 0; i < n; i++) {
+            if (ieq(d, ".word")) put_word(expr(ops[i])); else put_byte((int)expr(ops[i]));
+        }
+        return;
+    }

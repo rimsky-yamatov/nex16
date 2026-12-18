@@ -22,3 +22,5 @@ module nex16_tmds_enc (
     wire [3:0] n1q = qm[0] + qm[1] + qm[2] + qm[3] + qm[4] + qm[5] + qm[6] + qm[7];
     wire [3:0] n0q = 4'd8 - n1q;
     wire signed [5:0] dn = $signed({2'b00, n1q}) - $signed({2'b00, n0q});   // n1 - n0
+    reg  signed [5:0] cnt;                                                   // running disparity
+

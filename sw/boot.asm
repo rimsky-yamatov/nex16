@@ -63,3 +63,20 @@ start:  mov  sp, 0x7000
         mov  r3, 0x00E1                  ; white
         call vputs
 
+        mov  r2, s_rev
+        mov  r5, 12*160+4
+        mov  r3, 0x00E5                  ; reverse
+        call vputs
+        mov  r2, s_ul
+        mov  r5, 13*160+4
+        mov  r3, 0x00E9                  ; underline
+        call vputs
+        mov  r2, s_bl
+        mov  r5, 14*160+4
+        mov  r3, 0x00E3                  ; blink
+        call vputs
+        mov  r2, s_vl
+        mov  r5, 15*160+4
+        mov  r3, 0x00F1                  ; vertical line
+        call vputs
+

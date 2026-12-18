@@ -164,3 +164,7 @@ co_chk: cmp  r6, 2000
         clr  r5
         mov  r1, 1920
         ldir
+        mov  r4, AOFF+160                ; attributes scroll too
+        mov  r5, AOFF
+        mov  r1, 1920
+        ldir

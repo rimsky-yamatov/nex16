@@ -46,3 +46,4 @@ module nex16_alu (
     always @* begin
         y = 16'h0000; c = 1'b0; v = 1'b0; wr = 1'b1; setf = 1'b1;
         case (func)
+            6'h00: begin y = b; setf = 1'b0; end

@@ -27,3 +27,13 @@ static uint8_t image[IMGSIZE];
 static int pass, pc, errors, lineno;
 static const char *fname;
 
+static void err(const char *fmt, ...)
+{
+    va_list ap;
+    fprintf(stderr, "%s:%d: error: ", fname, lineno);
+    va_start(ap, fmt); vfprintf(stderr, fmt, ap); va_end(ap);
+    fputc('\n', stderr);
+    errors++;
+}
+
+/* ---------------------------------------------------------------- symbols */

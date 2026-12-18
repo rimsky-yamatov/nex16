@@ -174,3 +174,8 @@ module nex16_cpu (
             S_POP:   begin m_start = 1'b1; ps = sg[2]; po = r[7]; end
             S_INT3:  begin m_start = 1'b1; raw = 1'b1; raddr = {10'd0, vec, 2'b00}; end
             S_INT4:  begin m_start = 1'b1; raw = 1'b1; raddr = {10'd0, vec, 2'b10}; end
+            S_BLK:   if ((r[1] != 16'd0) && !int_take) begin
+                m_start = 1'b1; m_byte = ir[0];
+                if (blk_fill) begin m_we = 1'b1; ps = sg[1]; po = r[5]; m_wdata = r[0]; end
+                else          begin ps = sg[0]; po = r[4]; end
+            end

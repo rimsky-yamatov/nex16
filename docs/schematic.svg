@@ -276,3 +276,18 @@
 <path class="w" d="M540,205 H590" marker-end="url(#a)"/>
 <text class="ts" x="545" y="198">iw</text>
 
+<!-- interrupts -->
+<rect class="box" x="1120" y="80" width="340" height="170" rx="4"/>
+<text class="tb" x="1290" y="104" text-anchor="middle">Interrupt logic</text>
+<text class="ts" x="1290" y="126" text-anchor="middle">nmi → rising-edge detect → nmi_pend</text>
+<text class="ts" x="1290" y="144" text-anchor="middle">irq &amp; I-flag, irq_vec[7:0] (from SoC)</text>
+<text class="ts" x="1290" y="166" text-anchor="middle">int_now = (S_FETCH | S_BLK &amp; R1≠0) &amp; int_take</text>
+<text class="ts" x="1290" y="188" text-anchor="middle">vec := 2 (NMI) / irq_vec / INT n / 6 (illegal)</text>
+<text class="ts" x="1290" y="210" text-anchor="middle">rpc := PC (or pc_i inside block op / trap)</text>
+<text class="ts" x="1290" y="232" text-anchor="middle">→ S_INT0: push FLAGS, CS, PC; fetch 0:vec*4</text>
+<path class="w" d="M1120,165 H1060" marker-end="url(#a)"/>
+<text class="ts" x="1066" y="158">int_now</text>
+<path class="w" d="M1520,125 H1460" marker-end="url(#a)"/><text class="ts" x="1470" y="118">irq · nmi</text>
+<path class="w" d="M1520,165 H1460" marker-end="url(#a)"/><text class="ts" x="1470" y="158">irq_vec</text>
+<path class="w" d="M1460,205 H1520" marker-end="url(#a)"/><text class="ts" x="1470" y="198">irq_ack</text>
+

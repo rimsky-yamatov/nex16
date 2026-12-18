@@ -155,3 +155,6 @@ module nex16_cpu (
     wire        blk_fill = ir[1];
     wire [15:0] blk_step = ir[0] ? 16'd1 : 16'd2;
 
+    // bit ops
+    wire [15:0] bmask = 16'd1 << iw[3:0];
+

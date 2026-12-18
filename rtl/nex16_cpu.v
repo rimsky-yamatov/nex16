@@ -132,3 +132,6 @@ module nex16_cpu (
     wire [15:0] alu_y;
     wire        alu_c, alu_v, alu_wr, alu_setf;
 
+    nex16_alu u_alu (.func(f_fn), .a(alu_a), .b(alu_b), .cin(fc),
+                     .y(alu_y), .c(alu_c), .v(alu_v), .wr(alu_wr), .setf(alu_setf));
+

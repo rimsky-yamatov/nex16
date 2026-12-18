@@ -349,3 +349,4 @@ module nex16_cpu (
             S_CALLA: begin pv <= pc; pret <= S_CALLB; state <= S_PUSH; end
             S_CALLB: begin pc <= imm; state <= S_FETCH; end
             S_RETA:  begin pc <= pv; state <= S_FETCH; end
+            S_RETF1: begin pc <= pv; pret <= S_RETF2; state <= S_POP; end

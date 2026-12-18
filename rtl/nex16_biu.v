@@ -44,3 +44,18 @@ module nex16_biu (
         end else begin
             done <= 1'b0;
             case (st)
+            IDLE: if (start) begin
+                r_byte <= byte_op; r_addr <= addr; r_wdata <= wdata;
+                r_unal <= !io_op && !byte_op && addr[0];
+                bus_req <= 1'b1; bus_we <= we; bus_io <= io_op; bus_addr <= addr;
+                if (io_op) begin
+                    bus_be <= 2'b11; bus_wdata <= wdata;
+                end else if (byte_op) begin
+                    bus_be <= addr[0] ? 2'b10 : 2'b01; bus_wdata <= {wdata[7:0], wdata[7:0]};
+                end else if (addr[0]) begin
+                    bus_be <= 2'b10; bus_wdata <= {wdata[7:0], wdata[7:0]};
+                end else begin
+                    bus_be <= 2'b11; bus_wdata <= wdata;
+                end
+                st <= A1;
+            end

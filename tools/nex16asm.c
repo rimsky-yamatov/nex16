@@ -1,0 +1,12 @@
+/*
+ * nex16asm - two-pass assembler for the Nex16 CPU  (plain C, no dependencies)
+ *
+ *   usage: nex16asm input.asm -o rom.hex [-s]
+ *   output: 2048 lines of 4 hex digits (16-bit little-endian words, 4 KiB image)
+ *           suitable for $readmemh.  -s prints the symbol table.
+ *
+ * syntax:  label:   mnemonic op, op   ; comment
+ *   regs   r0..r7 (sp = r7)       segs ds es ss cs
+ *   memory [seg:base+disp] [seg:abs] [base]   (seg defaults to ds)
+ *   directives .org .word .byte .ascii .asciz .equ .align .space
+ */

@@ -23,3 +23,9 @@ module tb_nex16;
             $finish;
         end
 
+    initial begin
+        #40_000_000;
+        $display("TIMEOUT  pc=%h cs=%h state=%0d", dut.u_cpu.pc, dut.u_cpu.sg[3], dut.u_cpu.state);
+        $finish;
+    end
+endmodule

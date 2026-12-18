@@ -377,3 +377,12 @@
 <text class="ts" x="435" y="802" text-anchor="middle">R: sg[ir[5:4]] · SS · CS · sg[iw[5:4]]</text>
 <text class="ts" x="435" y="820" text-anchor="middle">(WSEG / RSEG / far call, RETF, RETI, INT)</text>
 
+<!-- PC -->
+<rect class="sub" x="1130" y="700" width="230" height="130" rx="3"/>
+<text class="t" x="1245" y="724" text-anchor="middle">PC · pc_i</text>
+<text class="ts" x="1245" y="744" text-anchor="middle">fetch: pc_i ← pc,  pc ← pc + 2</text>
+<text class="ts" x="1245" y="762" text-anchor="middle">IMM: pc ← pc + 2</text>
+<text class="ts" x="1245" y="780" text-anchor="middle">Bcc: pc ← pc + sx8w (adder)</text>
+<text class="ts" x="1245" y="798" text-anchor="middle">JMP / CALL / RET / INT: pc ← target</text>
+<text class="ts" x="1245" y="816" text-anchor="middle">interrupt return address = pc or pc_i</text>
+

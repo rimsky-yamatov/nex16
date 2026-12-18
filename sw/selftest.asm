@@ -421,3 +421,9 @@ w16:    hlt
 done:   hlt
         bra  done
 
+fail:   mov  r0, 0xE000
+        or   r0, r6
+        out  [P_DBG], r0
+fhalt:  hlt
+        bra  fhalt
+

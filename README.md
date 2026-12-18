@@ -28,3 +28,4 @@ make flash       # openFPGALoader で書き込み
 | constraints/ | Tang Nano 9K ピン制約 |
 | prebuilt/ | アセンブル済みROMイメージ |
 
+実機(配置配線・HDMI出力)は未確認。詳細は docs/SPEC.md の「検証状況」を参照。

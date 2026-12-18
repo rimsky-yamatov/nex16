@@ -59,3 +59,4 @@ module nex16_alu (
             6'h0D: begin y = rot; c = rc; end
             6'h0E: begin y = rot; c = rc; end
             6'h0F: y = ~b;
+            6'h11, 6'h12, 6'h13, 6'h14, 6'h15: begin y = 16'd0; end   // iterative unit in CPU

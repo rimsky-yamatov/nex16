@@ -50,3 +50,5 @@ MOV/SWAP/EXTB/ZEXTB はフラグ不変。MUL/DIV/MOD は16サイクルの逐次�
 
 **cond**: 0 AL, 1 EQ, 2 NE, 3 CS(below), 4 CC, 5 MI, 6 PL, 7 VS, 8 VC, 9 LT, 10 GE, 11 GT, 12 LE, 13 HI, 14 LS。分岐範囲は ±256バイト（遠くは `jmp`）。
 
+**制御 (bit15:12=7, `[11:8]`)**: 0 JMP abs, 1 JMP reg, 2 CALL abs, 3 CALL reg, 4 RET, 5 RETI, 6 JMPF off,seg, 7 CALLF off,seg, 8 RETF, 9 INT n, A NOP/HLT/EI/DI (`[7:0]`=0/1/2/3), B PUSHF/POPF, C セグメントレジスタ移動 (WSEG/RSEG)。
+

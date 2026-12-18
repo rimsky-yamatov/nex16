@@ -352,3 +352,33 @@ s14:
         ld   r2, [ds:0xA02]
         cmp  r2, 0x5A5A
         bne  f7
+; ---- T15 I/O and bit ops ---------------------------------------------------
+        movq r6, 15
+        movq r0, 0x15
+        out  [P_LED], r0
+        in   r1, [P_LED]
+        cmp  r1, 0x15
+        bne  f7
+        in   r1, [P_ID]
+        cmp  r1, 0x4E16
+        bne  f7
+        mov  r2, P_LED
+        movq r0, 0x2A
+        out  [r2], r0
+        in   r1, [r2]
+        cmp  r1, 0x2A
+        bne  f7
+        movq r0, 0
+        bset r0, 3
+        bset r0, 15
+        bclr r0, 3
+        bchg r0, 0
+        cmp  r0, 0x8001
+        bne  f7
+        btst r0, 0
+        beq  f7
+        btst r0, 1
+        bne  f7
+        bra  s16
+f7:     jmp  fail
+s16:

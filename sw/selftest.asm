@@ -440,3 +440,8 @@ isr_t:  addq r4, 1
         movq r3, 0x83          ; keep enabled, clear flag
         out  [P_TCTL], r3
         reti
+isr6:   ld   r3, [ss:r7]       ; skip the illegal instruction
+        addq r3, 2
+        st   [ss:r7], r3
+        movq r4, 0x66
+        reti

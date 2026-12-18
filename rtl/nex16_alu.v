@@ -49,3 +49,4 @@ module nex16_alu (
             6'h00: begin y = b; setf = 1'b0; end
             6'h01, 6'h02, 6'h03, 6'h04, 6'h10: begin y = sum[15:0]; c = s_c; v = s_v; end
             6'h08: begin y = sum[15:0]; c = s_c; v = s_v; wr = 1'b0; end
+            6'h05: y = a & b;

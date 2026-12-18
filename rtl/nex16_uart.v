@@ -33,3 +33,8 @@ module nex16_uart #(parameter DIV = 234) (
     reg [15:0] rc;
     reg [2:0]  rb;
     reg [7:0]  rsh;
+    always @(posedge clk) begin
+        rx1 <= rxd; rx2 <= rx1;
+        rx_new <= 1'b0;
+        if (rst) begin rs <= 2'd0; rc <= 16'd0; rb <= 3'd0; rsh <= 8'd0; rx_data <= 8'd0; end
+        else case (rs)

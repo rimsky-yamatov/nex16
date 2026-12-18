@@ -200,3 +200,5 @@ s_c6:     .asciz "Colour 6 : YELLOW"
           .align 2
 s_c7:     .asciz "Colour 7 : WHITE"
           .align 2
+s_rev:    .asciz "Reverse video"
+          .align 2

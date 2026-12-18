@@ -33,3 +33,4 @@ test: build/rom_test.hex build/rom_boot.hex build/font8x16.hex
 	cd build && vvp tb_tmds  | grep -E "PASS|FAIL"
 	$(MAKE) video
 
+# renders one frame of the text screen (boot ROM demo) -> build/frame.png  (~20 s)

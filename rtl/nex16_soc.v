@@ -84,3 +84,4 @@ module nex16_soc #(
     initial $readmemh(ROM_FILE, rom);
     always @(posedge clk) rom_q <= rom[bus_addr[11:1]];
 
+    // --------------------------------------------------------- text VRAM

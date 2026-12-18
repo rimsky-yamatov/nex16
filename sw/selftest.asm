@@ -427,3 +427,6 @@ fail:   mov  r0, 0xE000
 fhalt:  hlt
         bra  fhalt
 
+; ---- subroutines / handlers ------------------------------------------------
+sub1:   addq r4, 1
+        ret

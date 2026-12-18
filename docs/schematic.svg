@@ -386,3 +386,36 @@
 <text class="ts" x="1245" y="798" text-anchor="middle">JMP / CALL / RET / INT: pc ← target</text>
 <text class="ts" x="1245" y="816" text-anchor="middle">interrupt return address = pc or pc_i</text>
 
+<!-- address generation -->
+<rect class="box" x="640" y="700" width="450" height="200" rx="4"/>
+<text class="tb" x="865" y="724" text-anchor="middle">Address generation  (one shared adder)</text>
+<rect class="sub" x="660" y="740" width="170" height="52" rx="3"/>
+<text class="t" x="745" y="762" text-anchor="middle">ps mux</text>
+<text class="ts" x="745" y="780" text-anchor="middle">CS · sg[ir[5:4]] · SS · DS/ES</text>
+<rect class="sub" x="660" y="806" width="170" height="80" rx="3"/>
+<text class="t" x="745" y="826" text-anchor="middle">po mux</text>
+<text class="ts" x="745" y="844" text-anchor="middle">pc · EA = base+disp</text>
+<text class="ts" x="745" y="860" text-anchor="middle">R7−2 (push) · R7 (pop)</text>
+<text class="ts" x="745" y="876" text-anchor="middle">R4 · R5 (block ops)</text>
+<rect class="sub" x="860" y="740" width="210" height="52" rx="3"/>
+<text class="t" x="965" y="762" text-anchor="middle">EA adder (16 bit)</text>
+<text class="ts" x="965" y="780" text-anchor="middle">r[f_rs] (or 0) + imm (or 0)</text>
+<rect class="sub" x="860" y="806" width="210" height="80" rx="3"/>
+<text class="t" x="965" y="826" text-anchor="middle">20-bit adder</text>
+<text class="ts" x="965" y="846" text-anchor="middle">phys = {ps,4'b0} + po</text>
+<text class="ts" x="965" y="866" text-anchor="middle">raw path: {0,vec,2'b00} · I/O port</text>
+<path class="w" d="M830,766 H860"/>
+<path class="w" d="M830,846 H860" marker-end="url(#a)"/>
+<path class="w" d="M965,792 V806" marker-end="url(#a)"/>
+<path class="wb" d="M550,765 H660" marker-end="url(#a)"/>
+<text class="ts" x="560" y="758">seg</text>
+<path class="wb" d="M1130,765 H1090" marker-end="url(#a)"/>
+<text class="ts" x="1098" y="758">pc</text>
+<path class="wb" d="M865,900 V930 H160 V620" marker-end="url(#a)"/>
+<text class="ts" x="500" y="924">m_addr[19:0] · m_wdata · m_start/we/byte/io</text>
+<path class="w" d="M550,490 H600 V840 H660" marker-end="url(#a)"/>
+<text class="ts" x="560" y="484">R4 R5 R7</text>
+
+<text class="ts" x="30" y="975">Every state that touches memory/I-O asserts m_start for one cycle and waits in S_WAIT until biu_done.  Register file and segment file each have exactly one write port.</text>
+</svg>
+<line x1="30" y1="2000" x2="1870" y2="2000" stroke="#999" stroke-width="2" stroke-dasharray="10 6"/>

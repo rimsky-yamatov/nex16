@@ -25,3 +25,17 @@ module nex16_cpu (
     input         nmi,
     output        halted
 );
+    // ---------------------------------------------------------------- states
+    localparam [5:0]
+        S_FETCH = 6'd0,  S_WAIT  = 6'd1,  S_DEC   = 6'd2,  S_IMM   = 6'd3,
+        S_ALU   = 6'd4,  S_DIV   = 6'd5,  S_MEM   = 6'd6,  S_LDD   = 6'd7,
+        S_PUSH  = 6'd8,  S_POP   = 6'd9,  S_POPD  = 6'd10, S_POPR  = 6'd11,
+        S_RETA  = 6'd12, S_RETF1 = 6'd13, S_RETF2 = 6'd14, S_RETI1 = 6'd15,
+        S_RETI2 = 6'd16, S_RETI3 = 6'd17, S_CALLA = 6'd18, S_CALLB = 6'd19,
+        S_CALLF1= 6'd20, S_CALLF2= 6'd21, S_CALLF3= 6'd22, S_CALLF4= 6'd23,
+        S_JMPA  = 6'd24, S_JF1   = 6'd25, S_JF2   = 6'd26, S_INT0  = 6'd27,
+        S_INT1  = 6'd28, S_INT2  = 6'd29, S_INT3  = 6'd30, S_INT4  = 6'd31,
+        S_INT5  = 6'd32, S_BLK   = 6'd33, S_BLK2  = 6'd34, S_BLK3  = 6'd35,
+        S_IO    = 6'd36, S_IOD   = 6'd37, S_POPF1 = 6'd38, S_HALT  = 6'd39,
+        S_MUL   = 6'd40, S_BLK4  = 6'd41, S_BLK5  = 6'd42;
+

@@ -32,3 +32,4 @@ module nex16_dvi_tx (
                .FCLK(fclk), .PCLK(pclk), .RESET(rst));
 
     TLVDS_OBUF ob0 (.I(ser[0]), .O(tmds_d_p[0]), .OB(tmds_d_n[0]));
+    TLVDS_OBUF ob1 (.I(ser[1]), .O(tmds_d_p[1]), .OB(tmds_d_n[1]));

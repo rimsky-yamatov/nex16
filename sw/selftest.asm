@@ -79,3 +79,42 @@ s2:
         bra  s3
 f2:     jmp  fail
 s3:
+; ---- T6 multiply / divide --------------------------------------------------
+        movq r6, 6
+        mov  r0, 300
+        mov  r1, 200
+        mul  r0, r1
+        cmp  r0, 60000
+        bne  f3
+        mov  r0, 0x1234
+        mov  r1, 0x1000
+        mulh r0, r1
+        cmp  r0, 0x0123
+        bne  f3
+        mov  r0, 0xFFFE
+        movq r1, 3
+        mulhs r0, r1
+        cmp  r0, 0xFFFF
+        bne  f3
+        mov  r0, 1000
+        movq r1, 7
+        div  r0, r1
+        cmp  r0, 142
+        bne  f3
+        mov  r0, 1000
+        mod  r0, r1
+        cmp  r0, 6
+        bne  f3
+        mov  r0, 40000
+        div  r0, 200           ; immediate divisor = 200
+        cmp  r0, 200
+        bne  f3
+        mov  r0, 0x8000
+        movq r1, 0
+        div  r0, r1            ; divide by zero: FFFF, C=1
+        bcc  f3
+        cmp  r0, 0xFFFF
+        bne  f3
+        bra  s4
+f3:     jmp  fail
+s4:

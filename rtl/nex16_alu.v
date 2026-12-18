@@ -31,3 +31,15 @@ module nex16_alu (
     wire        s_c  = is_sub ? ~sum[16] : sum[16];
     wire        s_v  = (ax[15] == bx[15]) && (sum[15] != ax[15]);
 
+    // ---------------- shared rotator --------------------------------------
+    wire [3:0]  n    = b[3:0];
+    wire        left = (func == 6'h0A) || (func == 6'h0D);       // SHL / ROL
+    wire [3:0]  rs   = left ? n : (4'd0 - n);                    // rotate-left amount
+    wire [15:0] r1   = rs[0] ? {a[14:0],  a[15]}    : a;
+    wire [15:0] r2   = rs[1] ? {r1[13:0], r1[15:14]} : r1;
+    wire [15:0] r3   = rs[2] ? {r2[11:0], r2[15:12]} : r2;
+    wire [15:0] rot  = rs[3] ? {r3[7:0],  r3[15:8]}  : r3;
+    wire [15:0] mshl = 16'hFFFF << n;                            // bits kept by SHL
+    wire [15:0] mshr = 16'hFFFF >> n;                            // bits kept by SHR
+    wire        rc   = (n == 4'd0) ? cin : (left ? rot[0] : rot[15]);
+

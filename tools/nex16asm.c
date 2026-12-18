@@ -505,3 +505,10 @@ int main(int argc, char **argv)
     }
     if (errors) { fprintf(stderr, "%d error(s)\n", errors); return 1; }
 
+    FILE *o = fopen(out, "w");
+    if (!o) { perror(out); return 1; }
+    for (int i = 0; i < IMGSIZE; i += 2) fprintf(o, "%02x%02x\n", image[i + 1], image[i]);
+    fclose(o);
+    if (dump) for (int i = 0; i < nsym; i++) printf("%-24s %04lx\n", syms[i].name, syms[i].val & 0xFFFF);
+    return 0;
+}

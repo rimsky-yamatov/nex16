@@ -2,3 +2,16 @@
 
 16bit CPU「Nex16」と、Tang Nano 9K (GW1NR-9) 向け参照SoC。Verilog-2005のみ。Z80のような汎用レジスタ型で、8086/PC-98と同じ「セグメント:オフセット・1MiB空間・INT割り込み」を持つ。
 
+## 1. 検証状況（正直に）
+
+| 項目 | 状況 |
+|---|---|
+| ISAセルフテスト（`sw/selftest.asm`, 17項目） | iverilogで PASS。期待値をわざと壊すと FAIL することを確認済み |
+| ブートROM＋UART送受信 | iverilogで PASS（バナー出力・エコー・LED） |
+| yosys `synth_gowin`（映像・HDMI出力込み） | 合成成功。LUT約5000個+桁上げセル約660個(約66%)、FF約850、BSRAM 24/26（RAM16・ROM2・VRAM3・フォント2・受信FIFO1）、DSP 0。Gowinプリミティブ(rPLL/CLKDIV/OSER10/TLVDS_OBUF)のパラメータ名はyosysのセルライブラリと照合済み |
+| テキスト表示（80x25, 640x480@60） | シミュレーションでフレームを撮影して確認（`docs/screenshots/text_display_sim.png`）。色・反転・下線・点滅・縦線・カーソル・UART入力のエコー・全画面スクロール（文字面＋属性面）を確認 |
+| TMDSエンコーダ | 2万ワードを復号して一致、DCバランス範囲内（`sim/tb_tmds.v`） |
+| HDMI実出力（PLL・OSER10・ピン） | **未確認**（シミュレーション不可・実機なし）。PLL係数・ピン番号は要確認 |
+| 配置配線・実機 | **未実施**（この環境にnextpnrが無い）。クロック周波数は未測定。27MHzなら余裕のはずだが要確認 |
+| ピン配置 | `constraints/tangnano9k.cst`。ボード版数の回路図で要確認 |
+

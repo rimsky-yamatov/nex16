@@ -164,3 +164,4 @@ module nex16_cpu (
         m_addr = 20'd0; m_wdata = 16'd0;
         ps = 16'd0; po = 16'd0; raw = 1'b0; raddr = 20'd0;
         case (state)
+            S_FETCH: if (!int_take) begin m_start = 1'b1; ps = sg[3]; po = pc; end

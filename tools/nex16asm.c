@@ -471,3 +471,12 @@ static void do_line(char *line)
     assemble_insn(mn, n, ops);
 }
 
+int main(int argc, char **argv)
+{
+    const char *in = NULL, *out = NULL; int dump = 0;
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "-o") && i + 1 < argc) out = argv[++i];
+        else if (!strcmp(argv[i], "-s")) dump = 1;
+        else in = argv[i];
+    }
+    if (!in || !out) { fprintf(stderr, "usage: nex16asm input.asm -o rom.hex [-s]\n"); return 2; }

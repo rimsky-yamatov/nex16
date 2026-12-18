@@ -112,3 +112,6 @@ module nex16_cpu (
     wire int_take   = nmi_pend | (irq & fi);
     wire at_bound   = (state == S_FETCH) | ((state == S_BLK) & (r[1] != 16'd0));
     wire int_now    = at_bound & int_take;
+    assign irq_ack  = int_now & ~nmi_pend & irq;
+    assign halted   = (state == S_HALT);
+

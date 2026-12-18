@@ -39,3 +39,19 @@ module nex16_cpu (
         S_IO    = 6'd36, S_IOD   = 6'd37, S_POPF1 = 6'd38, S_HALT  = 6'd39,
         S_MUL   = 6'd40, S_BLK4  = 6'd41, S_BLK5  = 6'd42;
 
+    // ------------------------------------------------------------- registers
+    reg [15:0] r  [0:7];
+    reg [15:0] sg [0:3];                 // 0=DS 1=ES 2=SS 3=CS
+    reg [15:0] pc, pc_i, ir, imm, tgt, pv, rpc;
+    reg [5:0]  state, ret, after_imm, pret;
+    reg        fz, fn, fc, fv, fi;
+    reg [7:0]  vec;
+    reg        nmi_q, nmi_pend, cap_imm;
+    reg [15:0] dq, dr;
+    reg [4:0]  cnt;
+    integer    i;
+    reg        wen, sen;
+    reg [2:0]  widx;
+    reg [1:0]  sidx;
+    reg [15:0] wval, sval;
+

@@ -382,3 +382,23 @@ s14:
         bra  s16
 f7:     jmp  fail
 s16:
+; ---- T16 timer interrupt + HLT wake-up -------------------------------------
+        movq r6, 16
+        mov  r0, isr_t
+        st   [ds:0x80], r0
+        mov  r0, 0xF000
+        st   [ds:0x82], r0
+        movq r4, 0
+        movq r0, 2
+        out  [P_TRLD], r0
+        movq r0, 3
+        out  [P_TCTL], r0
+        ei
+w16:    hlt
+        cmp  r4, 3
+        blt  w16
+        di
+        movq r0, 0
+        out  [P_TCTL], r0
+        cmp  sp, 0x7000
+        bne  fail

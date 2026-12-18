@@ -85,3 +85,8 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
         end else sh <= {sh[6:0], 1'b0};
     end
 
+    // ------------------------------------------------ sync / blanking (delayed 8)
+    wire act  = (hc < 10'd640) && (vc < 10'd480);
+    wire hs_n = ~((hc >= 10'd656) && (hc < 10'd752));
+    wire vs_n = ~((vc >= 10'd490) && (vc < 10'd492));
+    reg [7:0] act_d, hs_d, vs_d;

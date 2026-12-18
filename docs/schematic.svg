@@ -479,3 +479,14 @@
 <path class="w" d="M350,300 H520" marker-end="url(#a)"/>
 <text class="ts" x="360" y="292">btn_n (LVCMOS18)</text>
 
+<!-- BL702 -->
+<rect class="ext" x="100" y="350" width="250" height="110" rx="4"/>
+<text class="tb" x="225" y="376" text-anchor="middle">BL702 USB-UART bridge</text>
+<text class="ts" x="225" y="396" text-anchor="middle">RX ← uart_tx   TX → uart_rx</text>
+<text class="ts" x="225" y="416" text-anchor="middle">115200 baud, 8N1</text>
+<text class="ts" x="225" y="436" text-anchor="middle">USB-C (host PC terminal)</text>
+<path class="w" d="M520,380 H350" marker-end="url(#a)"/>
+<path class="w" d="M350,430 H520" marker-end="url(#a)"/>
+<text class="ts" x="400" y="372">uart_tx</text>
+<text class="ts" x="400" y="422">uart_rx</text>
+

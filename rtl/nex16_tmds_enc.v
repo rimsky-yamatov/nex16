@@ -19,3 +19,6 @@ module nex16_tmds_enc (
     assign qm[7] = use_xnor ? ~(qm[6] ^ d[7]) : (qm[6] ^ d[7]);
     assign qm[8] = ~use_xnor;
 
+    wire [3:0] n1q = qm[0] + qm[1] + qm[2] + qm[3] + qm[4] + qm[5] + qm[6] + qm[7];
+    wire [3:0] n0q = 4'd8 - n1q;
+    wire signed [5:0] dn = $signed({2'b00, n1q}) - $signed({2'b00, n0q});   // n1 - n0

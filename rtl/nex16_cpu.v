@@ -287,3 +287,13 @@ module nex16_cpu (
                         if (iw[4]) begin after_imm <= S_IO; state <= S_IMM; end
                         else state <= S_IO;
                     end
+                    4'hA: begin
+                        fz <= ((r[f_rd] & bmask) == 16'd0);
+                        case (iw[8:7])
+                            2'd1: wr_r(f_rd, r[f_rd] | bmask);
+                            2'd2: wr_r(f_rd, r[f_rd] & ~bmask);
+                            2'd3: wr_r(f_rd, r[f_rd] ^ bmask);
+                            default: ;
+                        endcase
+                        state <= S_FETCH;
+                    end

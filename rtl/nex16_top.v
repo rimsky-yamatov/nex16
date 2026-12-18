@@ -15,3 +15,5 @@ module nex16_top (
         b1 <= btn_n; b2 <= b1;
         if (por != 8'hFF) por <= por + 8'd1;
     end
+    wire rst = (por != 8'hFF) | ~b2;
+

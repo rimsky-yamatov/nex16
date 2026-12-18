@@ -16,3 +16,11 @@ module tb_video;
         #4_000_000 prst = 1'b0; end
 `endif   // video starts after the CPU has drawn the screen
 
+    task send(input [7:0] d);
+        integer q;
+        begin
+            rxd = 1'b0; #BITT;
+            for (q = 0; q < 8; q = q + 1) begin rxd = d[q]; #BITT; end
+            rxd = 1'b1; #(BITT * 80);     // slow typist: sim baud is far too fast for the CPU otherwise
+        end
+    endtask

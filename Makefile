@@ -8,3 +8,6 @@ ASM    = build/nex16asm
 .PHONY: all test video synth pnr flash schematics clean
 all: test
 
+$(ASM): tools/nex16asm.c
+	@mkdir -p build
+	gcc -O2 -Wall -o $@ $<

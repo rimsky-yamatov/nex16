@@ -20,3 +20,8 @@ start:  mov  sp, 0x7000
         mov  r1, 2000
         mov  r0, 0x0020
         fill
+        mov  r5, AOFF                    ; default attribute: white, visible
+        mov  r1, 2000
+        mov  r0, 0x00E1
+        fill
+

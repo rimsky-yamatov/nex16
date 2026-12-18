@@ -239,3 +239,9 @@ static const struct { const char *n; int cc; } br_tab[] = {
     {"bmi",5},{"bpl",6},{"bvs",7},{"bvc",8},{"blt",9},{"bge",10},{"bgt",11},{"ble",12},{"bhi",13},{"bls",14},
     {"djnz",15},{NULL,0}
 };
+static const struct { const char *n; int w; } fixed_tab[] = {
+    {"ret",0x7400},{"reti",0x7500},{"retf",0x7800},{"nop",0x7A00},{"hlt",0x7A01},{"ei",0x7A02},{"di",0x7A03},
+    {"pushf",0x7B00},{"popf",0x7B01},
+    {"ldir",0xD000},{"ldirb",0xD001},{"fill",0xD002},{"fillb",0xD003},{"lddr",0xD004},{"lddrb",0xD005},{NULL,0}
+};
+

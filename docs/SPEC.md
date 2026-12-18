@@ -119,3 +119,5 @@ CPU側の前提（1MiB空間、seg:off、INTによるBIOS/DOS呼び出し、16bi
 - **属性バイト**（PC-98準拠）: `[7]=G [6]=R [5]=B [4]=縦線 [3]=下線 [2]=反転 [1]=点滅 [0]=表示`。標準の白は `E1`。
 - **カーソル**: ポート0040にセル番号、0041に b0=表示 b1=点滅(約2Hz)。カーソルは反転ブロック。
 - **構成**: `nex16_vram`（BSRAM 真のデュアルポート。A=CPUクロック27MHz、B=ピクセルクロック25.2MHz）→ `nex16_video`（タイミング、VRAM→フォントROM→シフタのパイプライン）→ `nex16_dvi_tx`（TMDS 8b/10b ×3 + OSER10）→ HDMIコネクタ（DVI信号）。
+- **フォント**: `sw/font8x16.hex`（Linuxコンソールの Fixed 8x16 = X11 misc-fixed 由来。256文字、ASCIIとLatin-1/15）。`tools/psf2hex.c` でPSFから変換。PC-98の半角カナは未収録。
+- **CPUからの使い方**: `ES=A000` として `fill`/`ldir` でクリア・スクロール（ブートROMの `conout` が実例）。

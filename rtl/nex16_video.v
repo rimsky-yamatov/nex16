@@ -64,3 +64,5 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
     always @(posedge pclk) f_q <= font[{v_char[7:0], lcnt}];
 
     wire cur_here = (v_addr == cp2) && cc2[0] && (!cc2[1] || fcnt[4]);
+    wire a_vis = v_attr[0], a_blk = v_attr[1], a_rev = v_attr[2], a_ul = v_attr[3], a_vl = v_attr[4];
+    reg  [7:0] bmp;

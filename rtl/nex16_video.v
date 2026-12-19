@@ -6,15 +6,16 @@
 //   all sync/de outputs are delayed by 8 pclk to line up with the pixels.
 // ============================================================================
 module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
-    input             pclk,
-    input             prst,                // active high, synchronous to pclk
-    // VRAM read port (pclk domain, 1-cycle latency)
+    input             clk,                 // system clock = pixel clock (25.2 MHz)
+    input             rst,                 // active high
+    // VRAM read (shared single port, 1-cycle latency): address is valid in the vslot cycle
     output reg [10:0] v_addr,
+    output            vslot,
     input      [15:0] v_char,
     input      [7:0]  v_attr,
-    // cursor registers from the CPU clock domain (sampled through 2 FFs)
-    input      [10:0] cur_pos_a,
-    input      [1:0]  cur_ctl_a,           // [0]=enable [1]=blink
+    // cursor registers (CPU I/O ports)
+    input      [10:0] cur_pos,
+    input      [1:0]  cur_ctl,             // [0]=enable [1]=blink
     // video out
     output            hs, vs, de,          // hs/vs are active low
     output     [7:0]  r, g, b,
@@ -30,8 +31,8 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
     wire vlast = (vc == 10'd524);
     wire [9:0] vc_n = vlast ? 10'd0 : vc + 10'd1;
 
-    always @(posedge pclk) begin
-        if (prst) begin
+    always @(posedge clk) begin
+        if (rst) begin
             hc <= 10'd0; vc <= 10'd0; in_text <= 1'b0; lcnt <= 4'd0; rowb <= 11'd0; fcnt <= 6'd0;
         end else begin
             hc <= hlast ? 10'd0 : hc + 10'd1;
@@ -48,23 +49,22 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
         end
     end
 
-    // ------------------------------------------------ cursor CDC (slow signals)
-    reg [10:0] cp1, cp2;
-    reg [1:0]  cc1, cc2;
-    always @(posedge pclk) begin cp1 <= cur_pos_a; cp2 <= cp1; cc1 <= cur_ctl_a; cc2 <= cc1; end
-
     // ------------------------------------------------------------ fetch
     wire [6:0] cell_c = hc[9:3];
     wire [2:0] ph     = hc[2:0];
-    always @(posedge pclk) if (ph == 3'd0) v_addr <= rowb + {4'd0, cell_c};
+    assign vslot = (ph == 3'd1);            // VRAM port belongs to the video generator in this cycle
+    always @(posedge clk) if (ph == 3'd0) v_addr <= rowb + {4'd0, cell_c};
 
     (* ram_style = "block" *) reg [7:0] font [0:4095];
     initial $readmemh(FONT_FILE, font);
     reg [7:0] f_q;
-    always @(posedge pclk) f_q <= font[{v_char[7:0], lcnt}];
+    // the shared VRAM output is only valid in cycle 2 of each cell: capture it
+    reg [7:0] cr, ar;
+    always @(posedge clk) if (ph == 3'd2) begin cr <= v_char[7:0]; ar <= v_attr; end
+    always @(posedge clk) f_q <= font[{cr, lcnt}];
 
-    wire cur_here = (v_addr == cp2) && cc2[0] && (!cc2[1] || fcnt[4]);
-    wire a_vis = v_attr[0], a_blk = v_attr[1], a_rev = v_attr[2], a_ul = v_attr[3], a_vl = v_attr[4];
+    wire cur_here = (v_addr == cur_pos) && cur_ctl[0] && (!cur_ctl[1] || fcnt[4]);
+    wire a_vis = ar[0], a_blk = ar[1], a_rev = ar[2], a_ul = ar[3], a_vl = ar[4];
     reg  [7:0] bmp;
     always @* begin
         bmp = f_q;
@@ -73,12 +73,12 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
         if (!a_vis || (a_blk && fcnt[5])) bmp = 8'h00;
         if (a_rev ^ cur_here) bmp = ~bmp;
     end
-    wire [2:0] col  = a_vis ? v_attr[7:5] : 3'b000;
+    wire [2:0] col  = a_vis ? ar[7:5] : 3'b000;
     wire [2:0] colx = (col == 3'b000 && cur_here) ? 3'b111 : col;
 
     reg [7:0] sh;
     reg [2:0] shc;
-    always @(posedge pclk) begin
+    always @(posedge clk) begin
         if (ph == 3'd7) begin
             sh  <= (in_text && hc < 10'd640) ? bmp : 8'h00;
             shc <= colx;
@@ -90,7 +90,7 @@ module nex16_video #(parameter FONT_FILE = "font8x16.hex") (
     wire hs_n = ~((hc >= 10'd656) && (hc < 10'd752));
     wire vs_n = ~((vc >= 10'd490) && (vc < 10'd492));
     reg [7:0] act_d, hs_d, vs_d;
-    always @(posedge pclk) begin
+    always @(posedge clk) begin
         act_d <= {act_d[6:0], act};
         hs_d  <= {hs_d[6:0],  hs_n};
         vs_d  <= {vs_d[6:0],  vs_n};

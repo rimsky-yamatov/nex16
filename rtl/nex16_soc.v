@@ -26,9 +26,7 @@ module nex16_soc #(
     output [5:0] led,            // 1 = on
     output       uart_tx,
     input        uart_rx,
-    // video (pixel clock domain)
-    input        pclk,
-    input        prst,
+    // video (same clock: the system clock is the 25.2 MHz pixel clock in the HDMI build)
     output       vid_hs, vid_vs, vid_de,
     output [7:0] vid_r, vid_g, vid_b
 );
@@ -41,6 +39,7 @@ module nex16_soc #(
     reg         bus_ready;
     wire        irq, irq_ack, halted;
     wire [7:0]  irq_vec;
+    wire        vslot;                // video generator owns the VRAM port in this cycle
 
     nex16_cpu u_cpu (
         .clk(clk), .rst(rst),
@@ -51,9 +50,11 @@ module nex16_soc #(
 
     always @(posedge clk)
         if (rst) bus_ready <= 1'b0;
-        else     bus_ready <= bus_req & ~bus_ready;
+        else     bus_ready <= bus_req & ~bus_ready & ~vstall;
 
-    wire acc = bus_req & ~bus_ready;                 // single-cycle access strobe
+    // VRAM is a single shared port: a CPU access that starts in the video slot waits one cycle
+    wire vstall = sel_vram & vslot;
+    wire acc = bus_req & ~bus_ready & ~vstall;       // single-cycle access strobe
 
     wire sel_ram  = ~bus_io & (bus_addr[19:15] == 5'd0);
     wire sel_rom  = ~bus_io & (bus_addr[19:16] == 4'hF);
@@ -86,30 +87,25 @@ module nex16_soc #(
 
     // --------------------------------------------------------- text VRAM
     wire        we_v = acc & sel_vram & bus_we;
-    wire [15:0] vr_c;
-    wire [7:0]  vr_a;
+    wire [15:0] vq_c;
+    wire [7:0]  vq_a;
     wire [10:0] v_addr;
-    wire [15:0] v_char;
-    wire [7:0]  v_attr;
     nex16_vram u_vram (
-        .clk(clk), .a(bus_addr[11:1]), .wd(bus_wdata),
+        .clk(clk), .vslot(vslot), .va(v_addr), .a(bus_addr[11:1]), .wd(bus_wdata),
         .we_cl(we_v & ~v_attr_sel & bus_be[0]),
         .we_ch(we_v & ~v_attr_sel & bus_be[1]),
         .we_at(we_v &  v_attr_sel & bus_be[0]),
-        .rd_c(vr_c), .rd_a(vr_a),
-        .pclk(pclk), .va(v_addr), .vq_c(v_char), .vq_a(v_attr)
+        .q_c(vq_c), .q_a(vq_a)
     );
 
     reg [10:0] cur_pos;
     reg [1:0]  cur_ctl;
     wire       vblank;
-    reg        vb1, vb2;
-    always @(posedge clk) begin vb1 <= vblank; vb2 <= vb1; end
 
     nex16_video #(.FONT_FILE(FONT_FILE)) u_video (
-        .pclk(pclk), .prst(prst),
-        .v_addr(v_addr), .v_char(v_char), .v_attr(v_attr),
-        .cur_pos_a(cur_pos), .cur_ctl_a(cur_ctl),
+        .clk(clk), .rst(rst),
+        .v_addr(v_addr), .vslot(vslot), .v_char(vq_c), .v_attr(vq_a),
+        .cur_pos(cur_pos), .cur_ctl(cur_ctl),
         .hs(vid_hs), .vs(vid_vs), .de(vid_de), .r(vid_r), .g(vid_g), .b(vid_b),
         .vblank(vblank)
     );
@@ -124,17 +120,21 @@ module nex16_soc #(
     wire       tx_busy, rx_new;
     wire [7:0] rx_byte;
     reg        rx_ie;
-    // 64-byte receive FIFO (BSRAM): bytes are no longer lost while the CPU is busy (e.g. scrolling)
+    // 64-byte receive FIFO in one single-port BSRAM: bytes are not lost while the CPU is busy (e.g. scrolling).
+    // A pending write owns the port for one cycle; otherwise the port keeps prefetching the entry at the read pointer.
     (* ram_style = "block" *) reg [7:0] rxf [0:63];
     reg  [5:0] rxf_wp, rxf_rp;
     reg  [6:0] rxf_cnt;
-    reg  [7:0] rxf_q;
+    reg        wr_pend, rd_cyc;
+    reg  [7:0] wr_data, rxf_raw, rxf_q;
     wire       rx_valid = (rxf_cnt != 7'd0);
-    wire       rx_push  = rx_new & ~rxf_cnt[6];
     wire       rx_pop   = io_rd & (port == 16'h0000) & rx_valid;
+    wire [5:0] rxf_a    = wr_pend ? rxf_wp : rxf_rp;
     always @(posedge clk) begin
-        if (rx_push) rxf[rxf_wp] <= rx_byte;
-        rxf_q <= rxf[rxf_rp];
+        if (wr_pend) rxf[rxf_a] <= wr_data;
+        rxf_raw <= rxf[rxf_a];
+        rd_cyc  <= ~wr_pend;
+        if (rd_cyc) rxf_q <= rxf_raw;           // entry at the read pointer (refreshed every idle cycle)
     end
     nex16_uart #(.DIV(CLK_HZ / BAUD)) u_uart (
         .clk(clk), .rst(rst), .rxd(uart_rx), .txd(uart_tx),
@@ -150,14 +150,16 @@ module nex16_soc #(
 
     always @(posedge clk) begin
         if (rst) begin
-            rx_ie <= 1'b0; rxf_wp <= 6'd0; rxf_rp <= 6'd0; rxf_cnt <= 7'd0;
+            rx_ie <= 1'b0; rxf_wp <= 6'd0; rxf_rp <= 6'd0; rxf_cnt <= 7'd0; wr_pend <= 1'b0; wr_data <= 8'd0;
             tick_div <= 16'd0; ms_count <= 16'd0; tmr_reload <= 16'd0; tmr_cnt <= 16'd0;
             tmr_en <= 1'b0; tmr_ie <= 1'b0; tmr_flag <= 1'b0; led_r <= 6'd0;
             cur_pos <= 11'd0; cur_ctl <= 2'b11;
         end else begin
-            if (rx_push) rxf_wp <= rxf_wp + 6'd1;
+            wr_pend <= 1'b0;
+            if (rx_new & ~rxf_cnt[6] & ~wr_pend) begin wr_pend <= 1'b1; wr_data <= rx_byte; end
+            if (wr_pend) rxf_wp <= rxf_wp + 6'd1;
             if (rx_pop)  rxf_rp <= rxf_rp + 6'd1;
-            case ({rx_push, rx_pop})
+            case ({wr_pend, rx_pop})
                 2'b10: rxf_cnt <= rxf_cnt + 7'd1;
                 2'b01: rxf_cnt <= rxf_cnt - 7'd1;
                 default: ;
@@ -201,7 +203,7 @@ module nex16_soc #(
             16'h0030: io_q = 16'h4E16;
             16'h0040: io_q = {5'd0, cur_pos};
             16'h0041: io_q = {14'd0, cur_ctl};
-            16'h0043: io_q = {15'd0, vb2};
+            16'h0043: io_q = {15'd0, vblank};
             default:  io_q = 16'h0000;
         endcase
     end
@@ -210,7 +212,7 @@ module nex16_soc #(
     always @* begin
         if (bus_io)         bus_rdata = io_q;
         else if (sel_ram)   bus_rdata = {ram_qh, ram_ql};
-        else if (sel_vram)  bus_rdata = v_attr_sel ? {8'd0, vr_a} : vr_c;
+        else if (sel_vram)  bus_rdata = v_attr_sel ? {8'd0, vq_a} : vq_c;
         else if (sel_rom)   bus_rdata = rom_q;
         else                bus_rdata = 16'hFFFF;
     end

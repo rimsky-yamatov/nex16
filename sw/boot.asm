@@ -13,6 +13,8 @@
 
         .org 0
 start:  mov  sp, 0x7000
+        movq r0, 1                       ; LED0 on: CPU is running
+        out  [P_LED], r0
         mov  r0, 0xA000
         wseg es, r0
         wseg ds, r0
@@ -95,13 +97,17 @@ chart:  st   [es:r5], r0
         mov  r6, 22*80+4                 ; typing starts on row 22
         out  [P_CURPOS], r6
 
+        movq r0, 3                       ; LED0-1 on: screen memory initialised
+        out  [P_LED], r0
         mov  r2, s_uart                  ; banner on the serial port too
 uloop:  ldb  r0, [cs:r2]
         cmp  r0, 0
-        beq  echo
+        beq  ready
         call putc
         addq r2, 1
         bra  uloop
+ready:  movq r0, 7                       ; LED0-2 on: boot finished, waiting for input
+        out  [P_LED], r0
 
 echo:   in   r1, [P_USTAT]
         btst r1, 0

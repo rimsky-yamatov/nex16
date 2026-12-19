@@ -23,15 +23,16 @@ IO_PORT "led_n[3]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8;
 IO_PORT "led_n[4]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8;
 IO_PORT "led_n[5]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8;
 
-// HDMI (DVI) output, true differential (verify against the board schematic)
-IO_LOC  "tmds_clk_p" 68;
-IO_LOC  "tmds_clk_n" 69;
-IO_LOC  "tmds_d_p[0]" 70;
-IO_LOC  "tmds_d_n[0]" 71;
-IO_LOC  "tmds_d_p[1]" 72;
-IO_LOC  "tmds_d_n[1]" 73;
-IO_LOC  "tmds_d_p[2]" 74;
-IO_LOC  "tmds_d_n[2]" 75;
+// HDMI (DVI) output, true differential.  P = odd pins, N = even pins (checked with the Gowin pair table
+// in gowin_pack); verify the polarity against the board schematic
+IO_LOC  "tmds_clk_p" 69;
+IO_LOC  "tmds_clk_n" 68;
+IO_LOC  "tmds_d_p[0]" 71;
+IO_LOC  "tmds_d_n[0]" 70;
+IO_LOC  "tmds_d_p[1]" 73;
+IO_LOC  "tmds_d_n[1]" 72;
+IO_LOC  "tmds_d_p[2]" 75;
+IO_LOC  "tmds_d_n[2]" 74;
 IO_PORT "tmds_clk_p"  IO_TYPE=LVCMOS33D PULL_MODE=NONE DRIVE=8;
 IO_PORT "tmds_clk_n"  IO_TYPE=LVCMOS33D PULL_MODE=NONE DRIVE=8;
 IO_PORT "tmds_d_p[0]" IO_TYPE=LVCMOS33D PULL_MODE=NONE DRIVE=8;

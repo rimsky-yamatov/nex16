@@ -5,7 +5,7 @@ SIMRTL = rtl/nex16_alu.v rtl/nex16_biu.v rtl/nex16_cpu.v rtl/nex16_uart.v rtl/ne
 ALLRTL = $(SIMRTL) rtl/nex16_tmds_enc.v rtl/nex16_dvi_tx.v rtl/nex16_top.v
 ASM    = build/nex16asm
 
-.PHONY: all test video synth pnr flash schematics clean
+.PHONY: all test video synth pnr flash synth-uart pnr-uart flash-uart schematics clean
 all: test
 
 $(ASM): tools/nex16asm.c
@@ -45,11 +45,25 @@ synth: build/rom_boot.hex build/font8x16.hex
 
 pnr: synth
 	cd build && nextpnr-himbaechel --json nex16.json --write nex16_pnr.json \
-	  --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=../constraints/tangnano9k.cst
+	  --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=../constraints/tangnano9k.cst --freq 25.2
 	cd build && gowin_pack -d GW1N-9C -o nex16.fs nex16_pnr.json
 
 flash: pnr
 	openFPGALoader -b tangnano9k build/nex16.fs
+
+# ---- first bring-up: UART + LEDs only (no PLL/HDMI), constraints/tangnano9k_uart.cst ----
+UARTRTL = $(SIMRTL) rtl/nex16_top_uart.v
+synth-uart: build/rom_boot.hex build/font8x16.hex
+	cd build && yosys -p "read_verilog $(addprefix ../,$(UARTRTL)); \
+	  hierarchy -top nex16_top_uart; synth_gowin -top nex16_top_uart -json nex16_uart.json; stat" | tail -30
+
+pnr-uart: synth-uart
+	cd build && nextpnr-himbaechel --json nex16_uart.json --write nex16_uart_pnr.json \
+	  --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=../constraints/tangnano9k_uart.cst --freq 27
+	cd build && gowin_pack -d GW1N-9C -o nex16_uart.fs nex16_uart_pnr.json
+
+flash-uart: pnr-uart
+	openFPGALoader -b tangnano9k build/nex16_uart.fs
 
 # ---- schematic sheet: SVG -> PNG ---------------------------------------------
 schematics:

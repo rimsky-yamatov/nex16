@@ -8,11 +8,10 @@ module tb_nex16;
     always #5 clk = ~clk;
     wire [5:0] led;
     wire uart_tx;
-    reg  pclk = 1'b0; always #20 pclk = ~pclk;
 
     nex16_soc #(.ROM_FILE(`ROM), .CLK_HZ(100000), .BAUD(10000)) dut (
         .clk(clk), .rst(rst), .led(led), .uart_tx(uart_tx), .uart_rx(1'b1),
-        .pclk(pclk), .prst(1'b0), .vid_hs(), .vid_vs(), .vid_de(), .vid_r(), .vid_g(), .vid_b());
+        .vid_hs(), .vid_vs(), .vid_de(), .vid_r(), .vid_g(), .vid_b());
 
     initial begin #100 rst = 1'b0; end
 

@@ -1,7 +1,7 @@
 // ============================================================================
 //  DVI/HDMI transmitter for Gowin GW1NR-9 (Tang Nano 9K)
 //  3 x TMDS encoder + 3 x OSER10 (10:1 DDR serializer, FCLK = 5 x PCLK) + clock channel
-//  Uses Gowin primitives OSER10 / TLVDS_OBUF -> synthesis only (NOT simulated here).
+//  Uses Gowin primitives OSER10 / ELVDS_OBUF (emulated LVDS: the HDMI pins of this board have no true-LVDS support) -> synthesis only (NOT simulated here).
 // ============================================================================
 module nex16_dvi_tx (
     input        pclk,        // pixel clock (25.2 MHz)
@@ -31,8 +31,8 @@ module nex16_dvi_tx (
                .D5(1'b0), .D6(1'b0), .D7(1'b0), .D8(1'b0), .D9(1'b0),
                .FCLK(fclk), .PCLK(pclk), .RESET(rst));
 
-    TLVDS_OBUF ob0 (.I(ser[0]), .O(tmds_d_p[0]), .OB(tmds_d_n[0]));
-    TLVDS_OBUF ob1 (.I(ser[1]), .O(tmds_d_p[1]), .OB(tmds_d_n[1]));
-    TLVDS_OBUF ob2 (.I(ser[2]), .O(tmds_d_p[2]), .OB(tmds_d_n[2]));
-    TLVDS_OBUF obc (.I(ser[3]), .O(tmds_clk_p),  .OB(tmds_clk_n));
+    ELVDS_OBUF ob0 (.I(ser[0]), .O(tmds_d_p[0]), .OB(tmds_d_n[0]));
+    ELVDS_OBUF ob1 (.I(ser[1]), .O(tmds_d_p[1]), .OB(tmds_d_n[1]));
+    ELVDS_OBUF ob2 (.I(ser[2]), .O(tmds_d_p[2]), .OB(tmds_d_n[2]));
+    ELVDS_OBUF obc (.I(ser[3]), .O(tmds_clk_p),  .OB(tmds_clk_n));
 endmodule

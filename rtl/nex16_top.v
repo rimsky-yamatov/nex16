@@ -1,4 +1,5 @@
-// Tang Nano 9K top level: 27 MHz oscillator, S1 = reset, 6 LEDs, USB-UART, HDMI (DVI) text display
+// Tang Nano 9K top level: 27 MHz oscillator -> PLL -> one 25.2 MHz system clock that is also the
+// pixel clock.  S1 = reset, 6 LEDs, USB-UART, HDMI (DVI) 80x25 text display.
 module nex16_top (
     input        clk,        // 27 MHz (pin 52)
     input        btn_n,      // S1, active low
@@ -8,17 +9,8 @@ module nex16_top (
     output       tmds_clk_p, tmds_clk_n,
     output [2:0] tmds_d_p,   tmds_d_n
 );
-    // ---- CPU reset
-    reg [7:0] por = 8'd0;
-    reg       b1 = 1'b1, b2 = 1'b1;
-    always @(posedge clk) begin
-        b1 <= btn_n; b2 <= b1;
-        if (por != 8'hFF) por <= por + 8'd1;
-    end
-    wire rst = (por != 8'hFF) | ~b2;
-
-    // ---- video clocks: 27 MHz -> 126 MHz (x5 serial clock) -> /5 = 25.2 MHz pixel clock
-    wire fclk, pll_lock, pclk;
+    // ---- clocks: 27 MHz -> 126 MHz (x5 serial clock) -> /5 = 25.2 MHz system / pixel clock
+    wire fclk, pll_lock, sclk;
     rPLL #(
         .FCLKIN("27"), .DEVICE("GW1NR-9C"),
         .DYN_IDIV_SEL("false"), .IDIV_SEL(2),
@@ -35,28 +27,32 @@ module nex16_top (
         .CLKOUT(fclk), .LOCK(pll_lock), .CLKOUTP(), .CLKOUTD(), .CLKOUTD3()
     );
     CLKDIV #(.DIV_MODE("5"), .GSREN("false")) u_div5 (
-        .HCLKIN(fclk), .RESETN(pll_lock), .CALIB(1'b0), .CLKOUT(pclk)
+        .HCLKIN(fclk), .RESETN(pll_lock), .CALIB(1'b0), .CLKOUT(sclk)
     );
 
-    reg [2:0] prst_sr = 3'b111;
-    always @(posedge pclk or negedge pll_lock)
-        if (!pll_lock) prst_sr <= 3'b111;
-        else           prst_sr <= {prst_sr[1:0], 1'b0};
-    wire prst = prst_sr[2];
+    // ---- reset (system clock domain): held while the PLL is unlocked, plus power-on delay and button S1
+    reg [7:0] por = 8'd0;
+    reg       b1 = 1'b1, b2 = 1'b1;
+    always @(posedge sclk or negedge pll_lock)
+        if (!pll_lock) begin por <= 8'd0; b1 <= 1'b1; b2 <= 1'b1; end
+        else begin
+            b1 <= btn_n; b2 <= b1;
+            if (por != 8'hFF) por <= por + 8'd1;
+        end
+    wire rst = (por != 8'hFF) | ~b2;
 
     // ---- SoC
     wire [5:0] led;
     wire       hs, vs, de;
     wire [7:0] vr, vg, vb;
-    nex16_soc #(.ROM_FILE("rom_boot.hex"), .FONT_FILE("font8x16.hex"), .CLK_HZ(27000000), .BAUD(115200)) u_soc (
-        .clk(clk), .rst(rst), .led(led), .uart_tx(uart_tx), .uart_rx(uart_rx),
-        .pclk(pclk), .prst(prst),
+    nex16_soc #(.ROM_FILE("rom_boot.hex"), .FONT_FILE("font8x16.hex"), .CLK_HZ(25200000), .BAUD(115200)) u_soc (
+        .clk(sclk), .rst(rst), .led(led), .uart_tx(uart_tx), .uart_rx(uart_rx),
         .vid_hs(hs), .vid_vs(vs), .vid_de(de), .vid_r(vr), .vid_g(vg), .vid_b(vb)
     );
     assign led_n = ~led;
 
     nex16_dvi_tx u_dvi (
-        .pclk(pclk), .fclk(fclk), .rst(prst),
+        .pclk(sclk), .fclk(fclk), .rst(rst),
         .r(vr), .g(vg), .b(vb), .hs(hs), .vs(vs), .de(de),
         .tmds_clk_p(tmds_clk_p), .tmds_clk_n(tmds_clk_n), .tmds_d_p(tmds_d_p), .tmds_d_n(tmds_d_n)
     );
